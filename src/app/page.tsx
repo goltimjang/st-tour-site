@@ -37,7 +37,7 @@ const homeFaqs = faqs.filter((f) => /미정|어떻게 받|비용이 드|2명이|
 const countryRows = [
   { name: "베트남", slug: "vietnam", description: "하노이부터 다낭, 나트랑까지", products: ["hana-b1557629f0e5", "hana-912f5b4e8824"], festival: true },
   { name: "태국", slug: "thailand", description: "방콕·파타야·치앙마이에서 즐기는 라운드", products: ["hana-cd8cbf27d594", "hana-bf3c78d5f18c", "hana-7a170301d0df"] },
-  { name: "일본", slug: "japan", description: "미야자키·가고시마·오키나와 골프여행", products: ["hana-67b49d0d8a63", "hana-f2c173f5369f", "hana-a358573bdc29"] },
+  { name: "일본", slug: "japan", description: "사가현 벚꽃 3색 골프부터 미야자키·가고시마까지", products: ["saga-sakura-2027", "hana-67b49d0d8a63", "hana-f2c173f5369f"] },
   { name: "중국", slug: "china", description: "칭다오·샤먼·하이난의 다양한 코스", products: ["hana-3de70b2e8f8e", "hana-d9ec5178e945", "hana-113dba734e28"] },
   { name: "필리핀", slug: "philippines", description: "클락 골프텔부터 여러 코스를 도는 여행까지", products: ["hana-89ed0db8b937", "hana-2ca11e342bc8", "hana-1cde89363822"] },
 ].map(row => ({ ...row, items: row.products.map(slug => publishedProducts.find(p => p.slug === slug && p.country === row.name && !p.photoPending)).filter(p => p !== undefined) }));

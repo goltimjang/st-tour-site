@@ -9,6 +9,8 @@ import ProductDetails from "@/components/ProductDetails";
 import ProductGallery from "@/components/ProductGallery";
 import QuoteForm from "@/components/QuoteForm";
 import ProductCard from "@/components/ProductCard";
+import SagaSakuraPage from "@/components/SagaSakuraPage";
+import { sagaSakura } from "@/data/saga-sakura";
 import { countryHref } from "@/data/catalog";
 
 export function generateStaticParams() {
@@ -19,6 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = findProduct(slug);
   if (!p) return {};
+  if (slug === sagaSakura.slug) return {
+    title: `${sagaSakura.title} | 2027년 3월 28일 출발`, description: sagaSakura.summary,
+    alternates: { canonical: sagaSakura.path },
+    openGraph: { title: sagaSakura.title, description: sagaSakura.summary, url: sagaSakura.path, images: [{ url: sagaSakura.courses[1].image, alt: sagaSakura.courses[1].caption }] },
+    twitter: { card: "summary_large_image", title: sagaSakura.title, description: sagaSakura.summary, images: [sagaSakura.courses[1].image] },
+  };
   return {
     title: `${p.title} | 골프투어 상품`,
     description: p.summary,
@@ -31,6 +39,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = findProduct(slug);
   if (!p) notFound();
+  if (slug === sagaSakura.slug) return <SagaSakuraPage />;
 
   const others = publishedProducts.filter((x) => x.slug !== slug && x.country === p.country).slice(0, 3);
 

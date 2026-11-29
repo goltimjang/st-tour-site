@@ -23,7 +23,7 @@ type Props = {
   /** 국가 페이지에서 진입 시 국가 미리 선택 */
   prefillCountry?: string;
   inquiryProduct?: { id: string; title: string; country: string; area: string; duration?: string; notice?: string };
-  product?: { id: string; title: string; country: string; start: string; end: string; duration: string; course: string };
+  product?: { id: string; title: string; country: string; start: string; end: string; duration: string; course: string; area?: string; location?: string; alternateUrl?: string; departureOptions?: string[]; roomOptions?: string[]; notice?: string };
 };
 
 const REGIONS = ["수도권", "강원", "충청", "호남", "영남", "제주"];
@@ -80,7 +80,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
   // Step 1
   const [regions, setRegions] = useState<string[]>(prefillRegion ? [prefillRegion] : []);
   const [country, setCountry] = useState(product?.country ?? inquiryProduct?.country ?? prefillCountry ?? "");
-  const [area, setArea] = useState(inquiryProduct?.area ?? "");
+  const [area, setArea] = useState(product?.area ?? inquiryProduct?.area ?? "");
   const [dateMode, setDateMode] = useState<"date" | "flexible">("date");
   const [dateStart, setDateStart] = useState(product?.start ?? "");
   const [dateEnd, setDateEnd] = useState(product?.end ?? "");
@@ -96,6 +96,8 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
   const [budget, setBudget] = useState("");
   const [course, setCourse] = useState(product?.course ?? prefillCourse ?? "");
   const [memo, setMemo] = useState("");
+  const [departure, setDeparture] = useState("상담 후 결정");
+  const [room, setRoom] = useState("상담 후 결정");
 
   // Step 3
   const [name, setName] = useState("");
@@ -129,6 +131,8 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           if (!product && FLIGHT_TIMES.includes(d.outboundTime)) setOutboundTime(d.outboundTime);
           if (!product && FLIGHT_TIMES.includes(d.returnTime)) setReturnTime(d.returnTime);
           if (Number.isInteger(d.people) && d.people >= 1 && d.people <= 999) setPeople(d.people);
+          if (product?.departureOptions?.includes(d.departure)) setDeparture(d.departure);
+          if (product?.roomOptions?.includes(d.room)) setRoom(d.room);
           for (const [key, setter] of [["duration", setDuration], ["rounds", setRounds], ["lodging", setLodging], ["flight", setFlight], ["budget", setBudget], ["course", setCourse]] as const) {
             if (typeof d[key] === "string" && !product && !(inquiryProduct && key === "flight")) setter(d[key]);
           }
@@ -167,9 +171,9 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
   useEffect(() => {
     if (!restored || done) return;
     try {
-      localStorage.setItem(draftKey, JSON.stringify({ savedAt: Date.now(), regions, country, area, dateMode, dateStart, dateEnd, outboundTime, returnTime, people, duration, rounds, lodging, flight, budget, course }));
+      localStorage.setItem(draftKey, JSON.stringify({ savedAt: Date.now(), regions, country, area, dateMode, dateStart, dateEnd, outboundTime, returnTime, people, duration, rounds, lodging, flight, budget, course, departure, room }));
     } catch { /* 저장 불가 환경에서도 견적 접수는 사용할 수 있다. */ }
-  }, [restored, done, regions, country, area, dateMode, dateStart, dateEnd, outboundTime, returnTime, people, duration, rounds, lodging, flight, budget, course, draftKey]);
+  }, [restored, done, regions, country, area, dateMode, dateStart, dateEnd, outboundTime, returnTime, people, duration, rounds, lodging, flight, budget, course, departure, room, draftKey]);
 
   // 달력 선택 시 "○박 ○일" 자동 계산 (출발·도착 모두 선택해야 완성)
   const stay = dateMode === "date" ? (product?.duration ?? stayLabel(dateStart, dateEnd)) : "";
@@ -233,6 +237,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
       접수번호: no,
       상품: product?.title ?? inquiryProduct?.title ?? "맞춤 골프투어",
       ...(inquiryProduct ? { 상품코드: inquiryProduct.id, 상품구성확인사항: inquiryProduct.notice || "출발일별 현지 구성 확인" } : {}),
+      ...(product?.notice ? { 상품코드: product.id, 상품구성확인사항: product.notice } : {}),
       type: isDom ? "국내 골프투어" : "해외 골프투어",
       지역: destinationLabel,
       희망시기: whenLabel,
@@ -240,11 +245,11 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
       기간: stay || duration || "미정",
       ...(product ? { 총라운드: "54홀 (18홀 × 3회)" } : {}),
       "1일 라운드": rounds || "미정",
-      ...(isDom ? { 숙박: lodging || "미정" } : { 항공: inquiryProduct ? "항공 불포함 (현지 일정 견적)" : flight || "미정", 숙박수준: lodging || "미정" }),
+      ...(isDom ? { 숙박: lodging || "미정" } : { 항공: inquiryProduct ? "항공 불포함 (현지 일정 견적)" : flight || "미정", 숙박수준: product?.roomOptions ? `희망 객실: ${room}` : lodging || "미정" }),
       ...(!isDom && !product ? { 가는편_출발희망시간: outboundTime, 오는편_출발희망시간: returnTime, 항공시간기준: "각 출발 공항 현지 시각, 희망 시간대이며 예약 확정 아님" } : {}),
       예산: budget || "미정",
       선호골프장: course || "없음(추천 요청)",
-      요청사항: memo || "-",
+      요청사항: [product?.departureOptions ? `희망 출발 공항: ${departure}` : "", product?.roomOptions ? `희망 객실: ${room} (가능 여부·추가 비용 확인 요청)` : "", memo].filter(Boolean).join("\n") || "-",
       이름: name.trim(),
       연락처: phone.replace(/[\s()-]/g, ""),
       이메일: cleanEmail || "-",
@@ -322,7 +327,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           {site.kakaoUrl && (
             <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">카카오톡 상담</a>
           )}
-          <Link href="/promotion" className="btn btn-light">로얄CC 프로모션 보기</Link>
+          <Link href={product?.alternateUrl ?? "/promotion"} className="btn btn-light">{product?.alternateUrl ? "다른 일정으로 문의하기" : "로얄CC 프로모션 보기"}</Link>
         </div>
         <p className="mt-6 text-[13px] text-mute">
           입력하신 개인정보는 견적 상담 목적으로만 사용되며, 최종 상담 또는 접수일로부터 1년 뒤 파기됩니다.
@@ -345,7 +350,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
 
       {step === 1 && (
         <div className="space-y-7">
-          {product ? <div className="rounded-xl bg-paper p-4"><b>{product.title}</b><p>{product.start} ~ {product.end} · {product.duration}</p><p className="text-sm text-mute">베트남 닌빈 로얄CC · 항공 포함 · 총 54홀</p><Link href="/overseas/vietnam/?flexible=1#quote" className="inline-block py-2 underline text-royaldark">다른 날짜로 문의하기</Link></div> : <>
+          {product ? <div className="rounded-xl bg-paper p-4"><b>{product.title}</b><p>{product.start} ~ {product.end} · {product.duration}</p><p className="text-sm text-mute">{product.location ?? "베트남 닌빈 로얄CC · 항공 포함 · 총 54홀"}</p>{product.notice && <p className="mt-2 text-sm text-mute">{product.notice}</p>}<Link href={product.alternateUrl ?? "/overseas/vietnam/?flexible=1#quote"} className="inline-block py-2 underline text-royaldark">다른 날짜로 문의하기</Link></div> : <>
           {inquiryProduct ? <div className="rounded-xl bg-paper p-4"><p className="text-sm text-royaldark font-bold">선택한 상품</p><p className="font-semibold text-sm my-1">{inquiryProduct.title}</p><p className="text-sm">{inquiryProduct.country} · {inquiryProduct.area} · {inquiryProduct.duration}</p></div> : <>
           <Field label={isDom ? "희망 지역 (복수 선택 가능)" : "희망 국가"} required>
             {isDom ? (
@@ -400,6 +405,10 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
               <button type="button" className="choice !min-w-[52px] text-xl" onClick={() => setPeople(Math.min(999, people + 1))} aria-label="인원 늘리기">+</button>
             </div>
           </Field>
+
+          {product?.departureOptions && <Field label="희망 출발 공항"><Choices value={departure} set={setDeparture} items={product.departureOptions} /></Field>}
+          {product?.roomOptions && <Field label="희망 객실"><Choices value={room} set={setRoom} items={product.roomOptions} /><p className="mt-2 text-xs text-mute">객실은 선착순이며, 가능 여부와 추가 비용은 상담 후 안내합니다.</p></Field>}
+          {product?.notice && <Field label="요청사항 (선택)"><textarea aria-label="요청사항" className="field min-h-[96px]" value={memo} onChange={e => setMemo(e.target.value)} placeholder="예: 동반자와 같은 객실 희망" /></Field>}
 
           {!product && <>
           {dateMode === "flexible" && <Field label="여행 기간">
@@ -463,6 +472,9 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
             <p className="font-bold">{product?.title ?? inquiryProduct?.title ?? "맞춤 골프투어"}</p>
             <dl className="mt-2 space-y-1 text-[15px]"><div><dt className="inline text-mute">지역: </dt><dd className="inline">{destinationLabel}</dd></div><div><dt className="inline text-mute">일정: </dt><dd className="inline">{whenLabel}</dd></div><div><dt className="inline text-mute">인원: </dt><dd className="inline">{people}명</dd></div>{inquiryProduct && <div><dt className="inline text-mute">견적 기준: </dt><dd className="inline">항공 불포함 · 현지 일정</dd></div>}{course && <div><dt className="inline text-mute">골프장: </dt><dd className="inline">{course}</dd></div>}</dl>
             {!isDom && !product && <p className="mt-2 text-sm">항공 출발 희망: 가는 편 {outboundTime} · 오는 편 {returnTime}<span className="block text-xs text-mute">각 출발 공항 현지 시각 기준</span></p>}
+            {product?.departureOptions && <p className="text-sm mt-2">희망 출발 공항: {departure}</p>}
+            {product?.roomOptions && <p className="text-sm mt-2">희망 객실: {room} · 가능 여부와 추가 비용 확인 후 확정</p>}
+            {product?.notice && <p className="text-sm mt-2 text-mute">{product.notice}</p>}
             {inquiryProduct?.notice && <p className="text-sm mt-3 text-mute">{inquiryProduct.notice}</p>}
             <button type="button" className="mt-2 py-2 underline text-royaldark font-semibold" onClick={() => goStep(1)}>여행 조건 수정</button>
           </div>

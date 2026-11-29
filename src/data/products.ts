@@ -1,5 +1,6 @@
 import partnerProducts from "./hanatour-products.json";
 import { royalcc } from "./royalcc";
+import { sagaSakura as saga } from "./saga-sakura";
 // ============================================================
 // 상품(패키지) 목록
 // 새 상품을 올릴 때는 아래 배열 맨 앞에 항목 하나를 추가하면 됩니다.
@@ -10,6 +11,8 @@ export type Product = {
   /** URL 주소가 됩니다. 영문 소문자·숫자·하이픈만 (예: royalcc-2026) */
   slug: string;
   provider?: "hanatour";
+  flightIncluded?: boolean;
+  fixedDeparture?: boolean;
   area?: string;
   departure?: string;
   theme?: string;
@@ -67,6 +70,19 @@ export type Product = {
 };
 
 export const products: Product[] = [
+  {
+    slug: saga.slug, title: saga.title, summary: saga.summary,
+    thumb: saga.courses[1].image, thumbCaption: saga.courses[1].caption,
+    gallery: [saga.courses[1].image, saga.courses[0].image, saga.courses[2].image],
+    galleryCaptions: [saga.courses[1].caption, saga.courses[0].caption, saga.courses[2].caption],
+    gallerySubjects: ["course", "course", "course"],
+    country: "일본", kind: "해외", area: "사가현", departure: "청주/인천출발", theme: "벚꽃 3색 골프",
+    duration: saga.duration, price: saga.price, priceNote: "1인 · 왕복 항공 포함, 최종 조건은 상담 후 확인",
+    flightIncluded: true, fixedDeparture: true, date: saga.date,
+    includes: saga.includes, excludes: saga.excludes,
+    itinerary: saga.itinerary.map((d, i) => ({day: `${i + 1}일차 · ${d.date}`, summary: d.title, plan: d.plan.join("\n")})),
+    published: true, postedAt: "2026-11-29", updatedAt: "2026-11-29", quoteUrl: `${saga.path}#quote`,
+  },
   {
     slug: "royalcc-festival-2026",
     title: royalcc.title,
