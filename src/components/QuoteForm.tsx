@@ -62,7 +62,11 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
     requestAnimationFrame(() => {
       const el = boxRef.current;
       if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 90; // 고정 헤더 여유
+      const sectionNav = document.querySelector<HTMLElement>(".product-section-nav");
+      const offset = sectionNav
+        ? Math.max(90, (parseFloat(getComputedStyle(sectionNav).top) || 80) + sectionNav.getBoundingClientRect().height + 12)
+        : 90;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "instant" });
       el.focus({ preventScroll: true });
     });
