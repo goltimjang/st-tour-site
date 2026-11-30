@@ -81,7 +81,7 @@ export const products: Product[] = [
     flightIncluded: true, fixedDeparture: true, date: saga.date,
     includes: saga.includes, excludes: saga.excludes,
     itinerary: saga.itinerary.map((d, i) => ({day: `${i + 1}일차 · ${d.date}`, summary: d.title, plan: d.plan.join("\n")})),
-    published: true, postedAt: "2026-11-29", updatedAt: "2026-11-29", quoteUrl: `${saga.path}#quote`,
+    published: true, postedAt: "2026-11-29", updatedAt: "2026-11-30", quoteUrl: `${saga.path}#quote`,
   },
   {
     slug: "royalcc-festival-2026",

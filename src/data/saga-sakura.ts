@@ -9,7 +9,7 @@ export const sagaSakura = {
   price: "1,390,000원", priceValue: 1390000,
   summary: "청주·인천 출발, 왕복 항공 포함 139만원. 텐잔CC·사가클래식CC·와카키CC 54홀과 다케오 벚꽃 산책, 온천을 함께하는 3박 4일 일본 골프여행입니다.",
   hotel: "타쿠 시티 호텔 마쓰야",
-  poster: `${base}/poster.webp`,
+  poster: { src: `${base}/poster.webp`, width: 1100, height: 1549 },
   includes: ["왕복 항공료 · 유류할증료 · 항공 세금", "타쿠 시티 호텔 마쓰야 3박", "조식 3회 · 석식 3회", "총 54홀 그린피 · 카트비 · 로커비 · 입탕세", "일정상 송영차량", "다케오 벚꽃 관광 · 다케오 온천"],
   excludes: ["여행자보험", "중식", "귀국일 석식", "개인 경비"],
   courses: [

@@ -12,7 +12,7 @@ import { bookingCourses } from "@/data/booking-courses";
 import ProductCard from "@/components/ProductCard";
 import EventGallery from "@/components/EventGallery";
 import CountryCarousel from "@/components/CountryCarousel";
-import FestivalPopup from "@/components/FestivalPopup";
+import SagaSakuraPopup from "@/components/SagaSakuraPopup";
 import HeroQuoteWidget from "@/components/HeroQuoteWidget";
 import { webPageLd } from "@/data/jsonld";
 
@@ -43,7 +43,7 @@ const countryRows = [
 ].map(row => ({ ...row, items: row.products.map(slug => publishedProducts.find(p => p.slug === slug && p.country === row.name && !p.photoPending)).filter(p => p !== undefined) }));
 export default function Home() {
   return <>
-    <FestivalPopup />
+    <SagaSakuraPopup />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd("에스티골프투어 | 국내·해외 골프투어 견적 전문", "/", site.positioning)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
     <section className="relative bg-navy overflow-hidden">
