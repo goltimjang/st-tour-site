@@ -50,7 +50,7 @@
   font-size: 13px;
 }
 
-.breadcrumb a, .backLink, .springCopy .small a {
+.breadcrumb a, .backLink {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -250,11 +250,9 @@
 .tripImage img { object-fit: cover; }
 .springCard .tripImage { aspect-ratio: auto; height: clamp(226px, 29vw, 380px); }
 .shrineImage img { object-position: center 24%; }
-.onsenImage img { object-position: center 40%; }
 .springCopy { padding: clamp(15px, 2.6vw, 25px); }
 .springCopy h3 { margin-block: 4px 8px; font-size: clamp(19px, 2.3vw, 25px); font-weight: 800; line-height: 1.4; }
 .springCopy .small { margin-top: 9px; }
-.springCopy .small a { color: var(--muted); }
 
 .itinerary { display: grid; gap: 10px; list-style: none; }
 .itinerary details { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
@@ -446,7 +444,7 @@
   .facts dd { font-size: 14px; }
 
   .courseGrid, .springGrid, .infoGrid, .costGrid, .callPanel, .steps { grid-template-columns: minmax(0, 1fr); }
-  .springCard .tripImage { aspect-ratio: 8 / 5; height: auto; }
+  .springCard .tripImage { aspect-ratio: 3 / 2; height: auto; }
   .springCard .shrineImage { aspect-ratio: 4 / 3; }
   .steps { --step-gap: 34px; }
   .steps li { grid-template-columns: 41px minmax(0, 1fr); align-items: start; }

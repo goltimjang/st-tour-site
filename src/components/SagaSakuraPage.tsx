@@ -87,12 +87,12 @@ export default function SagaSakuraPage() {
             </div>
           </div>
           <div className={styles.springCard}>
-            <div className={`${styles.tripImage} ${styles.onsenImage}`}><Image src={`${s.path}takeo-onsen-romon.webp`} alt="사가현 다케오 온천의 붉은 로몬 입구" fill sizes="(max-width: 767px) calc(100vw - 40px), 470px" /></div>
+            <div className={styles.tripImage}><Image src={`${s.path}takeo-onsen-romon-retouched.webp`} alt="사가현 다케오 온천의 붉은 로몬 입구, AI 보정 이미지" fill sizes="(max-width: 767px) calc(100vw - 40px), 470px" /></div>
             <div className={styles.springCopy}>
               <p className={styles.courseDay}>3월 30일 화요일</p>
               <h3>다케오 온천, 미인의 탕</h3>
               <p>붉은 로몬 너머에는 약 1,300년 역사의 다케오 온천이 있습니다. 맑고 부드러운 약알칼리성 온천수로 예부터 ‘미인의 탕’이라 불려 왔습니다.</p>
-              <p className={styles.small}><a href="https://commons.wikimedia.org/wiki/File:Takeo_Onsen_Romon_20230510.jpg">사진 Viy4092</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</p>
+              <p className={styles.small}>AI로 보정한 사진</p>
             </div>
           </div>
         </div>
