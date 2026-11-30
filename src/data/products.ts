@@ -13,6 +13,7 @@ export type Product = {
   provider?: "hanatour";
   flightIncluded?: boolean;
   fixedDeparture?: boolean;
+  bookingMode?: "phone";
   area?: string;
   departure?: string;
   theme?: string;
@@ -79,10 +80,10 @@ export const products: Product[] = [
     gallerySubjects: ["course", "course", "course"],
     country: "일본", kind: "해외", area: "사가현", departure: "청주/인천출발", theme: "벚꽃 3색 골프",
     duration: saga.duration, price: saga.price, priceLabel: saga.priceLabel, priceNote: saga.priceDisclaimer,
-    flightIncluded: true, fixedDeparture: true, date: saga.date,
+    flightIncluded: true, fixedDeparture: true, bookingMode: "phone", date: saga.date,
     includes: saga.includes, excludes: saga.excludes,
     itinerary: saga.itinerary.map((d, i) => ({day: `${i + 1}일차 · ${d.date}`, summary: d.title, plan: d.plan.join("\n")})),
-    published: true, postedAt: "2026-11-29", updatedAt: "2026-11-30", quoteUrl: `${saga.path}#quote`,
+    published: true, postedAt: "2026-11-29", updatedAt: "2026-11-30",
   },
   {
     slug: "royalcc-festival-2026",

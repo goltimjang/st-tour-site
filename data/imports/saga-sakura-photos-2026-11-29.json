@@ -83,5 +83,43 @@
     "outputHeight": 750,
     "generated": false,
     "checkedAt": "2026-11-29"
+  },
+  {
+    "output": "/products/saga-sakura-2027/tenzan-hole-8-gpt.webp",
+    "facility": "텐잔CC",
+    "subject": "course",
+    "sourceFile": "포스터 제작소스/포스터_골프장_사진/01_텐잔CC/원본/03_8번홀_그린과_벙커.jpg",
+    "sourceUrl": "https://tccgolf.com/wp-content/uploads/movie_hole_08_01.mp4",
+    "officialPage": "https://tccgolf.com/course/",
+    "sourceWidth": 640,
+    "sourceHeight": 360,
+    "outputWidth": 1600,
+    "outputHeight": 569,
+    "generated": true,
+    "checkedAt": "2026-11-30",
+    "selection": "사용자가 지정한 텐잔CC 8번 홀 GPT 보정본",
+    "derivedFrom": "/products/saga-sakura-2027/tenzan-hole-8.webp",
+    "editSource": "포스터 제작소스/포스터_골프장_사진/01_텐잔CC/GPT_보정본/8번홀_파노라마.png",
+    "editWidth": 2103,
+    "editHeight": 748
+  },
+  {
+    "output": "/products/saga-sakura-2027/wakaki-gpt.webp",
+    "facility": "와카키CC",
+    "subject": "course",
+    "sourceFile": "포스터 제작소스/포스터_골프장_사진/03_와카키CC/원본/01_추천_물길과_페어웨이_항공전경.jpg",
+    "sourceUrl": "https://pgm-images.s3-ap-northeast-1.amazonaws.com/images/guide/movie/125.mp4",
+    "officialPage": "https://booking.pacificgolf.co.jp/guide/125.html",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "outputWidth": 1600,
+    "outputHeight": 900,
+    "generated": true,
+    "checkedAt": "2026-11-30",
+    "derivedFrom": "/products/saga-sakura-2027/wakaki.webp",
+    "editSource": "ImageGen / 현재 게시 이미지 보정",
+    "editWidth": 1672,
+    "editHeight": 941,
+    "selection": "기존 사진의 물길, 다리, 그린 배치를 확인하고 색감·선명도 보정본을 선택"
   }
 ]

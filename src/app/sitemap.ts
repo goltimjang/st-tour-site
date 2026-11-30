@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { tier1 } from "@/data/destinations";
 import { catalogCountries } from "@/data/catalog";
 import { publishedProducts } from "@/data/products";
+import { sagaSakura } from "@/data/saga-sakura";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.domain;
@@ -25,7 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date((p.updatedAt ?? p.postedAt) + "T00:00:00+09:00"),
       changeFrequency: "weekly" as const,
       priority: 0.8,
-      images: [`${base}${p.thumb}`],
+      images: p.slug === sagaSakura.slug
+        ? [p.thumb, sagaSakura.poster.src, ...sagaSakura.courses.flatMap(course => course.original ? [course.original] : [])].map(image => `${base}${image}`)
+        : [`${base}${p.thumb}`],
     })),
     ...tier1.map((d) => ({
       url: `${base}/overseas/${d.slug}/`,

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { tier1 } from "@/data/destinations";
 import { site } from "@/data/site";
+import { sagaSakura } from "@/data/saga-sakura";
 import { webPageLd } from "@/data/jsonld";
 import QuoteForm from "@/components/QuoteForm";
 
@@ -112,6 +113,15 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {slug === "japan" && (
+        <section aria-labelledby="saga-tour-heading" className="mx-auto max-w-6xl px-5 pt-8">
+          <div className="rounded-2xl bg-[#f9e8ee] p-5 sm:p-7">
+            <h2 id="saga-tour-heading" className="text-xl font-bold text-[#6d1837]">{sagaSakura.title}</h2>
+            <p className="mt-2 text-sm">2027년 3월 28일 출발 · 3박 4일 · 청주 또는 인천 · 라운드 54홀</p>
+            <Link href={sagaSakura.path} className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#6d1837] underline underline-offset-4">사가현 벚꽃 골프투어 일정·가격 보기</Link>
+          </div>
+        </section>
+      )}
       <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14 grid lg:grid-cols-2 gap-6 items-start">
         <div id="quote" className="min-w-0 scroll-mt-24">
           <QuoteForm type="overseas" key={d.slug} prefillCountry={d.name} />

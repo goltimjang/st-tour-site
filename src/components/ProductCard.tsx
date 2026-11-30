@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
+import { site } from "@/data/site";
 export default function ProductCard({ product: p }: { product: Product }) {
   return <article className="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white hover:shadow-lg">
     <Link href={`/products/${p.slug}/`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden="true">
@@ -17,7 +18,11 @@ export default function ProductCard({ product: p }: { product: Product }) {
         {p.priceLabel && <p className="mt-1 text-sm font-bold text-[#8d2248]">{p.priceLabel}</p>}
         <p className="text-[23px] font-bold tracking-tight text-navy">{p.price}</p>
         {p.priceLabel && p.priceNote && <p className="mt-1 text-xs text-mute">{p.priceNote}</p>}
-        <Link href={`/products/${p.slug}/#quote`} className="product-quote-link mt-4 flex min-h-11 items-center justify-between border-t border-line pt-3 text-sm font-bold text-royaldark">{p.fixedDeparture ? "이 일정으로 견적 요청" : "출발일 선택 · 견적 요청"} <span aria-hidden="true">→</span></Link>
+        {p.bookingMode === "phone" ? (
+          <a href={site.phoneHref} className="product-quote-link mt-4 flex min-h-11 items-center justify-between border-t border-line pt-3 text-sm font-bold text-royaldark">전화로 예약 문의 <span aria-hidden="true">→</span></a>
+        ) : (
+          <Link href={`/products/${p.slug}/#quote`} className="product-quote-link mt-4 flex min-h-11 items-center justify-between border-t border-line pt-3 text-sm font-bold text-royaldark">{p.fixedDeparture ? "이 일정으로 견적 요청" : "출발일 선택 · 견적 요청"} <span aria-hidden="true">→</span></Link>
+        )}
       </div>
     </div>
   </article>;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/data/site";
+import FooterBookingLink from "./FooterBookingLink";
 
 export default function Footer() {
   const c = site.company;
@@ -15,7 +16,7 @@ export default function Footer() {
         <h2 id="footer-invitation-title" className="headline">다음 라운드의 설렘,<br />에스티골프투어와 함께.</h2>
         <p>가고 싶은 나라와 골프장,<br className="sm:hidden" /> 나에게 맞는 일정으로 준비하세요.</p>
         <div className="footer-actions">
-          <a href="/#quick-quote" className="footer-quote">무료 견적받기 <span aria-hidden="true">↗</span></a>
+          <FooterBookingLink />
           <Link href="/products/" className="footer-browse">골프여행 상품 둘러보기 <span aria-hidden="true">→</span></Link>
         </div>
       </div>

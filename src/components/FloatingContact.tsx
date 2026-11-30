@@ -15,6 +15,11 @@ export default function FloatingContact() {
     return () => window.visualViewport?.removeEventListener("resize", update);
   }, []);
   const product = publishedProducts.find((p) => path.replace(/\/$/, "") === `/products/${p.slug}`);
+  if (product?.bookingMode === "phone") {
+    return <nav className="contact-bar !grid-cols-1" aria-label="빠른 전화 상담">
+      <a href={site.phoneHref} className="btn btn-royal">전화로 예약 문의 · {site.phone}</a>
+    </nav>;
+  }
   const phoneBooking = bookingCourses.some(c => c.bookingMode === "phone" && path.replace(/\/$/, "") === `/booking/${c.slug}`);
   if (phoneBooking) return <nav className="contact-bar !grid-cols-1" aria-label="빠른 예약"><a href={site.phoneHref} className="btn btn-royal">속리산CC 전화로 예약하기 · {site.phone}</a></nav>;
   const booking = path.startsWith("/booking/");

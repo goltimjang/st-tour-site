@@ -32,7 +32,6 @@
 .breadcrumb a,
 .secondary,
 .course a,
-.phone,
 .backLink {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -46,7 +45,6 @@
   padding-block: 18px 34px;
 }
 
-.destination,
 .sectionHead > p {
   color: var(--blossom);
   font-size: 15px;
@@ -228,6 +226,9 @@
 .course figcaption > span { display: block; font-size: 15px; color: var(--muted); }
 .course a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
 
+.courseLinks { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.course figcaption > .retouch { color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 5px; }
+
 .facilities { margin-top: 18px; border-top: 1px solid var(--line); }
 .facilities summary { min-height: 44px; align-content: center; font-weight: 700; cursor: pointer; }
 .facilityGrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 12px; }
@@ -239,7 +240,7 @@
 }
 
 .springGrid,
-.quoteGrid {
+.callPanel {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
@@ -326,17 +327,14 @@
 .conditions li p { font-size: 15px; color: var(--muted); }
 
 .quote { border-block: 1px solid var(--line); background: var(--petal); }
-.quoteGrid { align-items: start; }
-.quoteGrid > div:first-child { padding-top: 14px; }
-.quoteGrid h2 { margin-bottom: 14px; }
-.quoteGrid :global(.quote-form) { border-color: var(--line); }
-.quoteGrid :global(.btn-royal) { background: var(--blossom); }
-.quoteGrid :global(.btn-royal:hover) { background: #6d1837; }
+.callPanel { grid-template-columns: minmax(0, 1fr) auto; }
+.callPanel h2 { margin-bottom: 14px; }
+.callPanel p { max-width: 48ch; }
+.callDetails .primary { width: 100%; }
+.callDetails p { text-align: center; margin-top: 8px; }
 :global(body):has(.page) :global(.contact-bar .btn-royal) { background: #8d2248; }
 :global(body):has(.page) :global(.contact-bar .btn-royal:hover) { background: #6d1837; }
-.phone,
 .backLink { display: inline-flex; align-items: center; min-height: 44px; color: var(--blossom); font-weight: 700; }
-.phone { margin-top: 14px; }
 .backLink { margin-top: 12px; }
 
 .faq details { border-bottom: 1px solid var(--line); }
@@ -379,7 +377,6 @@
   .wrap { padding-inline: 20px; }
   .breadcrumb { padding-block: 14px; font-size: 12px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 4px 22px; }
-  .destination { margin-bottom: 6px; font-size: 14px; }
   .hero h1 { font-size: clamp(34px, 9.5vw, 48px); }
   .lead { margin-block: 9px; font-size: 16px; }
   .date { margin-block: 12px; font-size: 16px; }
@@ -393,7 +390,7 @@
   .facts dd { margin-top: 0; font-size: 15px; }
   .section { padding-block: 40px; }
   .sectionHead { margin-bottom: 18px; }
-  .courseGrid, .springGrid, .infoGrid, .costGrid, .quoteGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .courseGrid, .springGrid, .infoGrid, .costGrid, .callPanel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .courseImage { aspect-ratio: 16 / 10; }
   .springGrid { padding-block: 29px; }
   .sakuraImage { aspect-ratio: 16 / 9; border-radius: 12px; }
@@ -403,7 +400,6 @@
   .dayPlan h3 { font-size: 17px; }
   .dayPlan ul { font-size: 14px; }
   .infoGrid > div, .costGrid > div { padding: 16px; }
-  .quoteGrid > div:first-child { padding-top: 0; }
 }
 
 @media (max-width: 359px) {
