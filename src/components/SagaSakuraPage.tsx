@@ -26,7 +26,7 @@ export default function SagaSakuraPage() {
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <h1>일본 사가현 벚꽃<br />3색 골프투어</h1>
-            <p className={styles.lead}>명문 코스 54홀 · 벚꽃 관광 · 온천 휴식</p>
+            <p className={styles.lead}>{s.posterLine}</p>
             <p className={styles.date}>{s.date}<span>{s.duration} · 청주·인천 출발</span></p>
             <div className={styles.price}>
               <span className={styles.promoLabel}>{s.priceLabel}</span>
@@ -180,7 +180,7 @@ export default function SagaSakuraPage() {
           <p>희망 출발 공항과 여행 인원, 객실을 알려주시면 예약 가능 여부와 최종 금액을 확인해 드립니다.</p>
         </div>
         <div className={styles.callDetails}>
-          <a href={site.phoneHref} className={styles.primary}>{s.inquiryLabel} · {site.phone}</a>
+          <a href={site.phoneHref} className={styles.primary}>{s.inquiryLabel}</a>
           <p className={styles.small}>상담 시간 {site.company.phoneHours}</p>
         </div>
       </div>

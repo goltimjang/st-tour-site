@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (slug === sagaSakura.slug) return {
     title: sagaSakura.searchTitle, description: sagaSakura.summary,
     alternates: { canonical: sagaSakura.path },
-    openGraph: { title: sagaSakura.searchTitle, description: sagaSakura.summary, url: sagaSakura.path, siteName: site.name, locale: "ko_KR", type: "website", images: [{ url: sagaSakura.courses[1].image, alt: sagaSakura.courses[1].caption }] },
-    twitter: { card: "summary_large_image", title: sagaSakura.searchTitle, description: sagaSakura.summary, images: [sagaSakura.courses[1].image] },
+    openGraph: { title: sagaSakura.title, description: sagaSakura.shareDescription, url: sagaSakura.path, siteName: site.name, locale: "ko_KR", type: "website", images: [sagaSakura.shareImage] },
+    twitter: { card: "summary_large_image", title: sagaSakura.title, description: sagaSakura.shareDescription, images: [sagaSakura.shareImage] },
   };
   return {
     title: `${p.title} | 골프투어 상품`,

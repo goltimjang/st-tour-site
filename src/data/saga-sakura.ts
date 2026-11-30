@@ -2,11 +2,13 @@ const base = "/products/saga-sakura-2027";
 const price = "1,390,000원";
 const priceLabel = "12월 사전 특가";
 const priceDisclaimer = "항공료에 따라 상품 금액이 변동될 수 있습니다.";
+const posterLine = "명문 코스 54홀 · 벚꽃 관광 · 온천 휴식";
 
 export const sagaSakura = {
   slug: "saga-sakura-2027",
   title: "일본 사가현 벚꽃 3색 골프투어",
   inquiryLabel: "투어문의",
+  posterLine,
   path: `${base}/`,
   start: "2027-03-28", end: "2027-03-31", duration: "3박 4일",
   date: "2027.03.28(일) ~ 03.31(수)",
@@ -15,6 +17,11 @@ export const sagaSakura = {
   summary: `2027년 3월 28~31일 일본 사가현 골프여행. 청주·인천 출발, 텐잔CC·사가클래식CC·와카키CC 54홀, 다케오 벚꽃 산책과 온천. ${priceLabel} 왕복 항공 포함 1인 ${price}. 항공료에 따라 변동될 수 있습니다.`,
   hotel: "타쿠 시티 호텔 마쓰야",
   poster: { src: `${base}/poster.webp`, width: 1100, height: 1549 },
+  shareDescription: `${posterLine}. 2027년 3월 28일 출발 · 3박 4일`,
+  shareImage: {
+    url: `${base}/share-saga-sakura-20261130.jpg`, width: 1200, height: 630, type: "image/jpeg",
+    alt: "에스티골프투어 일본 사가현 벚꽃 3색 골프투어 안내. 다케오신사의 벚꽃과 사가클래식CC",
+  },
   includes: ["왕복 항공료 · 유류할증료 · 항공 세금", "타쿠 시티 호텔 마쓰야 3박", "조식 3회 · 석식 3회", "총 54홀 그린피 · 카트비 · 로커비 · 입탕세", "일정상 송영차량", "다케오 벚꽃 관광 · 다케오 온천"],
   excludes: ["여행자보험", "중식", "귀국일 석식", "개인 경비"],
   courses: [

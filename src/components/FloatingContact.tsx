@@ -18,7 +18,7 @@ export default function FloatingContact() {
   const product = publishedProducts.find((p) => path.replace(/\/$/, "") === `/products/${p.slug}`);
   if (product?.bookingMode === "phone") {
     return <nav className="contact-bar !grid-cols-1" aria-label="빠른 전화 상담">
-      <a href={site.phoneHref} className="btn btn-royal">{product.slug === sagaSakura.slug ? sagaSakura.inquiryLabel : "전화로 예약 문의"} · {site.phone}</a>
+      <a href={site.phoneHref} className="btn btn-royal">{product.slug === sagaSakura.slug ? sagaSakura.inquiryLabel : `전화로 예약 문의 · ${site.phone}`}</a>
     </nav>;
   }
   const phoneBooking = bookingCourses.some(c => c.bookingMode === "phone" && path.replace(/\/$/, "") === `/booking/${c.slug}`);
