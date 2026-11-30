@@ -20,62 +20,108 @@ export default function SagaSakuraPage() {
   return <article className={styles.page}>
     {schemas.map((ld, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />)}
     <div className={styles.heroBand}>
+      <Image src={s.courses[1].image} alt="" fill preload sizes="100vw" className={styles.heroImage} />
       <div className={styles.wrap}>
         <nav aria-label="현재 위치" className={styles.breadcrumb}><Link href="/products/">해외 골프상품</Link><span>/</span><Link href="/products/country/japan/">일본</Link><span>/</span><span>사가현 벚꽃 골프투어</span></nav>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <h1>일본 사가현 벚꽃<br />3색 골프투어</h1>
-            <p className={styles.lead}>텐잔CC, 사가클래식CC, 와카키CC에서 54홀을 돌고 다케오의 벚꽃길과 온천을 즐기는 여행입니다.</p>
-            <p className={styles.date}>{s.date}<br /><span>3박 4일 · 청주 / 인천 출발</span></p>
+            <p className={styles.lead}>텐잔CC·사가클래식CC·와카키CC 54홀, 다케오 벚꽃길과 온천을 함께 즐기는 봄 골프여행.</p>
+            <p className={styles.date}>{s.date}<span>{s.duration} · 청주·인천 출발</span></p>
             <div className={styles.price}>
               <span className={styles.promoLabel}>{s.priceLabel}</span>
-              <small>왕복 항공 포함 · 1인</small>
-              <strong>{s.price}</strong>
+              <div><strong>{s.price}</strong><small>1인 · 왕복 항공 포함</small></div>
             </div>
-            <p className={styles.small}>{s.priceDisclaimer} 전화로 최종 요금을 안내해 드립니다.</p>
+            <p className={styles.small}>{s.priceDisclaimer}</p>
             <div className={styles.heroActions}>
-              <a href={site.phoneHref} className={styles.primary}>전화로 예약 문의</a>
+              <a href={site.phoneHref} className={styles.primary}>전화 예약 문의</a>
               <a href="#itinerary" className={styles.secondary}>여행 일정 보기</a>
             </div>
           </div>
           <figure className={styles.heroPoster}>
             <a href={s.poster.src} target="_blank" rel="noopener noreferrer" aria-label="사가현 벚꽃 3색 골프투어 포스터 크게 보기 (새 창)">
-              <Image {...s.poster} alt={`${s.title} 홍보 포스터`} preload sizes="(max-width: 767px) calc(100vw - 40px), 432px" />
+              <Image {...s.poster} alt={`${s.title} 홍보 포스터`} sizes="(max-width: 767px) 52px, 304px" />
+              <span>포스터 크게 보기 <span aria-hidden="true">↗</span></span>
             </a>
-            <figcaption>홍보 포스터 · 성과 온천은 연출 이미지입니다.</figcaption>
+            <figcaption>포스터의 성과 온천은 연출 이미지입니다.</figcaption>
           </figure>
         </section>
-        <dl className={styles.facts}>{[["라운드", "3개 코스 · 총 54홀"], ["숙박", "타쿠 시티 호텔 마쓰야 3박"], ["함께 즐겨요", "벚꽃 산책 · 다케오 온천"]].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
       </div>
+    </div>
+    <div className={`${styles.wrap} ${styles.summary}`}>
+      <dl className={styles.facts}>
+        <div><dt>출발 공항</dt><dd>청주·인천</dd></div>
+        <div><dt>라운드</dt><dd>3개 코스 · 총 54홀</dd></div>
+        <div><dt>숙박</dt><dd>{s.hotel} 3박</dd></div>
+        <div><dt>현지 일정</dt><dd>벚꽃 산책 · 다케오 온천</dd></div>
+      </dl>
     </div>
 
     <nav className={`product-section-nav ${styles.sectionNav}`} aria-label="상품 내용 바로가기"><div className={`${styles.wrap} flex overflow-x-auto`}>
       {[["courses", "3색 골프장"], ["itinerary", "여행 일정"], ["stay", "숙박·항공"], ["costs", "포함·별도 비용"], ["conditions", "예약 안내"], ["quote", "전화 문의"], ["faq", "자주 묻는 질문"]].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
     </div></nav>
 
-    <section id="courses" className={`${styles.wrap} ${styles.section}`}>
-      <div className={styles.sectionHead}><h2>사가현에서 만나는 3색 골프</h2><span>텐잔CC, 사가클래식CC, 와카키CC에서 하루 18홀씩 라운드합니다.</span></div>
-      <div className={styles.courseGrid}>{s.courses.map(c => <figure key={c.name} className={styles.course}>
-        <div className={styles.courseImage}><Image src={c.image} alt={c.caption} fill sizes="(max-width: 767px) 100vw, 370px" className="object-cover" /></div>
-        <figcaption><p>{c.day} · 18홀</p><h3>{c.name}</h3><span>{c.description}</span><div className={styles.courseLinks}><a href={c.url} target="_blank" rel="noopener noreferrer">공식 코스 안내</a>{c.original && <a href={c.original} target="_blank" rel="noopener noreferrer">보정 전 사진</a>}</div>{c.original && <p className={styles.retouch}>AI 보정 이미지</p>}</figcaption>
-      </figure>)}</div>
-      <p className={styles.small}>골프장 사진은 각 코스의 공식 사진·영상에서 가져왔습니다. 보정한 이미지는 보정 전 사진도 함께 볼 수 있습니다.</p>
-      <details className={styles.facilities}><summary>클럽하우스 사진도 보기</summary><div className={styles.facilityGrid}>{[["saga-classic-clubhouse", "사가클래식CC · 클럽하우스와 돌다리"], ["wakaki-clubhouse", "와카키CC · 클럽하우스 전경"]].map(([file, caption]) => <figure key={file}><div className={styles.courseImage}><Image src={`/products/saga-sakura-2027/${file}.webp`} alt={caption} fill sizes="(max-width: 767px) 100vw, 550px" className="object-cover" /></div><figcaption className={styles.small}>{caption}</figcaption></figure>)}</div></details>
+    <section id="courses" className={`${styles.section} ${styles.courseBand}`}>
+      <div className={styles.wrap}>
+        <div className={styles.sectionHead}><h2>사가현에서 만나는 3색 골프</h2><span>텐잔CC, 사가클래식CC, 와카키CC에서 하루 18홀씩 라운드합니다.</span></div>
+        <div className={styles.courseGrid}>
+          {s.courses.map(c => <figure key={c.name} className={styles.course}>
+            <div className={styles.courseImage}><Image src={c.image} alt={c.caption} fill sizes="(max-width: 767px) calc(100vw - 40px), 370px" className="object-cover" /></div>
+            <figcaption>
+              <p className={styles.courseDay}>{c.day} · 18홀</p>
+              <h3>{c.name}</h3>
+              <p className={styles.courseDescription}>{c.description}</p>
+              <div className={styles.courseLinks}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer">공식 코스 안내</a>
+                {c.original && <a href={c.original} target="_blank" rel="noopener noreferrer">보정 전 사진</a>}
+              </div>
+              {c.original && <p className={styles.retouch}>AI 보정 이미지</p>}
+            </figcaption>
+          </figure>)}
+        </div>
+        <p className={styles.small}>골프장 사진은 각 코스의 공식 사진·영상에서 가져왔습니다.</p>
+        <details className={styles.facilities}>
+          <summary>클럽하우스 사진도 보기</summary>
+          <div className={styles.facilityGrid}>
+            {[["saga-classic-clubhouse", "사가클래식CC · 클럽하우스와 돌다리"], ["wakaki-clubhouse", "와카키CC · 클럽하우스 전경"]].map(([file, caption]) => <figure key={file}>
+              <div className={styles.courseImage}><Image src={`${s.path}${file}.webp`} alt={caption} fill sizes="(max-width: 767px) calc(100vw - 40px), 550px" className="object-cover" /></div>
+              <figcaption className={styles.small}>{caption}</figcaption>
+            </figure>)}
+          </div>
+        </details>
+      </div>
     </section>
 
     <section className={styles.spring}>
       <div className={`${styles.wrap} ${styles.springGrid}`}>
         <figure><div className={styles.sakuraImage}><Image src="/products/saga-sakura-2027/sakura.webp" alt="일본의 벚꽃 참고 사진, 사가현 방문지나 투어 골프장 촬영 사진 아님" fill sizes="(max-width: 767px) 100vw, 480px" className="object-cover" /></div><figcaption>봄 분위기 참고 사진 · W2z / Wikimedia Commons / CC0</figcaption></figure>
-        <div><h2>다케오의 벚꽃길과 온천</h2><p>3월 29일에는 다케오신사와 시립도서관 주변을 산책합니다. 다음 날에는 사가클래식CC 라운드를 마치고 다케오 온천에서 쉬어갑니다.</p><p>3월 29일 저녁에는 후나모리 사시미 특식을 즐깁니다.</p><p className={styles.small}>벚꽃 개화 시기와 상태는 기온·날씨에 따라 달라집니다.</p></div>
+        <div>
+          <h2>다케오의 벚꽃길과 온천</h2>
+          <dl className={styles.springDates}>
+            <div><dt>3월 29일</dt><dd>다케오신사와 시립도서관 주변을 산책하고, 저녁에는 후나모리 사시미 특식을 즐깁니다.</dd></div>
+            <div><dt>3월 30일</dt><dd>사가클래식CC에서 라운드한 뒤 다케오 온천에서 쉬어갑니다.</dd></div>
+          </dl>
+          <p className={styles.small}>벚꽃 개화 시기와 상태는 기온·날씨에 따라 달라집니다.</p>
+        </div>
       </div>
     </section>
 
     <section id="itinerary" className={`${styles.wrap} ${styles.section}`}>
-      <div className={styles.sectionHead}><p>2027. 3. 28 ~ 3. 31</p><h2>3박 4일 여행 일정</h2></div>
-      <ol className={styles.itinerary}>{s.itinerary.map((d, i) => <li key={d.date}>
-        <div className={styles.day}><span>{i + 1}일차</span><strong>{d.date}</strong><span>{d.weekday}</span></div>
-        <div className={styles.dayPlan}><h3>{d.title}</h3><ul>{d.plan.map(p => <li key={p}>{p}</li>)}</ul><p className={styles.meals}>{d.meal}</p></div>
-      </li>)}</ol>
+      <div className={styles.sectionHead}><h2>3박 4일 여행 일정</h2><span>{s.date}</span></div>
+      <ol className={styles.itinerary}>
+        {s.itinerary.map((d, i) => <li key={d.date}>
+          <details open={i === 0}>
+            <summary>
+              <span className={styles.day}><strong>{i + 1}일차</strong><span>{d.date} {d.weekday}</span></span>
+              <span className={styles.dayTitle}>{d.title}</span>
+            </summary>
+            <div className={styles.dayPlan}>
+              <ul>{d.plan.map(p => <li key={p}>{p}</li>)}</ul>
+              <p className={styles.meals}>{d.meal}</p>
+            </div>
+          </details>
+        </li>)}
+      </ol>
       <p className={styles.small}>항공편이나 날씨, 현지 운영 상황에 따라 일정과 골프장이 바뀔 수 있습니다. 예약 전에 최종 일정을 안내해 드립니다.</p>
     </section>
 
@@ -92,8 +138,10 @@ export default function SagaSakuraPage() {
     <section id="costs" className={`${styles.wrap} ${styles.section}`}>
       <div className={styles.sectionHead}>
         <h2>상품 가격과 포함사항</h2>
-        <span><strong>{s.priceLabel}</strong> · 왕복 항공 포함 1인 {s.price}</span>
-        <span className={styles.small}>{s.priceDisclaimer}</span>
+      </div>
+      <div className={styles.costSummary}>
+        <p><span>{s.priceLabel} · 왕복 항공 포함 1인</span><strong>{s.price}</strong></p>
+        <p>{s.priceDisclaimer}</p>
       </div>
       <div className={styles.costGrid}><div><h3>포함사항</h3><ul>{s.includes.map(x => <li key={x}>{x}</li>)}</ul></div><div><h3>불포함 · 별도 비용</h3><ul>{s.excludes.map(x => <li key={x}>{x}</li>)}</ul><p className={styles.small}>캐디 이용 가능 여부와 비용은 전화로 문의해 주세요.</p></div></div>
     </section>
@@ -118,7 +166,7 @@ export default function SagaSakuraPage() {
           <p>희망 출발 공항과 여행 인원, 객실을 알려주시면 예약 가능 여부와 최종 금액을 확인해 드립니다.</p>
         </div>
         <div className={styles.callDetails}>
-          <a href={site.phoneHref} className={styles.primary}>전화하기 · {site.phone}</a>
+          <a href={site.phoneHref} className={styles.primary}>전화 예약 문의 · {site.phone}</a>
           <p className={styles.small}>상담 시간 {site.company.phoneHours}</p>
         </div>
       </div>
