@@ -60,3 +60,4 @@
 - 일반 벚꽃 사진을 [Pekachu가 2017년 4월 3일 다케오신사에서 촬영한 돌다리·도리이·벚꽃 사진](https://commons.wikimedia.org/wiki/File:Takeo_Shrine_Torii_and_bridge.jpg)으로 교체했다. 사용자 자료의 원본 4842×3632, 웹용 1536×1152. CC BY-SA 4.0, 작성자·출처·크기 조정을 페이지에 표시한다.
 - 신사와 녹나무는 [다케오시 관광협회의 봄 안내](https://www.takeo-kk.net/season/spring.html)를, 온천과 ‘미인의 탕’은 [온천 안내](https://www.takeo-kk.net/spa/)를 바탕으로 정리했다.
 - 숙박은 외관 사진 한 장과 숙박 안내를 표시한다. 예약 절차는 PC에서 오른쪽, 모바일에서 아래쪽 화살표로 연결한다.
+- 모바일에서 신사 사진 영역을 4:3으로 키우고, 촬영 원본의 벚꽃이 있는 상단에 초점을 맞춰 표시한다. 만개 사진 교체에는 해당 촬영 원본과 상품 페이지 게시 허락이 필요하다. [다케오시 관광협회 봄 안내](https://www.takeo-kk.net/season/spring.html)와 [사진 이용 안내](https://www.takeo-kk.net/photo/) 참조.
