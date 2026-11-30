@@ -50,7 +50,7 @@
   font-size: 13px;
 }
 
-.breadcrumb a, .detailLink, .backLink, .springCopy .small a {
+.breadcrumb a, .backLink, .springCopy .small a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -150,7 +150,7 @@
 .secondary { border-color: #bf899e; background: #fff8; color: var(--hero-ink); }
 .secondary:hover { background: #fff; }
 
-.heroBand a:focus-visible, .detailLink:focus-visible, .quote a:focus-visible {
+.heroBand a:focus-visible, .quote a:focus-visible {
   outline-color: var(--blossom);
 }
 
@@ -225,7 +225,7 @@
 .courseDescription { color: var(--muted); font-size: 15px; }
 .spring { border-top: 1px solid var(--line); background: var(--petal-wash); }
 
-.springGrid, .infoGrid {
+.springGrid, .infoGrid, .stayGallery {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(14px, 2.5vw, 28px);
@@ -287,20 +287,13 @@
 .meals { width: fit-content; margin-top: 11px; padding: 6px 10px; background: var(--petal-wash); font-size: 13px; }
 
 .practical { border-block: 1px solid var(--line); background: #fcf6f8; }
+.stayGallery { margin-bottom: 16px; }
+.stayGallery figure { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.stayGallery .tripImage { aspect-ratio: 3 / 2; }
+.stayGallery figcaption { padding: 9px 13px; color: var(--muted); font-size: 14px; font-weight: 700; }
 .infoGrid { align-items: center; }
 .infoGrid .tripImage { border-radius: 12px; }
-.stayImage img { object-position: 50% 66%; }
 .flightImage img { object-position: 50% 40%; }
-.stayImage figcaption {
-  position: absolute;
-  right: 9px;
-  bottom: 9px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--muted);
-  font-size: 12px;
-}
 .costGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 .infoCopy, .costGrid > div {
@@ -314,7 +307,6 @@
 .infoList > div { display: grid; grid-template-columns: minmax(90px, 23%) minmax(0, 1fr); gap: 3px 9px; padding-block: 9px; border-top: 1px solid var(--line); font-size: 15px; }
 .infoList dt { color: var(--muted); }
 .infoList dd { font-weight: 700; }
-.detailLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 3px; color: var(--blossom); font-size: 14px; font-weight: 700; }
 .costGrid > div:first-child { border-top: 3px solid #bb7b95; }
 .costGrid > div:last-child { border-top: 3px solid var(--blossom); background: var(--petal-wash); }
 .costGrid > div:last-child h3 { color: var(--blossom); }
@@ -437,7 +429,7 @@
   .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .facts dd { font-size: 14px; }
 
-  .courseGrid, .springGrid, .infoGrid, .costGrid, .callPanel, .steps { grid-template-columns: minmax(0, 1fr); }
+  .courseGrid, .springGrid, .infoGrid, .stayGallery, .costGrid, .callPanel, .steps { grid-template-columns: minmax(0, 1fr); }
   .steps li { grid-template-columns: 41px minmax(0, 1fr); align-items: start; }
   .itinerary summary { grid-template-columns: 70px minmax(0, 1fr) 14px; gap: 8px; padding: 9px 11px; }
   .dayTitle { font-size: 16px; }

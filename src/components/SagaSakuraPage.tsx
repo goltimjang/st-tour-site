@@ -121,18 +121,25 @@ export default function SagaSakuraPage() {
     <section id="stay" className={styles.practical}>
       <div className={`${styles.wrap} ${styles.section}`}>
         <div className={styles.sectionHead}><h2>숙박 안내</h2></div>
-        <div className={styles.infoGrid}>
-          <figure className={`${styles.tripImage} ${styles.stayImage}`}>
-            <Image src={`${s.path}hotel-travel-luggage.webp`} alt="숙박 여행을 위한 여행용 캐리어" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
-            <figcaption>여행 짐 이미지</figcaption>
+        <div className={styles.stayGallery}>
+          <figure>
+            <div className={styles.tripImage}>
+              <Image src={`${s.path}matsuya-hotel-exterior.webp`} alt={`${s.hotel} 정문과 건물 외관`} fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
+            </div>
+            <figcaption>호텔 외관</figcaption>
           </figure>
-          <div className={styles.infoCopy}>
-            <h3>{s.hotel}</h3>
-            <p>3박 동안 같은 호텔에서 머뭅니다.</p>
-            <dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl>
-            <p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p>
-            <a className={styles.detailLink} href="https://www.asobo-saga.jp/stays/detail/b0188f43-38cb-4d04-b67c-b7c1e4c9fa12" target="_blank" rel="noopener noreferrer">마쓰야 호텔 외관·로비 사진 보기</a>
-          </div>
+          <figure>
+            <div className={styles.tripImage}>
+              <Image src={`${s.path}matsuya-hotel-twin.webp`} alt={`${s.hotel}의 침대 두 개가 있는 트윈 객실`} fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
+            </div>
+            <figcaption>트윈 객실 예시</figcaption>
+          </figure>
+        </div>
+        <div className={styles.infoCopy}>
+          <h3>{s.hotel}</h3>
+          <p>3박 동안 같은 호텔에서 머뭅니다.</p>
+          <dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl>
+          <p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p>
         </div>
       </div>
     </section>
