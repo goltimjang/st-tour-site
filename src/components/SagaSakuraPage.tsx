@@ -83,7 +83,6 @@ export default function SagaSakuraPage() {
               <p className={styles.courseDay}>3월 29일 월요일</p>
               <h3>다케오신사 벚꽃 산책</h3>
               <p>미후네산 동쪽 기슭에 자리한 다케오에서 가장 오래된 신사입니다. 봄이면 돌다리와 도리이 주변을 벚꽃이 물들이고, 본전 뒤 대나무길 끝에는 수령 약 3,000년으로 알려진 녹나무가 서 있습니다.</p>
-              <p className={styles.small}>AI로 보정한 사진</p>
             </div>
           </div>
           <div className={styles.springCard}>
@@ -92,7 +91,6 @@ export default function SagaSakuraPage() {
               <p className={styles.courseDay}>3월 30일 화요일</p>
               <h3>다케오 온천, 미인의 탕</h3>
               <p>붉은 로몬 너머에는 약 1,300년 역사의 다케오 온천이 있습니다. 맑고 부드러운 약알칼리성 온천수로 예부터 ‘미인의 탕’이라 불려 왔습니다.</p>
-              <p className={styles.small}>AI로 보정한 사진</p>
             </div>
           </div>
         </div>

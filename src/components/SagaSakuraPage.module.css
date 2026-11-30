@@ -252,7 +252,6 @@
 .shrineImage img { object-position: center 24%; }
 .springCopy { padding: clamp(15px, 2.6vw, 25px); }
 .springCopy h3 { margin-block: 4px 8px; font-size: clamp(19px, 2.3vw, 25px); font-weight: 800; line-height: 1.4; }
-.springCopy .small { margin-top: 9px; }
 
 .itinerary { display: grid; gap: 10px; list-style: none; }
 .itinerary details { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
