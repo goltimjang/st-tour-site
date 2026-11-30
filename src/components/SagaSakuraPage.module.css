@@ -403,7 +403,11 @@
 @media (max-width: 767px) {
   .wrap { padding-inline: 20px; }
   .breadcrumb { padding-block: 12px 0; font-size: 12px; }
-  .heroImage { object-position: 60% 58%; }
+  .heroImage {
+    max-height: 650px;
+    object-position: 60% 58%;
+    mask-image: linear-gradient(#000 68%, transparent);
+  }
   .heroBand::after {
     background: linear-gradient(90deg, #13241eef 0%, #13241ea8 81%), linear-gradient(0deg, #13241ef5 0%, transparent 78%);
   }
@@ -415,11 +419,7 @@
   .price { margin-top: 14px; }
   .heroActions { margin-top: 13px; }
   .heroActions > a { flex: 1 1 auto; padding-inline: 12px; }
-  .heroPoster { position: relative; width: 100%; max-width: 340px; justify-self: start; margin: 0; text-align: left; }
-  .heroPoster a { display: flex; align-items: center; gap: 6px; padding: 6px 10px; }
-  .heroPoster a > span { padding-block: 0; }
-  .heroPoster img { width: 52px; flex: 0 0 52px; border-radius: 4px; }
-  .heroPoster figcaption { margin-top: 5px; }
+  .heroPoster { width: min(100%, 520px); justify-self: center; margin: 0; }
   .summary { margin-top: -23px; margin-bottom: 17px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts > div { padding: 9px 12px; }

@@ -40,7 +40,11 @@ export default function SagaSakuraPage() {
           </div>
           <figure className={styles.heroPoster}>
             <a href={s.poster.src} target="_blank" rel="noopener noreferrer" aria-label="사가현 벚꽃 3색 골프투어 포스터 크게 보기 (새 창)">
-              <Image {...s.poster} alt={`${s.title} 홍보 포스터`} sizes="(max-width: 767px) 52px, 304px" />
+              <Image
+                {...s.poster}
+                alt={`${s.title} 홍보 포스터`}
+                sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 559px) calc(100vw - 56px), (max-width: 767px) 504px, 288px"
+              />
               <span>포스터 크게 보기 <span aria-hidden="true">↗</span></span>
             </a>
             <figcaption>포스터의 성과 온천은 연출 이미지입니다.</figcaption>
