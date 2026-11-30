@@ -17,15 +17,15 @@ export const sagaSakura = {
   includes: ["왕복 항공료 · 유류할증료 · 항공 세금", "타쿠 시티 호텔 마쓰야 3박", "조식 3회 · 석식 3회", "총 54홀 그린피 · 카트비 · 로커비 · 입탕세", "일정상 송영차량", "다케오 벚꽃 관광 · 다케오 온천"],
   excludes: ["여행자보험", "중식", "귀국일 석식", "개인 경비"],
   courses: [
-    { name: "텐잔CC", day: "3.29 월요일", image: `${base}/tenzan-hole-8-gpt.webp`, caption: "텐잔CC 8번 홀의 그린과 벙커 · AI 보정", original: `${base}/tenzan-hole-8.webp`, description: "넓은 페어웨이와 완만한 기복이 어우러진 텐잔CC에서 첫 18홀 라운드를 시작합니다.", url: "https://tccgolf.com/course/" },
-    { name: "사가클래식CC", day: "3.30 화요일", image: `${base}/saga-classic.webp`, caption: "사가클래식CC · 수변과 비치 벙커가 있는 18번 홀", description: "물가를 따라 이어지는 홀들이 인상적입니다. 18번 홀에서는 수변과 비치 벙커를 한눈에 볼 수 있습니다.", url: "https://cm-g.co.jp/saga/course/in/" },
-    { name: "와카키CC", day: "3.31 수요일", image: `${base}/wakaki-gpt.webp`, caption: "와카키CC 물길과 페어웨이 항공 전경 · AI 보정", original: `${base}/wakaki.webp`, description: "페어웨이 사이로 물길이 이어지고 뒤로는 산 능선이 펼쳐집니다. 마지막 날은 이곳에서 18홀 셀프 라운드를 합니다.", url: "https://booking.pacificgolf.co.jp/guide/125.html" },
+    { name: "텐잔CC", day: "3.29 월요일", image: `${base}/tenzan-hole-8-gpt.webp`, caption: "텐잔CC 8번 홀의 그린과 벙커 · AI 보정", original: `${base}/tenzan-hole-8.webp`, description: "완만한 구릉을 따라 펼쳐지는 넓은 페어웨이에서 첫 라운드를 시작합니다. 8번 홀에선 그린 주변 벙커를 살피며 어프로치의 거리와 방향을 정교하게 잡는 재미가 있습니다." },
+    { name: "사가클래식CC", day: "3.30 화요일", image: `${base}/saga-classic.webp`, caption: "사가클래식CC · 수변과 비치 벙커가 있는 18번 홀", description: "호수와 비치 벙커가 나란히 놓인 18번 홀이 인상적인 코스입니다. 수변 풍경을 감상하며 그린에 다가갈수록, 어느 쪽에 볼을 놓을지 판단하는 묘미가 살아납니다." },
+    { name: "와카키CC", day: "3.31 수요일", image: `${base}/wakaki-gpt.webp`, caption: "와카키CC 물길과 페어웨이 항공 전경 · AI 보정", original: `${base}/wakaki.webp`, description: "산 능선 아래로 페어웨이와 물길이 이어집니다. 아일랜드 그린과 포트 벙커는 정교한 공략을 요구하고, 마지막 홀의 더블 그린은 사가현에서의 마지막 라운드를 장식합니다." },
   ],
   itinerary: [
     { date: "03.28", weekday: "일요일", title: "후쿠오카 도착, 호텔 체크인", plan: ["청주 또는 인천에서 후쿠오카로 출발", "도착 후 송영차량으로 타쿠 시티 호텔 마쓰야 이동", "석식 및 체크인"], meal: "석식: 호텔식 또는 외부식" },
     { date: "03.29", weekday: "월요일", title: "텐잔CC 18홀과 벚꽃 산책", plan: ["호텔 조식 후 텐잔CC 18홀 라운드", "다케오신사 → 녹나무 → 다케오 시립도서관 산책", "저녁 후나모리 사시미 특식"], meal: "조식: 호텔식 / 중식: 개별식 / 석식: 후나모리 사시미 특식" },
     { date: "03.30", weekday: "화요일", title: "사가클래식CC 18홀과 다케오 온천", plan: ["호텔 조식 후 사가클래식CC 18홀 라운드", "라운드 후 다케오 온천욕", "호텔 복귀, 석식 및 휴식"], meal: "조식: 호텔식 / 중식: 개별식 / 석식: 호텔식" },
-    { date: "03.31", weekday: "수요일", title: "와카키CC 18홀, 쇼핑 후 귀국", plan: ["호텔 조식 후 와카키CC 18홀 셀프 라운드", "도스 프리미엄 아울렛 자유 쇼핑 후 후쿠오카공항 이동", "청주 또는 인천으로 귀국"], meal: "조식: 호텔식 / 중식·석식: 개별식" },
+    { date: "03.31", weekday: "수요일", title: "와카키CC 18홀, 쇼핑 후 귀국", plan: ["호텔 조식 후 와카키CC 18홀 라운드", "도스 프리미엄 아울렛 자유 쇼핑 후 후쿠오카공항 이동", "청주 또는 인천으로 귀국"], meal: "조식: 호텔식 / 중식·석식: 개별식" },
   ],
   faq: [
     ["날짜와 출발 공항은 어떻게 되나요?", "2027년 3월 28일 일요일부터 31일 수요일까지 3박 4일입니다. 청주와 인천 중 희망 출발 공항을 말씀해 주세요. 이용 가능한 좌석과 항공편은 전화로 확인해 드립니다."],

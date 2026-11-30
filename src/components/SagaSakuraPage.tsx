@@ -39,15 +39,11 @@ export default function SagaSakuraPage() {
             </div>
           </div>
           <figure className={styles.heroPoster}>
-            <a href={s.poster.src} target="_blank" rel="noopener noreferrer" aria-label="사가현 벚꽃 3색 골프투어 포스터 크게 보기 (새 창)">
-              <Image
-                {...s.poster}
-                alt={`${s.title} 홍보 포스터`}
-                sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 559px) calc(100vw - 56px), (max-width: 767px) 504px, 288px"
-              />
-              <span>포스터 크게 보기 <span aria-hidden="true">↗</span></span>
-            </a>
-            <figcaption>배경과 포스터 속 성·온천은 연출 이미지입니다.</figcaption>
+            <Image
+              {...s.poster}
+              alt={`${s.title} 홍보 포스터`}
+              sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 559px) calc(100vw - 56px), (max-width: 767px) 504px, 288px"
+            />
           </figure>
         </section>
       </div>
@@ -71,37 +67,34 @@ export default function SagaSakuraPage() {
               <p className={styles.courseDay}>{c.day} · 18홀</p>
               <h3>{c.name}</h3>
               <p className={styles.courseDescription}>{c.description}</p>
-              <div className={styles.courseLinks}>
-                <a href={c.url} target="_blank" rel="noopener noreferrer">공식 코스 안내</a>
-                {c.original && <a href={c.original} target="_blank" rel="noopener noreferrer">보정 전 사진</a>}
-              </div>
-              {c.original && <p className={styles.retouch}>AI 보정 이미지</p>}
             </figcaption>
           </figure>)}
         </div>
-        <p className={styles.small}>골프장 사진은 각 코스의 공식 사진·영상에서 가져왔습니다.</p>
-        <details className={styles.facilities}>
-          <summary>클럽하우스 사진도 보기</summary>
-          <div className={styles.facilityGrid}>
-            {[["saga-classic-clubhouse", "사가클래식CC · 클럽하우스와 돌다리"], ["wakaki-clubhouse", "와카키CC · 클럽하우스 전경"]].map(([file, caption]) => <figure key={file}>
-              <div className={styles.courseImage}><Image src={`${s.path}${file}.webp`} alt={caption} fill sizes="(max-width: 767px) calc(100vw - 40px), 550px" className="object-cover" /></div>
-              <figcaption className={styles.small}>{caption}</figcaption>
-            </figure>)}
-          </div>
-        </details>
       </div>
     </section>
 
     <section className={styles.spring}>
-      <div className={`${styles.wrap} ${styles.springGrid}`}>
-        <figure><div className={styles.sakuraImage}><Image src="/products/saga-sakura-2027/sakura.webp" alt="일본의 벚꽃 참고 사진, 사가현 방문지나 투어 골프장 촬영 사진 아님" fill sizes="(max-width: 767px) 100vw, 480px" className="object-cover" /></div><figcaption>봄 분위기 참고 사진 · W2z / Wikimedia Commons / CC0</figcaption></figure>
-        <div>
-          <h2>다케오의 벚꽃길과 온천</h2>
-          <dl className={styles.springDates}>
-            <div><dt>3월 29일</dt><dd>다케오신사와 시립도서관 주변을 산책하고, 저녁에는 후나모리 사시미 특식을 즐깁니다.</dd></div>
-            <div><dt>3월 30일</dt><dd>사가클래식CC에서 라운드한 뒤 다케오 온천에서 쉬어갑니다.</dd></div>
-          </dl>
-          <p className={styles.small}>벚꽃 개화 시기와 상태는 기온·날씨에 따라 달라집니다.</p>
+      <div className={`${styles.wrap} ${styles.section}`}>
+        <div className={styles.sectionHead}><h2>다케오의 벚꽃길과 온천</h2></div>
+        <div className={styles.springGrid}>
+          <div className={styles.springCard}>
+            <div className={styles.tripImage}><Image src={`${s.path}spring-blossoms.webp`} alt="일본의 봄, 가지마다 활짝 핀 벚꽃" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" /></div>
+            <div className={styles.springCopy}>
+              <p className={styles.courseDay}>3월 29일 월요일</p>
+              <h3>다케오신사 벚꽃 산책</h3>
+              <p>텐잔CC 라운드를 마친 뒤 다케오신사와 시립도서관 일대를 걷습니다. 저녁에는 후나모리 사시미 특식을 즐깁니다.</p>
+              <p className={styles.small}>개화 시기와 상태는 기온과 날씨에 따라 달라집니다.</p>
+            </div>
+          </div>
+          <div className={styles.springCard}>
+            <div className={styles.tripImage}><Image src={`${s.path}takeo-onsen-romon.webp`} alt="사가현 다케오 온천의 붉은 로몬 입구" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" /></div>
+            <div className={styles.springCopy}>
+              <p className={styles.courseDay}>3월 30일 화요일</p>
+              <h3>다케오 온천에서 휴식</h3>
+              <p>사가클래식CC 라운드 후 다케오 온천에서 쉬어갑니다. 사진은 온천 입구의 붉은 로몬입니다.</p>
+              <p className={styles.small}><a href="https://commons.wikimedia.org/wiki/File:Takeo_Onsen_Romon_20230510.jpg">사진 Viy4092</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -127,10 +120,35 @@ export default function SagaSakuraPage() {
 
     <section id="stay" className={styles.practical}>
       <div className={`${styles.wrap} ${styles.section}`}>
-        <div className={styles.sectionHead}><h2>숙박과 출발 안내</h2></div>
+        <div className={styles.sectionHead}><h2>숙박 안내</h2></div>
         <div className={styles.infoGrid}>
-          <div><h3>{s.hotel}</h3><p>여행 기간 동안 이 호텔에서 3박합니다.</p><dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl><p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p></div>
-          <div><h3>청주 / 인천 ↔ 후쿠오카</h3><p>전화하실 때 희망 출발 공항을 말씀해 주세요.</p><dl className={styles.infoList}><div><dt>청주 출국</dt><dd>3/28 17:05 → 후쿠오카 18:20</dd></div><div><dt>청주 귀국</dt><dd>3/31 후쿠오카 19:20 → 청주 20:40</dd></div><div><dt>인천편</dt><dd>항공사·시간은 상담 시 개별 확인</dd></div></dl><p className={styles.small}>청주편은 현지 시각 기준 예정입니다. 실제 항공편과 좌석은 예약 전 확인해 드립니다.</p></div>
+          <figure className={`${styles.tripImage} ${styles.stayImage}`}>
+            <Image src={`${s.path}hotel-travel-luggage.webp`} alt="숙박 여행을 위한 여행용 캐리어" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
+            <figcaption>여행 짐 이미지</figcaption>
+          </figure>
+          <div className={styles.infoCopy}>
+            <h3>{s.hotel}</h3>
+            <p>3박 동안 같은 호텔에서 머뭅니다.</p>
+            <dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl>
+            <p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p>
+            <a className={styles.detailLink} href="https://www.asobo-saga.jp/stays/detail/b0188f43-38cb-4d04-b67c-b7c1e4c9fa12" target="_blank" rel="noopener noreferrer">마쓰야 호텔 외관·로비 사진 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flight" className={`${styles.wrap} ${styles.section}`}>
+      <div className={styles.sectionHead}><h2>항공편 안내</h2><span>청주·인천 출발 · 후쿠오카 왕복 항공 포함</span></div>
+      <div className={styles.infoGrid}>
+        <div className={`${styles.tripImage} ${styles.flightImage}`}><Image src={`${s.path}airplane-wing.webp`} alt="비행기 창 너머로 보이는 항공기 날개와 구름" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" /></div>
+        <div className={styles.infoCopy}>
+          <h3>청주 출발 예정 시간</h3>
+          <dl className={styles.infoList}>
+            <div><dt>3월 28일 출국</dt><dd>청주 17:05 → 후쿠오카 18:20</dd></div>
+            <div><dt>3월 31일 귀국</dt><dd>후쿠오카 19:20 → 청주 20:40</dd></div>
+            <div><dt>인천 출발</dt><dd>항공사·출국 및 귀국 시간은 전화로 확인</dd></div>
+          </dl>
+          <p className={styles.small}>모든 시간은 현지 시각입니다. 최종 항공편과 좌석은 예약 전에 확인해 드립니다.</p>
         </div>
       </div>
     </section>
@@ -143,19 +161,19 @@ export default function SagaSakuraPage() {
         <p><span>{s.priceLabel} · 왕복 항공 포함 1인</span><strong>{s.price}</strong></p>
         <p>{s.priceDisclaimer}</p>
       </div>
-      <div className={styles.costGrid}><div><h3>포함사항</h3><ul>{s.includes.map(x => <li key={x}>{x}</li>)}</ul></div><div><h3>불포함 · 별도 비용</h3><ul>{s.excludes.map(x => <li key={x}>{x}</li>)}</ul><p className={styles.small}>캐디 이용 가능 여부와 비용은 전화로 문의해 주세요.</p></div></div>
+      <div className={styles.costGrid}><div><h3>포함사항</h3><ul>{s.includes.map(x => <li key={x}>{x}</li>)}</ul></div><div><h3>불포함 · 별도 비용</h3><ul>{s.excludes.map(x => <li key={x}>{x}</li>)}</ul></div></div>
     </section>
 
     <section id="conditions" className={`${styles.wrap} ${styles.section} ${styles.conditions}`}>
       <div>
         <h2>문의부터 예약까지</h2>
-        <ol>
-          <li><h3>전화로 여행 조건 알려주기</h3><p>인원과 희망 출발 공항, 객실 유형을 말씀해 주세요.</p></li>
-          <li><h3>좌석과 최종 금액 확인</h3><p>항공편·객실·티타임을 확인하고, 추가 비용과 변경·취소 조건을 안내해 드립니다.</p></li>
-          <li><h3>조건 확인 후 예약금 납부</h3><p>예약금은 1인 700,000원이며 일부 항공료가 포함됩니다. 잔금은 확정 금액을 기준으로 출발 20~30일 전 안내해 드립니다.</p></li>
+        <ol className={styles.steps} role="list">
+          <li><span aria-hidden="true">01</span><div><h3>전화로 여행 조건 알려주기</h3><p>인원과 희망 출발 공항, 객실 유형을 말씀해 주세요.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>좌석과 최종 금액 확인</h3><p>항공편·객실·티타임을 확인하고, 추가 비용과 변경·취소 조건을 안내해 드립니다.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>조건 확인 후 예약금 납부</h3><p>예약금은 1인 700,000원이며 일부 항공료가 포함됩니다. 잔금은 확정 금액을 기준으로 출발 20~30일 전 안내해 드립니다.</p></div></li>
         </ol>
         <p className={styles.small}>온천 이용 시 개인 수건을 준비해 주세요. 취소·환불은 입금 전 안내받는 여행계약서와 항공·숙소·골프장의 조건을 확인해 주세요.</p>
-        <ProductActions slug={s.slug} title={s.title} />
+        <ProductActions slug={s.slug} title={s.title} showSavedLink={false} />
       </div>
     </section>
 

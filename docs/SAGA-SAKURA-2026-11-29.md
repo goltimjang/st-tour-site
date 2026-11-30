@@ -46,3 +46,11 @@
 최초 기능 커밋 34604a0의 GitHub Actions 46249822584 빌드·배포 성공, 공개 상품 URL과 실제 화면을 확인했다.
 
 운영 모바일 점검에서 견적 단계 안내가 고정 목차 뒤로 일부 가려지는 것을 확인해 QuoteForm 단계 이동 여백을 목차 높이에 맞게 계산하도록 보완했다. 보완본 로컬 320px 단계 안내 상단 약 163px > 목차 하단 130px, 1280px 상단 약 167px > 하단 130px로 가림 해소 및 가로 넘침 없음을 확인. 이 후속 보완도 빌드·정적·접수 검사 후 배포한다.
+
+## 2026-11-30 모바일 상세 및 현지 일정 사진
+
+- 상단 포스터는 원본 비율로 읽을 수 있도록 펼쳐 두고, 확대 링크와 설명 문구를 삭제했다. 코스 설명에는 [텐잔CC](https://tccgolf.com/course/), [사가클래식CC](https://cm-g.co.jp/saga/course/in/), [와카키CC](https://booking.pacificgolf.co.jp/guide/125.html)의 코스 특성을 반영했다. 보정 사진과 대응 원본의 연결은 기록과 사이트맵에 유지한다.
+- 만개한 일본 벚꽃 `spring-blossoms.webp`는 [Yuki Yoshida의 CC0 사진](https://commons.wikimedia.org/wiki/File:Cherry-blossom-japan_(Unsplash).jpg)으로, 촬영 장소를 다케오신사로 표기하지 않는다. 원본 3456×2304, 웹용 1280×853.
+- 다케오 온천 `takeo-onsen-romon.webp`는 [Viy4092의 실제 로몬 사진](https://commons.wikimedia.org/wiki/File:Takeo_Onsen_Romon_20230510.jpg), CC BY-SA 4.0으로 출처·변경과 라이선스를 페이지에 표시한다. 원본 4032×2688, 웹용 1280×853.
+- 숙박에는 [American Green Travel의 여행 짐 이미지](https://unsplash.com/photos/three-pieces-of-white-luggage-sitting-in-a-room-Whnjjhi8OfQ)를 Unsplash License에 따라 사용하며 마쓰야 호텔 시설로 제시하지 않는다. `hotel-travel-luggage.webp`는 사용한 다운로드본 1200×801의 크기를 유지한다. 실제 외관·로비 사진은 [사가현 공식 관광 안내](https://www.asobo-saga.jp/stays/detail/b0188f43-38cb-4d04-b67c-b7c1e4c9fa12)로 연결한다.
+- 항공 `airplane-wing.webp`는 [Shocksingularity의 CC0 항공기 창가 사진](https://commons.wikimedia.org/wiki/File:Clouds_disappearing_into_a_darkening_blue_sky_over_an_airplane_wing.jpg)이다. 특정 항공사 또는 예정 탑승 기종으로 제시하지 않는다. 회전 반영한 원본 3024×4032, 웹용 1050×1400.

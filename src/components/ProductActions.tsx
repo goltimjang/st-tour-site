@@ -4,7 +4,7 @@ import { useState } from "react";
 import { site } from "@/data/site";
 import { useSavedProducts } from "@/lib/saved-products";
 
-export default function ProductActions({ slug, title }: { slug: string; title: string }) {
+export default function ProductActions({ slug, title, showSavedLink = true }: { slug: string; title: string; showSavedLink?: boolean }) {
   const { ids, ready, toggle, error } = useSavedProducts();
   const [message, setMessage] = useState("");
   const [fallback, setFallback] = useState(false);
@@ -26,7 +26,7 @@ export default function ProductActions({ slug, title }: { slug: string; title: s
     </div>
     <p role="status" className="text-sm text-mute mt-2">{error || message}</p>
     {fallback && <input aria-label="공유할 상품 링크" className="field mt-2" value={url} readOnly onFocus={(e) => e.target.select()} />}
-    <Link href="/saved/" className="inline-block py-2 text-sm text-royaldark underline">저장한 상품 보기</Link>
+    {showSavedLink && <Link href="/saved/" className="inline-block py-2 text-sm text-royaldark underline">저장한 상품 보기</Link>}
     <p className="text-sm text-mute">저장은 현재 브라우저에만 보관됩니다. 예약이나 재고 확보가 아닙니다.</p>
   </div>;
 }

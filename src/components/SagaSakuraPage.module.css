@@ -50,7 +50,7 @@
   font-size: 13px;
 }
 
-.breadcrumb a, .course a, .backLink {
+.breadcrumb a, .detailLink, .backLink, .springCopy .small a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -150,7 +150,7 @@
 .secondary { border-color: #bf899e; background: #fff8; color: var(--hero-ink); }
 .secondary:hover { background: #fff; }
 
-.heroBand a:focus-visible, .courseBand :is(a, summary):focus-visible, .quote a:focus-visible {
+.heroBand a:focus-visible, .detailLink:focus-visible, .quote a:focus-visible {
   outline-color: var(--blossom);
 }
 
@@ -158,31 +158,14 @@
   width: min(100%, 304px);
   justify-self: end;
   margin-right: clamp(0px, 3vw, 42px);
-  text-align: center;
-}
-
-.heroPoster a {
-  display: block;
   padding: 7px;
   border: 1px solid #fff8;
   border-radius: 12px;
   background: var(--paper);
-  color: var(--ink);
   box-shadow: 0 16px 38px #51263d35;
 }
 
-.heroPoster a:hover { background: var(--petal-wash); }
-
-.heroPoster a > span {
-  display: block;
-  padding: 6px 8px 1px;
-  color: var(--blossom);
-  font-size: 14px;
-  font-weight: 800;
-}
-
 .heroPoster img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.heroPoster figcaption { margin-top: 5px; color: var(--hero-ink); font-size: 12px; }
 
 .summary {
   position: relative;
@@ -207,7 +190,7 @@
 .section { padding-block: clamp(44px, 6vw, 84px); }
 .sectionHead { margin-bottom: clamp(18px, 3vw, 30px); }
 
-.section h2, .spring h2 {
+.section h2 {
   font-family: var(--font-display);
   font-size: clamp(26px, 3.1vw, 40px);
   font-weight: 800;
@@ -222,7 +205,7 @@
   background: linear-gradient(var(--paper), var(--petal-wash));
 }
 
-.courseGrid, .facilityGrid {
+.courseGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 24px);
@@ -236,44 +219,37 @@
 }
 
 .courseImage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.course figcaption { padding: 15px 17px 13px; }
+.course figcaption { padding: 16px 18px 20px; }
 .courseDay { color: var(--blossom); font-size: 13px; font-weight: 800; }
 .course h3 { margin-block: 3px 6px; font-size: 22px; font-weight: 800; }
 .courseDescription { color: var(--muted); font-size: 15px; }
-.course a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blossom); font-size: 13px; }
-.course a:focus-visible { outline-offset: -2px; }
-.courseLinks { display: flex; flex-wrap: wrap; column-gap: 16px; }
-.retouch { color: var(--muted); font-size: 12px; }
-.facilities { margin-top: 17px; border-top: 1px solid var(--line); }
-.facilities summary { min-height: 44px; align-content: center; font-weight: 700; cursor: pointer; }
-.facilityGrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 9px; }
-.facilityGrid .courseImage { border-radius: 10px; }
-.facilityGrid figcaption { margin-top: 7px; }
+.spring { border-top: 1px solid var(--line); background: var(--petal-wash); }
 
-.spring { background: var(--petal-wash); }
-
-.springGrid, .callPanel {
+.springGrid, .infoGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 6vw, 72px);
+  gap: clamp(14px, 2.5vw, 28px);
 }
 
-.springGrid { padding-block: clamp(34px, 5vw, 64px); }
-.sakuraImage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; }
-.sakuraImage img { object-position: 68% 50%; }
-.spring figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; }
-
-.springDates { margin-top: 14px; }
-.springDates > div {
-  display: grid;
-  grid-template-columns: 66px minmax(0, 1fr);
-  gap: 6px 12px;
-  padding-block: 10px;
-  border-bottom: 1px solid #e3cfd6;
+.springCard {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
 }
-.springDates dt { color: var(--blossom); font-weight: 800; }
-.springDates dd { max-width: 43ch; }
+
+.tripImage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--petal);
+}
+
+.tripImage img { object-fit: cover; }
+.springCopy { padding: clamp(15px, 2.6vw, 25px); }
+.springCopy h3 { margin-block: 4px 8px; font-size: clamp(19px, 2.3vw, 25px); font-weight: 800; line-height: 1.4; }
+.springCopy .small { margin-top: 9px; }
+.springCopy .small a { color: var(--muted); }
 
 .itinerary { display: grid; gap: 10px; list-style: none; }
 .itinerary details { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
@@ -311,19 +287,34 @@
 .meals { width: fit-content; margin-top: 11px; padding: 6px 10px; background: var(--petal-wash); font-size: 13px; }
 
 .practical { border-block: 1px solid var(--line); background: #fcf6f8; }
-.infoGrid, .costGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.infoGrid { align-items: center; }
+.infoGrid .tripImage { border-radius: 12px; }
+.stayImage img { object-position: 50% 66%; }
+.flightImage img { object-position: 50% 40%; }
+.stayImage figcaption {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+}
+.costGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
-.infoGrid > div, .costGrid > div {
+.infoCopy, .costGrid > div {
   padding: clamp(16px, 3vw, 28px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
 }
-.infoGrid h3, .costGrid h3 { margin-bottom: 8px; font-size: 21px; font-weight: 800; }
+.infoCopy h3, .costGrid h3 { margin-bottom: 8px; font-size: 21px; font-weight: 800; }
 .infoList { margin-top: 15px; }
-.infoList > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); padding-block: 9px; border-top: 1px solid var(--line); font-size: 15px; }
+.infoList > div { display: grid; grid-template-columns: minmax(90px, 23%) minmax(0, 1fr); gap: 3px 9px; padding-block: 9px; border-top: 1px solid var(--line); font-size: 15px; }
 .infoList dt { color: var(--muted); }
 .infoList dd { font-weight: 700; }
+.detailLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 3px; color: var(--blossom); font-size: 14px; font-weight: 700; }
 .costGrid > div:first-child { border-top: 3px solid #bb7b95; }
 .costGrid > div:last-child { border-top: 3px solid var(--blossom); background: var(--petal-wash); }
 .costGrid > div:last-child h3 { color: var(--blossom); }
@@ -345,27 +336,48 @@
 .costSummary > p:last-child { color: var(--muted); font-size: 13px; }
 
 .conditions { border-top: 1px solid var(--line); }
-.conditions ol {
+.steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 23px;
+  gap: 13px;
   margin-top: 21px;
-  padding-left: 22px;
-  list-style: decimal;
+  list-style: none;
 }
-.conditions li { padding-left: 4px; }
-.conditions li::marker { color: var(--blossom); font-weight: 800; }
-.conditions h3 { font-size: 17px; font-weight: 800; }
-.conditions li p { color: var(--muted); font-size: 15px; }
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+  min-width: 0;
+  padding: clamp(15px, 2.4vw, 26px);
+  border: 1px solid #e6cad7;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff6fa, #fff 80%);
+  box-shadow: 0 6px 18px #7e3c5911;
+}
+.steps li > span {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 8px;
+  background: var(--petal);
+  color: var(--blossom);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.steps h3 { font-size: 17px; font-weight: 800; line-height: 1.4; }
+.steps p { margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.65; }
 
 .quote { border-block: 1px solid var(--line); background: var(--petal-wash); }
-.callPanel { grid-template-columns: minmax(0, 1fr) auto; }
+.callPanel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 6vw, 72px); }
 .callPanel h2 { margin-bottom: 8px; }
 .callPanel p { max-width: 48ch; color: var(--muted); }
 .callDetails .primary { width: 100%; }
 .callDetails p { margin-top: 8px; text-align: center; }
-:global(body):has(.page) :global(.contact-bar .btn-royal) { background: #87294f; }
-:global(body):has(.page) :global(.contact-bar .btn-royal:hover) { background: #6d1837; }
+:global(body):has(.page) :global(.contact-bar) { border-top-color: #f0bfd2; background: #fff2f7; }
+:global(body):has(.page) :global(.contact-bar .btn-royal) { background: #bd2364; color: #fff; }
+:global(body):has(.page) :global(.contact-bar .btn-royal:hover) { background: #a51c55; }
 
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { grid-template-columns: minmax(0, 1fr) 24px; min-height: 51px; padding-block: 9px; font-weight: 800; }
@@ -388,6 +400,8 @@
     .itinerary details, .costGrid > div { transition: transform .22s ease, box-shadow .22s ease; }
     .itinerary details:hover { transform: scale(1.008); }
     .costGrid > div:hover { transform: translateY(-3px); }
+    .steps li { transition: transform .22s ease, box-shadow .22s ease; }
+    .steps li:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #7e3c5922; }
     .itinerary summary:hover .dayTitle { color: var(--blossom); }
     .courseImage img { transition: transform .32s ease; }
     .course:hover .courseImage img { transform: scale(1.045); }
@@ -423,9 +437,8 @@
   .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .facts dd { font-size: 14px; }
 
-  .courseGrid, .springGrid, .infoGrid, .costGrid, .callPanel, .conditions ol { grid-template-columns: minmax(0, 1fr); }
-  .springGrid > figure { order: 1; }
-  .sakuraImage { aspect-ratio: 16 / 9; }
+  .courseGrid, .springGrid, .infoGrid, .costGrid, .callPanel, .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 41px minmax(0, 1fr); align-items: start; }
   .itinerary summary { grid-template-columns: 70px minmax(0, 1fr) 14px; gap: 8px; padding: 9px 11px; }
   .dayTitle { font-size: 16px; }
   .day span { font-size: 12px; }
@@ -435,4 +448,20 @@
 
 @media (max-width: 359px) {
   .wrap { padding-inline: 16px; }
+  .infoList > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .steps li {
+      animation: step-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes step-enter {
+  from { transform: translateY(9px); }
+  to { transform: translateY(0); }
 }
