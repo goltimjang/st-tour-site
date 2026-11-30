@@ -6,6 +6,7 @@ const priceDisclaimer = "항공료에 따라 상품 금액이 변동될 수 있�
 export const sagaSakura = {
   slug: "saga-sakura-2027",
   title: "일본 사가현 벚꽃 3색 골프투어",
+  inquiryLabel: "투어문의",
   path: `${base}/`,
   start: "2027-03-28", end: "2027-03-31", duration: "3박 4일",
   date: "2027.03.28(일) ~ 03.31(수)",

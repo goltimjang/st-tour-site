@@ -10,7 +10,7 @@ export default function FooterBookingLink() {
 
   return (
     <a href={isSaga ? site.phoneHref : "/#quick-quote"} className="footer-quote">
-      {isSaga ? "전화로 예약 문의" : "무료 견적받기"} <span aria-hidden="true">↗</span>
+      {isSaga ? sagaSakura.inquiryLabel : "무료 견적받기"} <span aria-hidden="true">↗</span>
     </a>
   );
 }

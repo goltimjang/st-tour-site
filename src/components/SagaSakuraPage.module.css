@@ -1,3 +1,8 @@
+:global(body):has(.page) {
+  --saga-inquiry-pink: #c82263;
+  --saga-inquiry-pink-hover: #a91950;
+}
+
 .page {
   --paper: #fffdfa;
   --petal: #f6dce5;
@@ -145,8 +150,12 @@
   font-weight: 800;
 }
 
-.primary { background: var(--blossom); color: white; }
-.primary:hover { background: #6d1837; }
+.primary,
+:global(body):has(.page) :global(.contact-bar .btn-royal),
+:global(body):has(.page) :global(.footer-quote) { background: var(--saga-inquiry-pink); color: white; }
+.primary:hover,
+:global(body):has(.page) :global(.contact-bar .btn-royal:hover),
+:global(body):has(.page) :global(.footer-quote:hover) { background: var(--saga-inquiry-pink-hover); }
 .secondary { border-color: #bf899e; background: #fff8; color: var(--hero-ink); }
 .secondary:hover { background: #fff; }
 
@@ -381,8 +390,6 @@
 .callDetails .primary { width: 100%; }
 .callDetails p { margin-top: 8px; text-align: center; }
 :global(body):has(.page) :global(.contact-bar) { border-top-color: #f0bfd2; background: #fff2f7; }
-:global(body):has(.page) :global(.contact-bar .btn-royal) { background: #bd2364; color: #fff; }
-:global(body):has(.page) :global(.contact-bar .btn-royal:hover) { background: #a51c55; }
 
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { grid-template-columns: minmax(0, 1fr) 24px; min-height: 51px; padding-block: 9px; font-weight: 800; }
