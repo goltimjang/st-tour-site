@@ -20,7 +20,7 @@ export default function SagaSakuraPage() {
   return <article className={styles.page}>
     {schemas.map((ld, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />)}
     <div className={styles.heroBand}>
-      <Image src={s.courses[1].image} alt="" fill preload sizes="100vw" className={styles.heroImage} />
+      <Image src={`${s.path}sakura-poster-hero.webp`} alt="" fill preload sizes="100vw" className={styles.heroImage} />
       <div className={styles.wrap}>
         <nav aria-label="현재 위치" className={styles.breadcrumb}><Link href="/products/">해외 골프상품</Link><span>/</span><Link href="/products/country/japan/">일본</Link><span>/</span><span>사가현 벚꽃 골프투어</span></nav>
         <section className={styles.hero}>
@@ -47,7 +47,7 @@ export default function SagaSakuraPage() {
               />
               <span>포스터 크게 보기 <span aria-hidden="true">↗</span></span>
             </a>
-            <figcaption>포스터의 성과 온천은 연출 이미지입니다.</figcaption>
+            <figcaption>배경과 포스터 속 성·온천은 연출 이미지입니다.</figcaption>
           </figure>
         </section>
       </div>
