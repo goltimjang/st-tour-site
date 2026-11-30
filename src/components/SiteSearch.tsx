@@ -78,7 +78,7 @@ export default function SiteSearch({ onOpen }: { onOpen?: () => void }) {
           <button type="button" onClick={close} className="min-h-11 px-2 text-[15px] font-bold shrink-0">닫기</button>
         </div>
         <div className="overflow-y-auto overscroll-contain p-3">
-          {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.title} sub={`${p.date ?? p.duration} · ${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
+          {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.title} sub={`${p.date ?? p.duration} · ${p.priceLabel ? `${p.priceLabel} ` : ""}${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
           {pageHits.length > 0 && <Group title="여행지 안내·맞춤 상담">{pageHits.map((p) => <Item key={p.href} href={p.href} title={p.label} onGo={close} />)}</Group>}
           {term && (!kr || !ov) && !loadError && <p role="status" className="p-3 text-sm text-mute">골프장 정보를 불러오는 중입니다.</p>}
           {loadError && <div role="status" className="p-3 text-sm"><p>골프장 정보를 불러오지 못했습니다. 상품·여행지 안내는 이용할 수 있습니다.</p><button type="button" className="min-h-11 underline text-royaldark" onClick={() => setAttempt((n) => n + 1)}>다시 불러오기</button></div>}

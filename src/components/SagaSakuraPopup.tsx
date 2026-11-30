@@ -65,11 +65,12 @@ export default function SagaSakuraPopup() {
         </header>
         <Image
           {...tour.poster}
-          alt={`${tour.title} 포스터. 2027년 3월 28~31일, 청주·인천 출발, 왕복 항공 포함 1인 ${tour.price}.`}
+          alt={`${tour.title} 포스터. 2027년 3월 28~31일, 청주·인천 출발.`}
           className={styles.poster}
           sizes="(max-width: 480px) calc(100vw - 24px), 440px"
         />
         <div className={styles.actions}>
+          <p className={styles.priceNote}><strong>{tour.priceLabel}</strong> · 왕복 항공 포함 1인 {tour.price}<br />{tour.priceDisclaimer}</p>
           <Link href={tour.path} onClick={dismiss} className={styles.detailsLink}>사가현 벚꽃투어 상세 보기</Link>
           <label>
             <input type="checkbox" checked={hideToday} onChange={event => setHideToday(event.target.checked)} />

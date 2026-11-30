@@ -15,10 +15,11 @@ import CountryCarousel from "@/components/CountryCarousel";
 import SagaSakuraPopup from "@/components/SagaSakuraPopup";
 import HeroQuoteWidget from "@/components/HeroQuoteWidget";
 import { webPageLd } from "@/data/jsonld";
+import { sagaSakura } from "@/data/saga-sakura";
 
 export const metadata: Metadata = {
   title: "해외 골프여행 상품·맞춤 견적 | 에스티골프투어",
-  description: "베트남 하노이·다낭, 태국, 일본, 중국, 괌 등 해외 골프여행 상품을 지역·출발지별로 비교하세요. 골프텔·다색골프·파크골프와 무료 맞춤 견적 상담.",
+  description: "일본 사가현 벚꽃 골프투어부터 베트남 하노이·다낭, 태국, 중국, 괌까지 해외 골프여행을 비교하세요. 골프텔·다색골프·파크골프와 무료 맞춤 견적 상담.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "에스티골프투어 | 국내·해외 골프투어를 한곳에서",
@@ -35,12 +36,19 @@ export const metadata: Metadata = {
 };
 const homeFaqs = faqs.filter((f) => /미정|어떻게 받|비용이 드|2명이|취소/.test(f.q));
 const countryRows = [
+  { name: "일본", slug: "japan", description: "사가현 벚꽃 3색 골프부터 미야자키·가고시마까지", products: [sagaSakura.slug, "hana-67b49d0d8a63", "hana-f2c173f5369f"] },
   { name: "베트남", slug: "vietnam", description: "하노이부터 다낭, 나트랑까지", products: ["hana-b1557629f0e5", "hana-912f5b4e8824"], festival: true },
   { name: "태국", slug: "thailand", description: "방콕·파타야·치앙마이에서 즐기는 라운드", products: ["hana-cd8cbf27d594", "hana-bf3c78d5f18c", "hana-7a170301d0df"] },
-  { name: "일본", slug: "japan", description: "사가현 벚꽃 3색 골프부터 미야자키·가고시마까지", products: ["saga-sakura-2027", "hana-67b49d0d8a63", "hana-f2c173f5369f"] },
   { name: "중국", slug: "china", description: "칭다오·샤먼·하이난의 다양한 코스", products: ["hana-3de70b2e8f8e", "hana-d9ec5178e945", "hana-113dba734e28"] },
   { name: "필리핀", slug: "philippines", description: "클락 골프텔부터 여러 코스를 도는 여행까지", products: ["hana-89ed0db8b937", "hana-2ca11e342bc8", "hana-1cde89363822"] },
 ].map(row => ({ ...row, items: row.products.map(slug => publishedProducts.find(p => p.slug === slug && p.country === row.name && !p.photoPending)).filter(p => p !== undefined) }));
+
+const homeCountryOrder = new Set([...countryRows.map(row => row.slug), ...catalogCountries.map(country => country.slug)]);
+const homeCountries = [...homeCountryOrder].flatMap(slug => {
+  const country = catalogCountries.find(item => item.slug === slug);
+  return country ? [{ slug, name: country.name, image: country.image, count: country.products.length }] : [];
+});
+
 export default function Home() {
   return <>
     <SagaSakuraPopup />
@@ -50,14 +58,21 @@ export default function Home() {
       <Image src="/images/hero.jpg" alt="바다와 페어웨이가 어우러진 골프장" fill priority sizes="100vw" className="object-cover opacity-40" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy/95 to-navy/30" />
       <div className="relative mx-auto max-w-6xl px-5 py-8 sm:py-12 grid lg:grid-cols-[1fr_1.05fr] gap-7 lg:gap-14 items-center">
-        <div className="text-white"><h1 className="headline text-[25px] sm:text-[40px] leading-snug mb-5">가고 싶은 나라와 골프장,<br />나만의 골프여행을 함께.</h1><p className="text-white/90 text-base sm:text-lg leading-relaxed mb-6">국내 500여 곳·해외 {site.stats.countries}개국 골프장 정보로, 원하는 골프여행을 에스티골프투어와 준비하세요.</p><Link href="/products/" className="btn bg-white text-navy">골프여행 상품 보기</Link></div>
+        <div className="text-white">
+          <h1 className="headline text-[25px] sm:text-[40px] leading-snug mb-5">가고 싶은 나라와 골프장,<br />나만의 골프여행을 함께.</h1>
+          <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-6">국내 500여 곳·해외 {site.stats.countries}개국 골프장 정보로, 원하는 골프여행을 에스티골프투어와 준비하세요.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href={sagaSakura.path} className="btn bg-[#f9e8ee] text-[#6d1837]">사가현 벚꽃투어 보기</Link>
+            <Link href="/products/" className="btn border border-white/60 text-white">전체 골프여행 보기</Link>
+          </div>
+        </div>
         <HeroQuoteWidget />
       </div>
     </section>
 
     <section className="mx-auto max-w-6xl px-5 py-6 sm:py-9">
       <div className="flex justify-between items-end gap-4 mb-5"><div><p className="eyebrow text-golddeep mb-1">골프여행, 어디로 갈까요?</p><h2 className="headline text-2xl sm:text-3xl">나라별로 골라보세요</h2></div><Link href="/products/" className="text-sm font-semibold text-mute py-2 shrink-0">전체 상품 →</Link></div>
-      <CountryCarousel countries={catalogCountries.map(c => ({ slug: c.slug, name: c.name, image: c.image, count: c.products.length }))} />
+      <CountryCarousel countries={homeCountries} featuredSlug="japan" />
     </section>
 
     <div className="home-country-tours mx-auto max-w-6xl px-5 pt-4 pb-10 sm:pb-14">

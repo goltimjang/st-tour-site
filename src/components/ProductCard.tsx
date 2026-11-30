@@ -14,7 +14,9 @@ export default function ProductCard({ product: p }: { product: Product }) {
       <p className="mt-3 text-sm text-mute">{p.duration} · {p.fixedDeparture ? p.date : "출발일 선택"}</p>
       <div className="mt-auto pt-5">
         <p className="text-xs text-mute">{p.flightIncluded ? "왕복 항공 포함 · 1인" : p.quoteNotice ? "현지 구성 가능 여부 먼저 상담" : p.priceFrom ? "항공 제외 · 1인 참고가" : "항공 제외 · 현지 일정"}</p>
+        {p.priceLabel && <p className="mt-1 text-sm font-bold text-[#8d2248]">{p.priceLabel}</p>}
         <p className="text-[23px] font-bold tracking-tight text-navy">{p.price}</p>
+        {p.priceLabel && p.priceNote && <p className="mt-1 text-xs text-mute">{p.priceNote}</p>}
         <Link href={`/products/${p.slug}/#quote`} className="product-quote-link mt-4 flex min-h-11 items-center justify-between border-t border-line pt-3 text-sm font-bold text-royaldark">{p.fixedDeparture ? "이 일정으로 견적 요청" : "출발일 선택 · 견적 요청"} <span aria-hidden="true">→</span></Link>
       </div>
     </div>

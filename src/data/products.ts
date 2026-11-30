@@ -47,6 +47,7 @@ export type Product = {
   /** 정가 (할인 표시용, 없으면 생략) */
   priceOriginal?: string;
   priceNote?: string;
+  priceLabel?: string;
   /** 예: "2026.12.13(일) ~ 12.17(목)" */
   date?: string;
   /** 모집 상태 뱃지. 예: "1차 모집 중" */
@@ -77,7 +78,7 @@ export const products: Product[] = [
     galleryCaptions: [saga.courses[1].caption, saga.courses[0].caption, saga.courses[2].caption],
     gallerySubjects: ["course", "course", "course"],
     country: "일본", kind: "해외", area: "사가현", departure: "청주/인천출발", theme: "벚꽃 3색 골프",
-    duration: saga.duration, price: saga.price, priceNote: "1인 · 왕복 항공 포함, 최종 조건은 상담 후 확인",
+    duration: saga.duration, price: saga.price, priceLabel: saga.priceLabel, priceNote: saga.priceDisclaimer,
     flightIncluded: true, fixedDeparture: true, date: saga.date,
     includes: saga.includes, excludes: saga.excludes,
     itinerary: saga.itinerary.map((d, i) => ({day: `${i + 1}일차 · ${d.date}`, summary: d.title, plan: d.plan.join("\n")})),

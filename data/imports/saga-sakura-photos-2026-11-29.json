@@ -1,17 +1,18 @@
 [
   {
-    "output": "/products/saga-sakura-2027/tenzan.webp",
+    "output": "/products/saga-sakura-2027/tenzan-hole-8.webp",
     "facility": "텐잔CC",
     "subject": "course",
-    "sourceFile": "포스터 제작소스/포스터_골프장_사진/01_텐잔CC/원본/01_추천_페어웨이와_연못_항공전경.jpg",
-    "sourceUrl": "https://tccgolf.com/wp-content/uploads/slide_movie_ten_04.mp4",
-    "officialPage": "https://tccgolf.com/",
-    "sourceWidth": 1920,
-    "sourceHeight": 874,
-    "outputWidth": 1600,
-    "outputHeight": 728,
+    "sourceFile": "포스터 제작소스/포스터_골프장_사진/01_텐잔CC/원본/03_8번홀_그린과_벙커.jpg",
+    "sourceUrl": "https://tccgolf.com/wp-content/uploads/movie_hole_08_01.mp4",
+    "officialPage": "https://tccgolf.com/course/",
+    "sourceWidth": 640,
+    "sourceHeight": 360,
+    "outputWidth": 640,
+    "outputHeight": 360,
     "generated": false,
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-11-30",
+    "selection": "그린과 벙커의 형태가 한눈에 들어오는 8번 홀 항공 장면"
   },
   {
     "output": "/products/saga-sakura-2027/saga-classic.webp",

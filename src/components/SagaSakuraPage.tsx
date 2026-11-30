@@ -15,7 +15,7 @@ export default function SagaSakuraPage() {
       url: `${site.domain}${s.path}`, image: `${site.domain}${s.courses[1].image}`, touristType: "골프여행",
       provider: { "@id": `${site.domain}/#organization` },
       itinerary: { "@type": "ItemList", itemListElement: s.courses.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Place", name: c.name } })) },
-      offers: { "@type": "Offer", price: s.priceValue, priceCurrency: "KRW", url: `${site.domain}${s.path}`, description: "2027년 3월 28~31일 · 1인 기준 · 왕복 항공 포함 · 항공·객실 가능 여부와 최종 조건은 상담 후 확인" } },
+      offers: { "@type": "Offer", name: s.priceLabel, price: s.priceValue, priceCurrency: "KRW", url: `${site.domain}${s.path}`, description: `2027년 3월 28~31일 · 1인 기준 · 왕복 항공 포함. ${s.priceDisclaimer}` } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return <article className={styles.page}>
@@ -29,8 +29,12 @@ export default function SagaSakuraPage() {
             <h1>사가현 벚꽃<br />3색 골프투어</h1>
             <p className={styles.lead}>3개 코스 54홀, 다케오 벚꽃 산책과 온천</p>
             <p className={styles.date}>{s.date}<br /><span>3박 4일 · 청주 / 인천 출발</span></p>
-            <div className={styles.price}><small>왕복 항공 포함 · 1인</small><strong>{s.price}</strong></div>
-            <p className={styles.small}>항공편·객실별 최종 조건은 견적에서 확인하세요.</p>
+            <div className={styles.price}>
+              <span className={styles.promoLabel}>{s.priceLabel}</span>
+              <small>왕복 항공 포함 · 1인</small>
+              <strong>{s.price}</strong>
+            </div>
+            <p className={styles.small}>{s.priceDisclaimer} 최종 금액은 견적에서 확인하세요.</p>
             <div className={styles.heroActions}>
               <a href="#quote" className={styles.primary}>이 여행 무료 견적받기</a>
               <a href="#itinerary" className={styles.secondary}>여행 일정 보기</a>
@@ -88,12 +92,16 @@ export default function SagaSakuraPage() {
     </section>
 
     <section id="costs" className={`${styles.wrap} ${styles.section}`}>
-      <div className={styles.sectionHead}><h2>상품 가격과 포함사항</h2><span>왕복 항공 포함 1인 {s.price}</span></div>
+      <div className={styles.sectionHead}>
+        <h2>상품 가격과 포함사항</h2>
+        <span><strong>{s.priceLabel}</strong> · 왕복 항공 포함 1인 {s.price}</span>
+        <span className={styles.small}>{s.priceDisclaimer}</span>
+      </div>
       <div className={styles.costGrid}><div><h3>포함사항</h3><ul>{s.includes.map(x => <li key={x}>{x}</li>)}</ul></div><div><h3>불포함 · 별도 비용</h3><ul>{s.excludes.map(x => <li key={x}>{x}</li>)}</ul><p className={styles.small}>캐디 이용 여부·비용 등 안내에 없는 조건은 예약 전 확인해주세요.</p></div></div>
     </section>
 
     <section id="conditions" className={`${styles.wrap} ${styles.section} ${styles.conditions}`}>
-      <div><h2>문의부터 예약까지</h2><ol>{[["여행 조건 보내기", "출발 공항·인원·희망 객실을 남겨주세요."], ["가능 여부와 최종 견적 확인", "항공·객실·티타임, 추가 비용과 취소 조건을 확인합니다."], ["예약 조건 확인 후 입금", "예약금 1인 700,000원(일부 항공료 포함). 잔금 690,000원은 출발 20~30일 전 안내합니다."]].map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ol><p className={styles.small}>개별 추가 비용이 발생하면 최종 금액과 잔금은 달라질 수 있습니다. 온천 이용 시 개인 수건을 준비해주세요. 취소·환불은 입금 전 제공되는 여행계약서와 항공·숙소·골프장별 조건을 확인해주세요.</p><ProductActions slug={s.slug} title={s.title} /></div>
+      <div><h2>문의부터 예약까지</h2><ol>{[["여행 조건 보내기", "출발 공항·인원·희망 객실을 남겨주세요."], ["가능 여부와 최종 견적 확인", "항공·객실·티타임, 추가 비용과 취소 조건을 확인합니다."], ["예약 조건 확인 후 입금", "예약금 1인 700,000원(일부 항공료 포함). 잔금은 확정 견적을 기준으로 출발 20~30일 전 안내합니다."]].map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ol><p className={styles.small}>개별 추가 비용이 발생하면 최종 금액과 잔금은 달라질 수 있습니다. 온천 이용 시 개인 수건을 준비해주세요. 취소·환불은 입금 전 제공되는 여행계약서와 항공·숙소·골프장별 조건을 확인해주세요.</p><ProductActions slug={s.slug} title={s.title} /></div>
     </section>
 
     <section id="quote" className={`${styles.quote} product-section`}>
