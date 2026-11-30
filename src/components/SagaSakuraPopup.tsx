@@ -70,7 +70,6 @@ export default function SagaSakuraPopup() {
           sizes="(max-width: 480px) calc(100vw - 24px), 440px"
         />
         <div className={styles.actions}>
-          <p className={styles.priceNote}><strong>{tour.priceLabel}</strong> · 왕복 항공 포함 1인 {tour.price}<br />{tour.priceDisclaimer}</p>
           <Link href={tour.path} onClick={dismiss} className={styles.detailsLink}>사가현 벚꽃투어 상세 보기</Link>
           <label>
             <input type="checkbox" checked={hideToday} onChange={event => setHideToday(event.target.checked)} />

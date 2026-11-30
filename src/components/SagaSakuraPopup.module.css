@@ -52,21 +52,12 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: max(150px, calc(100dvh - 246px));
+  max-height: max(150px, calc(100dvh - 184px));
   object-fit: contain;
   background: #faedf2;
 }
 
 .actions { padding: 12px 14px 4px; }
-
-.priceNote {
-  margin-bottom: 8px;
-  font-size: 12px;
-  line-height: 1.55;
-  text-align: center;
-}
-
-.priceNote strong { color: #8d2248; }
 
 .detailsLink {
   display: flex;
