@@ -54,3 +54,9 @@
 - 다케오 온천 `takeo-onsen-romon.webp`는 [Viy4092의 실제 로몬 사진](https://commons.wikimedia.org/wiki/File:Takeo_Onsen_Romon_20230510.jpg), CC BY-SA 4.0으로 출처·변경과 라이선스를 페이지에 표시한다. 원본 4032×2688, 웹용 1280×853.
 - 숙박의 캐리어 사진과 외부 사진 링크를 제거했다. 사용자가 사용을 허용한 [제휴 하나투어 해외 골프 상품 JKG324261201TW2](https://cp.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=JKG324261201TW2)의 ‘호텔 & 관광지’ 탭에서 타쿠 시티 호텔 마쓰야 사진을 대조해 외관과 트윈 객실을 선정했다. 외관은 간판과 정문이 보이는 [1470×891 원본](https://image.hanatour.com/usr/cms/resize/0_0/2026/04/27/10000/0a5332e6-a5d1-4321-b002-573feb2df24b.png)을 1280×776 WebP로 변환했다. 트윈 객실은 침대 두 개가 보이는 [1208×890 원본](https://image.hanatour.com/usr/cms/resize/0_0/2026/04/27/10000/189716b3-e03c-4e5d-b2d7-e7d5db8dad12.png)의 크기를 유지했다. 사진은 객실 배정을 보장하는 용도로 쓰지 않는다.
 - 항공 `airplane-wing.webp`는 [Shocksingularity의 CC0 항공기 창가 사진](https://commons.wikimedia.org/wiki/File:Clouds_disappearing_into_a_darkening_blue_sky_over_an_airplane_wing.jpg)이다. 특정 항공사 또는 예정 탑승 기종으로 제시하지 않는다. 회전 반영한 원본 3024×4032, 웹용 1050×1400.
+
+## 2026-11-30 다케오 소개 및 예약 순서
+
+- 일반 벚꽃 사진을 [Pekachu가 2017년 4월 3일 다케오신사에서 촬영한 돌다리·도리이·벚꽃 사진](https://commons.wikimedia.org/wiki/File:Takeo_Shrine_Torii_and_bridge.jpg)으로 교체했다. 사용자 자료의 원본 4842×3632, 웹용 1536×1152. CC BY-SA 4.0, 작성자·출처·크기 조정을 페이지에 표시한다.
+- 신사와 녹나무는 [다케오시 관광협회의 봄 안내](https://www.takeo-kk.net/season/spring.html)를, 온천과 ‘미인의 탕’은 [온천 안내](https://www.takeo-kk.net/spa/)를 바탕으로 정리했다.
+- 숙박은 외관 사진 한 장과 숙박 안내를 표시한다. 예약 절차는 PC에서 오른쪽, 모바일에서 아래쪽 화살표로 연결한다.

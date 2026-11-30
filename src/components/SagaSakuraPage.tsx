@@ -78,20 +78,20 @@ export default function SagaSakuraPage() {
         <div className={styles.sectionHead}><h2>다케오의 벚꽃길과 온천</h2></div>
         <div className={styles.springGrid}>
           <div className={styles.springCard}>
-            <div className={styles.tripImage}><Image src={`${s.path}spring-blossoms.webp`} alt="일본의 봄, 가지마다 활짝 핀 벚꽃" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" /></div>
+            <div className={`${styles.tripImage} ${styles.shrineImage}`}><Image src={`${s.path}takeo-shrine-blossoms.webp`} alt="벚꽃이 피어난 다케오신사의 돌다리와 도리이" fill sizes="(max-width: 767px) calc(100vw - 40px), 640px" /></div>
             <div className={styles.springCopy}>
               <p className={styles.courseDay}>3월 29일 월요일</p>
               <h3>다케오신사 벚꽃 산책</h3>
-              <p>텐잔CC 라운드를 마친 뒤 다케오신사와 시립도서관 일대를 걷습니다. 저녁에는 후나모리 사시미 특식을 즐깁니다.</p>
-              <p className={styles.small}>개화 시기와 상태는 기온과 날씨에 따라 달라집니다.</p>
+              <p>미후네산 동쪽 기슭에 자리한 다케오에서 가장 오래된 신사입니다. 봄이면 돌다리와 도리이 주변을 벚꽃이 물들이고, 본전 뒤 대나무길 끝에는 수령 약 3,000년으로 알려진 녹나무가 서 있습니다.</p>
+              <p className={styles.small}><a href="https://commons.wikimedia.org/wiki/File:Takeo_Shrine_Torii_and_bridge.jpg">사진 Pekachu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</p>
             </div>
           </div>
           <div className={styles.springCard}>
-            <div className={styles.tripImage}><Image src={`${s.path}takeo-onsen-romon.webp`} alt="사가현 다케오 온천의 붉은 로몬 입구" fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" /></div>
+            <div className={`${styles.tripImage} ${styles.onsenImage}`}><Image src={`${s.path}takeo-onsen-romon.webp`} alt="사가현 다케오 온천의 붉은 로몬 입구" fill sizes="(max-width: 767px) calc(100vw - 40px), 470px" /></div>
             <div className={styles.springCopy}>
               <p className={styles.courseDay}>3월 30일 화요일</p>
-              <h3>다케오 온천에서 휴식</h3>
-              <p>사가클래식CC 라운드 후 다케오 온천에서 쉬어갑니다. 사진은 온천 입구의 붉은 로몬입니다.</p>
+              <h3>다케오 온천, 미인의 탕</h3>
+              <p>붉은 로몬 너머에는 약 1,300년 역사의 다케오 온천이 있습니다. 맑고 부드러운 약알칼리성 온천수로 예부터 ‘미인의 탕’이라 불려 왔습니다.</p>
               <p className={styles.small}><a href="https://commons.wikimedia.org/wiki/File:Takeo_Onsen_Romon_20230510.jpg">사진 Viy4092</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</p>
             </div>
           </div>
@@ -121,25 +121,16 @@ export default function SagaSakuraPage() {
     <section id="stay" className={styles.practical}>
       <div className={`${styles.wrap} ${styles.section}`}>
         <div className={styles.sectionHead}><h2>숙박 안내</h2></div>
-        <div className={styles.stayGallery}>
-          <figure>
-            <div className={styles.tripImage}>
-              <Image src={`${s.path}matsuya-hotel-exterior.webp`} alt={`${s.hotel} 정문과 건물 외관`} fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
-            </div>
-            <figcaption>호텔 외관</figcaption>
-          </figure>
-          <figure>
-            <div className={styles.tripImage}>
-              <Image src={`${s.path}matsuya-hotel-twin.webp`} alt={`${s.hotel}의 침대 두 개가 있는 트윈 객실`} fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
-            </div>
-            <figcaption>트윈 객실 예시</figcaption>
-          </figure>
-        </div>
-        <div className={styles.infoCopy}>
-          <h3>{s.hotel}</h3>
-          <p>3박 동안 같은 호텔에서 머뭅니다.</p>
-          <dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl>
-          <p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p>
+        <div className={styles.infoGrid}>
+          <div className={styles.tripImage}>
+            <Image src={`${s.path}matsuya-hotel-exterior.webp`} alt={`${s.hotel} 정문과 건물 외관`} fill sizes="(max-width: 767px) calc(100vw - 40px), 560px" />
+          </div>
+          <div className={styles.infoCopy}>
+            <h3>{s.hotel}</h3>
+            <p>3박 동안 같은 호텔에서 머뭅니다.</p>
+            <dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl>
+            <p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p>
+          </div>
         </div>
       </div>
     </section>
