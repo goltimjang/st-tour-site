@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { sagaSakura as tour } from "@/data/saga-sakura";
 import styles from "./SagaSakuraPopup.module.css";
 
@@ -17,11 +17,9 @@ export default function SagaSakuraPopup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
-  const [hideToday, setHideToday] = useState(false);
 
   function dismiss() {
     try {
-      if (hideToday) localStorage.setItem(storageKey, todayInKorea());
       sessionStorage.setItem(storageKey, "closed");
     } catch {
       // Keep the close action available when browser storage is blocked.
@@ -34,6 +32,7 @@ export default function SagaSakuraPopup() {
     if (["#quick-quote", "#quote"].includes(window.location.hash)) return;
     if (Date.now() >= departureTime) return;
     try {
+      // Honor any same-day suppression saved before the checkbox was removed.
       if (sessionStorage.getItem(storageKey) || localStorage.getItem(storageKey) === todayInKorea()) return;
     } catch {
       // The popup can still be dismissed without browser storage.
@@ -63,19 +62,14 @@ export default function SagaSakuraPopup() {
           <h2 ref={titleRef} tabIndex={-1} id="saga-popup-title">{tour.title}</h2>
           <button type="button" onClick={dismiss} aria-label="사가현 투어 팝업 닫기">닫기 ×</button>
         </header>
-        <Image
-          {...tour.poster}
-          alt={`${tour.title} 포스터. 2027년 3월 28~31일, 청주·인천 출발.`}
-          className={styles.poster}
-          sizes="(max-width: 480px) calc(100vw - 24px), 440px"
-        />
-        <div className={styles.actions}>
-          <Link href={tour.path} onClick={dismiss} className={styles.detailsLink}>사가현 벚꽃투어 상세 보기</Link>
-          <label>
-            <input type="checkbox" checked={hideToday} onChange={event => setHideToday(event.target.checked)} />
-            오늘 하루 보지 않기
-          </label>
-        </div>
+        <Link href={tour.path} onNavigate={dismiss} className={styles.posterLink} aria-label={`${tour.title} 상세 보기`}>
+          <Image
+            {...tour.poster}
+            alt={`${tour.title} 포스터. 2027년 3월 28~31일, 청주·인천 출발.`}
+            className={styles.poster}
+            sizes="(max-width: 480px) calc(100vw - 24px), 440px"
+          />
+        </Link>
       </div>
     </dialog>
   );
