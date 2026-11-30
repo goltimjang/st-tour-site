@@ -78,12 +78,12 @@ export default function SagaSakuraPage() {
         <div className={styles.sectionHead}><h2>다케오의 벚꽃길과 온천</h2></div>
         <div className={styles.springGrid}>
           <div className={styles.springCard}>
-            <div className={`${styles.tripImage} ${styles.shrineImage}`}><Image src={`${s.path}takeo-shrine-blossoms.webp`} alt="벚꽃이 피어난 다케오신사의 돌다리와 도리이" fill sizes="(max-width: 767px) calc(100vw - 40px), 640px" /></div>
+            <div className={`${styles.tripImage} ${styles.shrineImage}`}><Image src={`${s.path}takeo-shrine-blossoms-retouched.webp`} alt="벚꽃이 피어난 다케오신사의 돌다리와 도리이, AI 보정 이미지" fill sizes="(max-width: 767px) calc(100vw - 40px), 640px" /></div>
             <div className={styles.springCopy}>
               <p className={styles.courseDay}>3월 29일 월요일</p>
               <h3>다케오신사 벚꽃 산책</h3>
               <p>미후네산 동쪽 기슭에 자리한 다케오에서 가장 오래된 신사입니다. 봄이면 돌다리와 도리이 주변을 벚꽃이 물들이고, 본전 뒤 대나무길 끝에는 수령 약 3,000년으로 알려진 녹나무가 서 있습니다.</p>
-              <p className={styles.small}><a href="https://commons.wikimedia.org/wiki/File:Takeo_Shrine_Torii_and_bridge.jpg">사진 Pekachu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</p>
+              <p className={styles.small}>AI로 보정한 사진</p>
             </div>
           </div>
           <div className={styles.springCard}>

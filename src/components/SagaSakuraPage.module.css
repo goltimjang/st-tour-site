@@ -448,7 +448,6 @@
   .courseGrid, .springGrid, .infoGrid, .costGrid, .callPanel, .steps { grid-template-columns: minmax(0, 1fr); }
   .springCard .tripImage { aspect-ratio: 8 / 5; height: auto; }
   .springCard .shrineImage { aspect-ratio: 4 / 3; }
-  .shrineImage img { transform: scale(1.4); transform-origin: 28% 24%; }
   .steps { --step-gap: 34px; }
   .steps li { grid-template-columns: 41px minmax(0, 1fr); align-items: start; }
   .steps li:not(:last-child)::after {
