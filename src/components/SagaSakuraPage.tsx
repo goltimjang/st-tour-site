@@ -61,10 +61,6 @@ export default function SagaSakuraPage() {
       </dl>
     </div>
 
-    <nav className={`product-section-nav ${styles.sectionNav}`} aria-label="상품 내용 바로가기"><div className={`${styles.wrap} flex overflow-x-auto`}>
-      {[["courses", "3색 골프장"], ["itinerary", "여행 일정"], ["stay", "숙박·항공"], ["costs", "포함·별도 비용"], ["conditions", "예약 안내"], ["quote", "전화 문의"], ["faq", "자주 묻는 질문"]].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-    </div></nav>
-
     <section id="courses" className={`${styles.section} ${styles.courseBand}`}>
       <div className={styles.wrap}>
         <div className={styles.sectionHead}><h2>사가현에서 만나는 3색 골프</h2><span>텐잔CC, 사가클래식CC, 와카키CC에서 하루 18홀씩 라운드합니다.</span></div>
@@ -163,7 +159,7 @@ export default function SagaSakuraPage() {
       </div>
     </section>
 
-    <section id="quote" className={`${styles.quote} product-section`}>
+    <section id="quote" className={styles.quote}>
       <div className={`${styles.wrap} ${styles.section} ${styles.callPanel}`}>
         <div>
           <h2>사가현 골프투어 전화 예약 문의</h2>
