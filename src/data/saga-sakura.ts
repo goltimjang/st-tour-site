@@ -19,8 +19,8 @@ export const sagaSakura = {
   poster: { src: `${base}/poster.webp`, width: 1100, height: 1549 },
   shareDescription: `${posterLine}. 2027년 3월 28일 출발 · 3박 4일`,
   shareImage: {
-    url: `${base}/share-saga-sakura-blossom.jpg`, width: 1200, height: 630, type: "image/jpeg",
-    alt: "에스티골프투어 일본 사가현 벚꽃 3색 골프투어 안내. 벚꽃이 핀 다케오신사 참배로",
+    url: `${base}/share-saga-sakura-golf.jpg`, width: 1200, height: 630, type: "image/jpeg",
+    alt: "일본 사가현 벚꽃 3색 골프투어 안내. 사가클래식CC 18번 홀과 다케오신사 벚꽃을 합성한 홍보 이미지",
   },
   includes: ["왕복 항공료 · 유류할증료 · 항공 세금", "타쿠 시티 호텔 마쓰야 3박", "조식 3회 · 석식 3회", "총 54홀 그린피 · 카트비 · 로커비 · 입탕세", "일정상 송영차량", "다케오 벚꽃 관광 · 다케오 온천"],
   excludes: ["여행자보험", "중식", "귀국일 석식", "개인 경비"],
