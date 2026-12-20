@@ -1,0 +1,82 @@
+.dialog {
+  --width: min(440px, 100vw - 24px, max(300px, (100dvh - 80px) * .8));
+  /* Keep the controls still while the two poster heights alternate. */
+  position: fixed;
+  inset: 0;
+  width: var(--width);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: max(12px, (100dvh - 52px - var(--width) * 1549 / 1100) / 2) auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  color: #132544;
+  box-shadow: 0 20px 65px #07193155;
+}
+
+.dialog::backdrop {
+  background: #0b182d99;
+  backdrop-filter: blur(3px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+}
+
+.header:focus { outline: none; }
+.header h2 { margin-inline: 6px; font-weight: 800; font-size: 15px; line-height: 1.3; }
+
+.header button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.header button:hover { background: #f1f5fb; }
+.header button:focus-visible, .posterLink:focus-visible { outline-offset: -3px; }
+.header button[aria-pressed] { color: #54627b; }
+.header button[aria-pressed="true"] {
+  color: #0734ad;
+  background: #eaf0ff;
+}
+.header .playback { display: grid; place-items: center; margin-left: auto; }
+.close { margin-left: auto; }
+.playback + .close { margin-left: 0; }
+
+.viewport {
+  overflow: hidden;
+  width: 100%;
+  max-height: calc(100dvh - 80px);
+  transition: aspect-ratio .4s ease;
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  touch-action: pan-y pinch-zoom;
+}
+
+.posterLink { display: block; flex: 0 0 100%; min-width: 0; }
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 80px);
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport { transition: none; }
+}
+:global(body):has(.dialog[open]) { overflow: hidden; }
+:global(body):has(.dialog[open]) :global(.contact-bar) { display: none; }
