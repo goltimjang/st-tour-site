@@ -15,7 +15,7 @@ const promotions = [
     title: winter.title,
     path: `/booking/${winter.slug}/`,
     poster: { src: winter.preview, width: 1280, height: 1600 },
-    until: Date.parse("2027-02-01T00:00:00+09:00"),
+    until: winter.endsAt,
   },
   {
     label: "사가현 벚꽃",

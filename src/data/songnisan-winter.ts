@@ -2,6 +2,7 @@
 export const winter = {
   slug: "songnisan",
   title: "속리산CC 겨울 골프 페스타",
+  endsAt: Date.parse("2027-02-01T00:00:00+09:00"),
   period: "2026.12.18 ~ 2027.01.31",
   teeTimes: "09:40 ~ 12:07 전 시간대",
   limit: "선착순 200팀 한정",

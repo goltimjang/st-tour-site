@@ -428,6 +428,7 @@ body:has(.site-search-dialog[open]) .contact-bar { display: none; }
 .country-products-track { display: flex; margin-left: -20px; touch-action: pan-y pinch-zoom; }
 .country-products-slide { flex: 0 0 calc(100% / 3); min-width: 0; padding-left: 20px; }
 .country-products-slide > article { height: 100%; }
+.booking-banners .country-products-slide { flex-basis: 100%; }
 .country-products .product-card > a { aspect-ratio: 16 / 10; }
 .country-products .product-card h3 { min-height: 2.6em; }
 .country-products .product-card { box-shadow: 0 3px 10px #06143e05; }

@@ -3,10 +3,15 @@
 import { Children, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 
-/** Three products, with a second cycle to allow a seamless three-card desktop loop. */
-export default function CountryProductCarousel({ children, label }: { children: ReactNode; label: string }) {
+export default function CountryProductCarousel({ children, label, banner = false }: {
+  children: ReactNode;
+  label: string;
+  banner?: boolean;
+}) {
   const cards = Children.toArray(children);
   const count = cards.length;
+  // Only the three-card country shelves need a second cycle for desktop looping.
+  const slides = banner ? cards : [...cards, ...cards];
   const viewportId = useId();
   const root = useRef<HTMLDivElement>(null);
   const hold = useRef({ mouse: false, focus: false, drag: false });
@@ -15,7 +20,7 @@ export default function CountryProductCarousel({ children, label }: { children: 
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(true);
   const [selected, setSelected] = useState(0);
-  const [inView, setInView] = useState<number[]>([0, 1, 2]);
+  const [inView, setInView] = useState<number[]>(banner ? [0] : [0, 1, 2]);
   const [viewportRef, api] = useEmblaCarousel({ loop: true, align: "start", duration: 40, inViewThreshold: .5 });
 
   useEffect(() => {
@@ -61,7 +66,7 @@ export default function CountryProductCarousel({ children, label }: { children: 
     if (right) api?.scrollPrev(reduced); else api?.scrollNext(reduced);
   };
 
-  return <div ref={root} className="country-products" role="region" aria-roledescription="슬라이드" aria-label={label} data-country-carousel={label}>
+  return <div ref={root} className={banner ? "country-products booking-banners" : "country-products"} role="region" aria-roledescription="슬라이드" aria-label={label} data-country-carousel={banner ? undefined : label}>
     <div id={viewportId} ref={viewportRef} className={`country-products-viewport${api ? " is-ready" : ""}`} tabIndex={0} aria-label={`${label}, 좌우 방향키 또는 드래그로 이동`}
       onMouseEnter={() => { hold.current.mouse = matchMedia("(hover: hover)").matches; }}
       onMouseLeave={() => { hold.current.mouse = false; lastMove.current = Date.now(); }}
@@ -69,7 +74,7 @@ export default function CountryProductCarousel({ children, label }: { children: 
       onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) { hold.current.focus = false; lastMove.current = Date.now(); } }}
       onKeyDown={e => { if (e.target === e.currentTarget && ["ArrowLeft", "ArrowRight"].includes(e.key)) { e.preventDefault(); move(e.key === "ArrowRight"); } }}>
       <div className="country-products-track">
-        {[...cards, ...cards].map((card, index) => <div key={index} className="country-products-slide" role="group" aria-roledescription="상품" aria-label={`${index % count + 1} / ${count}`} aria-hidden={!inView.includes(index)} inert={!inView.includes(index)}>{card}</div>)}
+        {slides.map((card, index) => <div key={index} className="country-products-slide" role="group" aria-roledescription="상품" aria-label={`${index % count + 1} / ${count}`} aria-hidden={!inView.includes(index)} inert={!inView.includes(index)}>{card}</div>)}
       </div>
     </div>
     <div className="country-products-controls">
