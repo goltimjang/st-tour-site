@@ -1,5 +1,29 @@
 [
  {
+  "src": "/events/royalcc-2026-group.webp",
+  "full": "/events/royalcc-2026-group-large.webp",
+  "event": "royalcc-2026",
+  "w": 900,
+  "h": 448,
+  "caption": "로얄CC 클럽 페스티벌 · 참가자 단체 사진"
+ },
+ {
+  "src": "/events/royalcc-2026-trophy.webp",
+  "full": "/events/royalcc-2026-trophy-large.webp",
+  "event": "royalcc-2026",
+  "w": 900,
+  "h": 521,
+  "caption": "로얄CC 클럽 페스티벌 · 트로피 시상 기념사진"
+ },
+ {
+  "src": "/events/royalcc-2026-stage.webp",
+  "full": "/events/royalcc-2026-stage-large.webp",
+  "event": "royalcc-2026",
+  "w": 900,
+  "h": 542,
+  "caption": "로얄CC 클럽 페스티벌 · 시상식 무대 기념사진"
+ },
+ {
   "src": "/events/e01.webp",
   "w": 1180,
   "h": 640,

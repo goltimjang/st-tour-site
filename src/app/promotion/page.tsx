@@ -7,6 +7,7 @@ import { royalcc, royalQuote } from "@/data/royalcc";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
 import ProductActions from "@/components/ProductActions";
 import Reveal from "@/components/Reveal";
+import EventGallery from "@/components/EventGallery";
 
 export const metadata: Metadata = {
   title: "로얄CC 클럽 페스티벌 2026 | 베트남 하노이 골프 페스티벌",
@@ -143,6 +144,11 @@ export default function PromotionPage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section id="event-photos" className="product-section pb-14 sm:pb-20">
+        <h2 className="headline mx-auto max-w-6xl px-5 mb-6 text-2xl sm:text-3xl">2026 로얄CC 클럽 페스티벌 현장</h2>
+        <EventGallery royalOnly />
       </section>
 
       {/* 특별 초청 프로 */}

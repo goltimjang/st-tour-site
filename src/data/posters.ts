@@ -4,6 +4,10 @@ export type Poster = { src: string; title: string; sub?: string };
 
 export const posters: Poster[] = [
   {
+    src: "/posters/songnisan-winter-2026.webp",
+    title: "속리산CC 겨울 골프 페스타",
+  },
+  {
     src: "/posters/royalcc2026.webp",
     title: "로얄CC 클럽 페스티벌 2026",
   },

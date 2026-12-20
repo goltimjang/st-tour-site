@@ -89,13 +89,13 @@ export default function AboutPage() {
       </section>
 
       {/* 직접 만든 대회들: 다크 밴드 (포스터) */}
-      <section className="bg-navydeep text-white overflow-hidden">
+      <section id="posters" className="scroll-mt-24 bg-navydeep text-white overflow-hidden">
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-2">
           <Reveal>
             <p className="eyebrow text-sky mb-2">Tournaments</p>
-            <h2 className="headline text-2xl sm:text-3xl mb-3">직접 만든 대회들</h2>
+            <h2 className="headline text-2xl sm:text-3xl mb-3">골프대회와 시즌 행사</h2>
             <p className="text-white/70 max-w-2xl">
-              하노이 월드 스크린골프 페스티벌, 더힐 클럽 페스티벌, 세종 챔피언십. 에스티골프투어가 주최하고 주관한 대회의 공식 포스터입니다.
+              속리산CC 겨울 골프 페스타부터 로얄CC 클럽 페스티벌까지, 에스티골프투어의 행사 포스터를 만나보세요.
             </p>
           </Reveal>
         </div>
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       {/* 현장 스케치: 라이트 (사진) */}
-      <section className="bg-paper overflow-hidden border-b border-line">
+      <section id="event-photos" className="scroll-mt-24 bg-paper overflow-hidden border-b border-line">
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-4">
           <Reveal>
             <p className="eyebrow text-royal mb-2">On Site</p>

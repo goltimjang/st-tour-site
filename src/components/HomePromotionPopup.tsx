@@ -37,7 +37,7 @@ export default function HomePromotionPopup() {
   const [viewportRef, api] = useEmblaCarousel({ loop: true, watchFocus: false, duration: 30 });
 
   useEffect(() => {
-    if (["#quick-quote", "#quote"].includes(window.location.hash)) return;
+    if (["#quick-quote", "#quote", "#event-photos"].includes(window.location.hash)) return;
     try {
       const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
       if (sessionStorage.getItem(storageKey) || localStorage.getItem(storageKey) === today) return;
