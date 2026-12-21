@@ -50,9 +50,13 @@ for item in manifest['icons']:
 for item in manifest['shortcuts']:
  assert (ROOT/item['url'].lstrip('/')/'index.html').is_file(), 'manifest shortcut missing'
 for route in ['/promotion/', '/products/royalcc-festival-2026/']:
+ html=(ROOT/route.strip('/')/'index.html').read_text()
+ assert '행사 종료' in html and '선착순 1차 모집 진행 중' not in html
+ assert '/overseas/vietnam/?flexible=1#quote' in pages[route].links
  for ld in pages[route].ld:
   if ld.get('@type') in ['Product','Event']:
-   assert 'availability' not in ld.get('offers',{}), 'unverified inventory must not be asserted'
+   assert 'offers' not in ld, 'archived event must not present offers'
+assert 'quote' in pages['/overseas/vietnam/'].ids, 'new quote destination must exist'
 assert 'noindex' in (ROOT/'saved/index.html').read_text(), 'personal saved page must not be indexed'
 if errors: raise SystemExit('\n'.join(sorted(set(errors))))
 print(f'PASS: {len(pages)} pages, unique H1/canonical, structured data, local links/anchors/assets, static stats and sitemap')

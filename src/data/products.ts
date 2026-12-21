@@ -130,7 +130,7 @@ export const products: Product[] = [
 ];
 
 export const publishedProducts = products
-  .filter((p) => p.published)
+  .filter((p) => p.published && p.slug !== "royalcc-festival-2026")
   .sort((a, b) => {
     const order = ["베트남", "태국", "일본", "중국", "필리핀", "괌·사이판", "말레이시아", "라오스", "인도네시아", "하와이·미국", "스코틀랜드", "튀르키예", "멕시코"];
     const rank = (country: string) => { const i = order.indexOf(country); return i < 0 ? 99 : i; };

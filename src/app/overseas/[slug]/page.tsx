@@ -127,7 +127,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
           <QuoteForm type="overseas" key={d.slug} prefillCountry={d.name} />
         </div>
         <div className="space-y-5">
-          {slug === "vietnam" && <div className="rounded-2xl border border-line bg-white p-6"><p className="text-sm font-bold text-golddeep">현재 안내 중인 상품</p><h2 className="text-xl font-bold mt-2">하노이 로얄CC 클럽 페스티벌</h2><p className="text-mute my-3">12월 13일 출발 · 3박 5일 · 총 54홀. 항공 포함 상품의 일정과 별도 비용을 확인하세요.</p><Link href="/promotion/" className="btn btn-royal">상품 조건과 간편 견적 보기</Link></div>}
+          {slug === "vietnam" && <div className="rounded-2xl border border-line bg-white p-6"><p className="text-sm font-bold text-golddeep">행사 종료</p><h2 className="text-xl font-bold mt-2">하노이 로얄CC 클럽 페스티벌</h2><p className="text-mute my-3">2026년 12월 13~17일에 진행된 행사입니다. 지난 일정과 현장 사진을 확인하세요.</p><Link href="/promotion/" className="btn btn-light">행사 기록 보기</Link></div>}
           {faqs.map((f) => (
             <div key={f.q} className="rounded-2xl border border-line bg-white p-6 sm:p-7">
               <h2 className="font-bold text-[18px] mb-3">{f.q}</h2>

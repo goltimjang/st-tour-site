@@ -81,7 +81,7 @@ export default function Home() {
           {row.festival && <FestivalProductCard />}
           {row.items.map(p => <ProductCard key={p.slug} product={p} />)}
         </CountryProductCarousel>
-        {row.festival && <p className="text-xs text-mute mt-3 leading-relaxed">로얄CC 페스티벌은 왕복 항공 포함 행사입니다. 일반 상품은 항공 제외 기준이며 최종 조건은 상세페이지와 견적에서 확인해주세요.</p>}
+        {row.festival && <p className="text-xs text-mute mt-3 leading-relaxed">로얄CC 페스티벌은 종료된 행사입니다. 일반 상품은 항공 제외 기준이며 최종 조건은 각 상품의 견적에서 확인해주세요.</p>}
       </section>)}
     </div>
 
