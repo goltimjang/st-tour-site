@@ -58,8 +58,8 @@ export default function PrivacyPage() {
             </div>
             <div className="rounded-xl bg-paper p-4">
               <h3 className="font-bold">Plus Five Five, Inc. (Resend) · 담당자 메일 알림</h3>
-              <p className="mt-2">처리 항목: 접수번호, 알림 시각, 관리자 접수함 주소, 회사 수신 메일 주소. 자동 접수 알림에는 고객 이름·연락처·여행 조건을 넣지 않습니다. 미국 사업자의 서비스이며 메일 발송 리전은 일본(도쿄)으로 설정되어 있습니다. 전송·운영 과정에서 미국 및 일본에서 처리될 수 있습니다.</p>
-              <p className="mt-2">이전 시점·방법: 문의 저장 후 암호화된 연결로 전달합니다. 목적: 담당자에게 새 접수 사실 알림. 메일·로그 보관: 현재 요금제의 서비스 기준 30일. 문의: support@resend.com · <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline">Resend 개인정보 안내</a></p>
+              <p className="mt-2">처리 항목: 접수번호, 알림 시각, 관리자 접수함 주소, 회사 수신 메일 주소. 2026년 12월 28일 개정 안내에 동의한 신규 문의에 한하여 희망 여행지·골프장·일정·인원 또는 팀 수와 선택형 여행 조건(기간, 항공, 숙박, 시간대, 라운드, 예산), 추가 요청 메모의 유무를 담당자 메일로 전달합니다. 고객 이름·연락처·이메일 및 자유롭게 입력한 요청사항 원문은 넣지 않으며 기존 안내에 동의한 접수는 기존 방식으로 처리합니다. 미국 사업자의 서비스이며 메일 발송 리전은 일본(도쿄)으로 설정되어 있습니다. 전송·운영 과정에서 미국 및 일본에서 처리될 수 있습니다.</p>
+              <p className="mt-2">이전 시점·방법: 문의 저장 후 암호화된 연결로 전달합니다. 목적: 담당자에게 새 접수 사실과 최소 견적 조건 알림. 메일·로그 보관: 현재 요금제의 서비스 기준 30일. 문의: support@resend.com · <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline">Resend 개인정보 안내</a></p>
             </div>
             <div className="rounded-xl bg-paper p-4">
               <h3 className="font-bold">솔라피 주식회사 · 주식회사 카카오 · 접수 알림톡</h3>

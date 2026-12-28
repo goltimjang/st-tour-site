@@ -32,7 +32,7 @@ export interface Dependencies {
   ) => Promise<import("./alimtalk").AlimtalkResult>;
   admin(request: Request, env: Env): Promise<string | null>;
   captcha(token: string, request: Request, env: Env): Promise<boolean>;
-  send(env: Env, receipt: string, key: string): Promise<{ id: string }>;
+  send(env: Env, receipt: string, key: string, summary?: string): Promise<{ id: string }>;
 }
 export class HttpError extends Error {
   constructor(

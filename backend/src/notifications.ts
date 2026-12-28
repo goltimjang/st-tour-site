@@ -1,5 +1,6 @@
 import type { Dependencies, Env } from "./types";
-export async function send(env: Env, receipt: string, key: string) {
+import { inquirySummary } from "./inquiry-summary";
+export async function send(env: Env, receipt: string, key: string, summary?: string) {
   if (
     !env.RESEND_API_KEY ||
     !env.MAIL_FROM ||
@@ -18,7 +19,7 @@ export async function send(env: Env, receipt: string, key: string) {
       from: env.MAIL_FROM,
       to: [env.MAIL_TO],
       subject: `[에스티골프투어] 새 문의 ${receipt}`,
-      text: `새 문의가 저장되었습니다.\n접수번호: ${receipt}\n관리자 접수함: ${env.ADMIN_ORIGIN}/admin/\n\n고객 연락처와 여행 조건은 로그인 후 확인하세요.`,
+      text: `새 문의가 저장되었습니다.\n접수번호: ${receipt}\n관리자 접수함: ${env.ADMIN_ORIGIN}/admin/\n\n${summary ? summary + "\n\n고객 연락처와 추가 요청 원문은 로그인 후 확인하세요." : "고객 연락처와 여행 조건은 로그인 후 확인하세요."}`,
     }),
     signal: AbortSignal.timeout(10000),
   });
@@ -56,13 +57,13 @@ export async function drain(env: Env, deps: Dependencies, onlyId = "") {
     } else {
       try {
         const inquiry = await env.DB.prepare(
-          "SELECT receipt FROM inquiries WHERE id=?",
+          "SELECT receipt,kind,payload,consent_version FROM inquiries WHERE id=?",
         )
           .bind(id)
-          .first<{ receipt: string }>();
+          .first<{ receipt: string; kind: string; payload: string; consent_version: string }>();
         if (!inquiry) throw new Error("inquiry_missing");
         provider = (
-          await deps.send(env, inquiry.receipt, `inquiry-notice/${id}`)
+          await deps.send(env, inquiry.receipt, `inquiry-notice/${id}`, env.MAIL_TO === "goltimjang@gmail.com" ? inquirySummary(inquiry) : undefined)
         ).id;
         state = "accepted"; // Provider accepted. This does not assert inbox delivery.
       } catch (e) {

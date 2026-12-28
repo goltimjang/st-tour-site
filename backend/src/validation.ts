@@ -1,4 +1,5 @@
 import { HttpError } from "./types";
+import { LEGACY_CONSENT_VERSION, SUMMARY_CONSENT_VERSION } from "./inquiry-summary";
 export async function readJson(request: Request) {
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     throw new HttpError(415, "json_required");
@@ -70,7 +71,7 @@ export function validate(body: unknown) {
   const bad = () => new HttpError(400, "invalid_inquiry");
   if (!body || typeof body !== "object" || Array.isArray(body)) throw bad();
   const b = body as Record<string, unknown>;
-  if (b.consent !== true || b.consentVersion !== "2026-10-11-backend-v2")
+  if (b.consent !== true || (b.consentVersion !== LEGACY_CONSENT_VERSION && b.consentVersion !== SUMMARY_CONSENT_VERSION))
     throw new HttpError(400, "consent_required");
   if (
     typeof b.requestKey !== "string" ||

@@ -9,16 +9,16 @@ const deps: Dependencies = {
       ? "test-admin@example.invalid"
       : null,
   captcha: async (token) => token === "test-valid-token",
-  send: async (env, receipt, key) => {
+  send: async (env, receipt, key, summary) => {
     const mode = await env.DB.prepare(
       "SELECT mode FROM test_mail LIMIT 1",
     ).first<{ mode: string }>();
     if (mode?.mode === "blocked") throw new Error("mail_not_configured");
     if (mode?.mode === "fail") throw new Error("mail_temporary_error");
     await env.DB.prepare(
-      "INSERT OR IGNORE INTO test_sent(key,receipt) VALUES(?,?)",
+      "INSERT OR IGNORE INTO test_sent(key,receipt,summary) VALUES(?,?,?)",
     )
-      .bind(key, receipt)
+      .bind(key, receipt, summary ?? null)
       .run();
     return { id: "mock-" + key };
   },

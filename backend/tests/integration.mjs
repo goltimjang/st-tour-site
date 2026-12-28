@@ -25,6 +25,7 @@ const mf = new Miniflare(
       SOLAPI_API_KEY: "mock-key",
       SOLAPI_API_SECRET: "mock-secret",
       ADMIN_EMAILS: "test-admin@example.invalid",
+      MAIL_TO: "goltimjang@gmail.com",
     },
   }),
 );
@@ -41,7 +42,7 @@ try {
   for (const statement of schema.split(";").filter((x) => x.trim()))
     await db.prepare(statement).run();
   await db.exec(
-    "CREATE TABLE test_mail (mode TEXT); INSERT INTO test_mail VALUES('success'); CREATE TABLE test_sent (key TEXT PRIMARY KEY,receipt TEXT);",
+    "CREATE TABLE test_mail (mode TEXT); INSERT INTO test_mail VALUES('success'); CREATE TABLE test_sent (key TEXT PRIMARY KEY,receipt TEXT,summary TEXT);",
   );
   const payload = {
     접수번호: "ST-TEST-0001",
@@ -144,7 +145,8 @@ try {
     409,
     "key collision",
   );
-  const parallel = input();
+  check((await db.prepare("SELECT summary FROM test_sent WHERE receipt=?").bind(receipt.receipt).first()).summary, null, "legacy consent never sends summary");
+  const parallel = input({consentVersion: "2026-12-28-backend-v3", payload: {...payload, 지역: "베트남 · 하노이", 희망시기: "2027. 01. 03 ~ 2027. 01. 07 (4박 5일)", 항공: "항공 포함", 이름: "PRIVATENAME", 요청사항: "PRIVATE-MEMO 01012345678 private@example.invalid"}});
   const requests = await Promise.all(
     Array.from({ length: 5 }, () => submit(parallel)),
   );
@@ -154,6 +156,15 @@ try {
     1,
     "concurrent deduplication",
   );
+  await mf.dispatchFetch("https://backend.example/__test/drain");
+  const summaryRow = await db.prepare("SELECT summary FROM test_sent WHERE receipt=?").bind(receipts[0].receipt).first();
+  assert(summaryRow?.summary);
+  assert(summaryRow.summary.includes("베트남 · 하노이"));
+  assert(summaryRow.summary.includes("2027-01-03 ~ 2027-01-07"));
+  assert(summaryRow.summary.includes("항공 포함"));
+  assert(summaryRow.summary.includes("4명"));
+  assert(!/PRIVATENAME|PRIVATE-MEMO|01012345678|private@example.invalid/.test(summaryRow.summary));
+
   check(
     (
       await db
