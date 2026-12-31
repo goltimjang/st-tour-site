@@ -5,6 +5,7 @@ import { site } from "@/data/site";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
 import PosterShelf from "@/components/PosterShelf";
 import EventGallery from "@/components/EventGallery";
+import Brand from "./Brand";
 import History from "./History";
 import styles from "./about.module.css";
 
@@ -40,12 +41,12 @@ export default function AboutPage() {
     </section>
     <nav className={styles.jump} aria-label="회사소개 바로가기">
       <div className={styles.wrap}>
-        <a href="#greeting">대표 인사말</a><a href="#brand">로고 이야기</a><a href="#group">그룹 소개</a>
-        <a href="#history">연혁</a><a href="#posters">행사 포스터</a><a href="#event-photos">현장 사진</a>
+        <a href="#greeting">대표 인사말</a><a href="#brand">브랜드</a><a href="#group">그룹 소개</a>
+        <a href="#history">그룹 역사</a><a href="#posters">행사 포스터</a><a href="#event-photos">현장 사진</a>
       </div>
     </nav>
     <section id="greeting" className={styles.wrap + " " + styles.greeting}>
-      <Image src="/brand/portrait.jpg" alt={`에스티골프투어 ${c.ceo} 대표`} width={1122} height={1402} />
+      <Image src="/brand/ceo-office.webp" alt={`에스티골프투어 ${c.ceo} 대표`} width={1599} height={2000} />
       <div>
         <h2>함께 떠나는 분들의<br />하루를 먼저 생각합니다.</h2>
         <p>안녕하세요. 에스티골프투어 대표 {c.ceo}입니다.</p>
@@ -55,15 +56,7 @@ export default function AboutPage() {
         <div className={styles.name}>에스티골프투어 대표 <strong>{c.ceo}</strong></div>
       </div>
     </section>
-    <section id="brand" className={styles.identity}>
-      <div className={styles.wrap}>
-        <Image src="/brand/tour-white.svg" width={356} height={108} alt="ST골프투어" />
-        <div>
-          <h2>ST 위에 피어난 불꽃</h2>
-          <p>ST 위로 힘차게 뻗는 불꽃은 새 코스에 도전하는 골퍼의 열정을 닮았습니다. 플레임 레드는 그 설렘을, 불꽃을 받치는 로열 네이비는 여행을 믿고 맡겨주신 분들과의 약속을 상징합니다.</p>
-        </div>
-      </div>
-    </section>
+    <Brand />
     <section id="group" className={styles.wrap + " " + styles.group}>
       <h2>ST그룹의 일곱 브랜드</h2>
       <p>골프를 배우는 연습장부터 함께 떠나는 여행까지, ST그룹이 하는 일을 소개합니다.</p>
