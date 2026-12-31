@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
-import { aboutLinks } from "@/data/about";
 import SiteSearch from "@/components/SiteSearch";
 
 type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
@@ -15,7 +14,7 @@ const nav: NavItem[] = [
   { href: "/overseas/", label: "맞춤 골프여행", children: [{ href: "/overseas/", label: "해외 맞춤 견적·골프장" }, { href: "/domestic/", label: "국내 맞춤 견적·골프장" }, { href: "/seasons/", label: "시즌별 여행지" }] },
   { href: "/booking/", label: "할인부킹" },
   { href: "/promotion/", label: "로얄CC 행사 기록" },
-  { href: "/about/", label: "회사소개", children: aboutLinks },
+  { href: "/about/", label: "회사소개" },
 ];
 
 
@@ -160,24 +159,7 @@ export default function Header() {
 
         {open && (
           <nav id="mobile-menu" className="xl:hidden" aria-label="모바일 메뉴">
-            {nav.map(n => n.href === "/about/" ? (
-              <details key={n.href} className="mobile-about"
-                onToggle={e => {
-                  const block = e.currentTarget;
-                  const menu = block.parentElement;
-                  if (!block.open || !menu) return;
-                  const overflow = block.getBoundingClientRect().bottom - menu.getBoundingClientRect().bottom;
-                  if (overflow > 0) menu.scrollTop += overflow;
-                }}>
-                <summary>{n.label}</summary>
-                <div className="mobile-links">
-                  <a href="/about/">회사소개 전체</a>
-                  {aboutLinks.map(c => (
-                    <a key={c.href} href={c.href} aria-current={pathname === c.href ? "page" : undefined}>{c.label}</a>
-                  ))}
-                </div>
-              </details>
-            ) : n.children ? (
+            {nav.map(n => n.children ? (
               <div key={n.href} className="mobile-links">
                 <strong>{n.label}</strong>
                 {n.children.map(c => (

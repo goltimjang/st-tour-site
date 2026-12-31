@@ -44,10 +44,11 @@ assert '25,000' in (ROOT/'about/index.html').read_text(), 'stats must render ser
 # All company content is on /about/. Previous bookmarks still have a static fallback.
 sitemap = (ROOT/'sitemap.xml').read_text()
 assert '<loc>https://www.stgolftours.com/about/</loc>' in sitemap
+assert '/about/' in pages['/'].links and 'nav-about' not in pages['/'].ids, 'company header must be a direct link'
 for key in company_sections:
  route, target = f'/about/{key}/', f'/about/#{key}'
  assert key in pages['/about/'].ids and target in pages['/about/'].links
- assert target in pages['/'].links and target in pages[route].links
+ assert target in pages[route].links
  assert 'noindex' in (ROOT/route.strip('/')/'index.html').read_text()
  assert f'<loc>https://www.stgolftours.com{route}</loc>' not in sitemap
 assert {'posters','event-photos','history-2015','history-2020','history-2024','history-2026'} <= pages['/about/'].ids
