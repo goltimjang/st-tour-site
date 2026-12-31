@@ -163,7 +163,7 @@
   display: grid; grid-template-columns: 43% 1fr; gap: 8%; align-items: start;
   padding-block: clamp(68px,7vw,112px);
 }
-@media (min-height: 670px) and (min-width: 801px) {
+@media (min-height: 800px) and (min-width: 801px) {
   .chapterLead { position: sticky; top: calc(var(--header) + var(--bar) + 32px) }
 }
 .chapterLead h2 { color: #122b4e; font: 650 clamp(21px,2vw,29px)/1.4 var(--display); letter-spacing: -.045em }
@@ -172,7 +172,9 @@
   font: 700 clamp(62px,6.4vw,94px)/1 var(--display); letter-spacing: -.065em; margin-bottom: 18px;
 }
 .dates span { font-size: .58em; letter-spacing: -.05em; font-weight: 500; margin-left: .32em }
-.chapter figure { margin-top: 30px }
+.chapterStory { margin-top: 14px; color: #425675; line-height: 1.8; font-size: 16px }
+.chapterStory, .group p, .palette dd, .chapterLead h2 { text-wrap: pretty }
+.chapter figure { margin-top: 24px }
 .chapter img { width: 100%; height: auto; border-radius: 0 52px 0 0 }
 .chapter figcaption { margin-top: 10px; font-size: 14px; color: #425675 }
 .log { border-top: 2px solid var(--color-royal) }

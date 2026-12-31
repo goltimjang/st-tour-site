@@ -11,8 +11,8 @@ export default function Brand() {
       <div className={styles.wrap}>
         <div>
           <p className={styles.eyebrow} lang="en">ST Brand Identity</p>
-          <h2 id="brand-heading">ST 위에 피어난 불꽃</h2>
-          <p className={styles.meaning}>새로운 코스에 도전하는 골퍼의 열정을 불꽃에 담았습니다. 힘차게 뻗어 나가는 불꽃과 그 아래 단단히 자리한 ST가 일곱 브랜드를 하나로 잇습니다.</p>
+          <h2 id="brand-heading">ST의 불꽃</h2>
+          <p className={styles.meaning}>T 위로 솟은 불꽃은 새로운 코스에 도전하는 골퍼의 열정을 상징합니다. 바탕에 따라 ST의 글자색은 달라져도 불꽃 끝의 붉은빛은 그대로입니다.</p>
         </div>
         <div className={styles.symbol}>
           <Image src="/brand/st.svg" width={145} height={108} alt="ST그룹의 불꽃 심벌" />
@@ -32,15 +32,15 @@ export default function Brand() {
         </div>
       </div>
       <div>
-        <h2>브랜드 전용 색상</h2>
+        <h2>ST의 두 가지 색</h2>
         <dl className={styles.palette}>
           <div>
             <dt>로열 네이비 <span>#0B3B82</span></dt>
-            <dd>여행을 믿고 맡겨주신 분들과의 약속</dd>
+            <dd>여행을 맡겨주신 분들과의 약속을 상징합니다.</dd>
           </div>
           <div>
             <dt>플레임 레드 <span>#F32D26</span></dt>
-            <dd>낯선 코스에서 첫 티샷을 앞둔 설렘</dd>
+            <dd>낯선 코스에서 첫 티샷을 앞둔 설렘을 담았습니다.</dd>
           </div>
         </dl>
       </div>

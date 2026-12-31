@@ -11,21 +11,21 @@ const heroes = {
   },
   brand: {
     title: "ST 브랜드",
-    message: <>골퍼의 열정과 고객을 향한 약속을<br />두 가지 색에 담았습니다.</>,
+    message: <>일곱 브랜드의 로고는<br />모두 ST로 시작합니다.</>,
     image: "/brand/st.svg",
     alt: "로열 네이비와 플레임 레드로 표현한 ST 심벌",
   },
   group: {
     title: "그룹 소개",
-    message: <>첫 레슨부터 해외 라운드까지, <br />ST그룹의 일곱 브랜드가 함께합니다.</>,
+    message: <>세종에서 스크린골프장을 운영하고 <br />국내외 골프여행과 대회를 기획합니다.</>,
     image: "/events/royalcc-2026-group-large.webp",
     alt: "베트남 로얄CC 클럽 페스티벌에서 함께한 참가자들",
   },
   history: {
     title: "ST그룹의 역사",
-    message: <>2015년 세종골프클럽에서<br />첫 월례회를 열었습니다.</>,
+    message: <>2015년 세종골프클럽에서 첫 월례회를 열고<br />그해 회원들과 제주로 떠났습니다.</>,
     image: "/brand/history-tee.webp",
-    alt: "더힐 골프대회에서 티샷을 하는 참가자",
+    alt: "더힐 홀인원 이벤트에서 티샷을 하는 참가자",
   },
 };
 
