@@ -1,4 +1,5 @@
 """Check import coverage, source price/image lineage, and generated product destinations."""
+from html import unescape
 from pathlib import Path
 import json,re
 ROOT=Path(__file__).resolve().parents[1]
@@ -6,6 +7,8 @@ raw=json.loads((ROOT/'data/imports/hanatour-golf-2026-09-29.json').read_text())
 products=json.loads((ROOT/'src/data/hanatour-products.json').read_text())
 curation=json.loads((ROOT/'data/imports/hanatour-photo-curation-2026-09-30.json').read_text())
 rejected=set(json.loads((ROOT/'data/imports/hanatour-photo-review-2026-09-30.json').read_text())['removed'])
+copy=json.loads((ROOT/'src/data/product-copy.json').read_text())
+assert set(copy)=={p['slug'] for p in products}, 'Review detail copy after changing catalog'
 assert len(products)==76
 assert len({p['slug'] for p in products})==len(products)
 assert len({p['title'] for p in products})==len(products)
@@ -33,6 +36,12 @@ for p in products:
   assert detail['url']==p['detailSourceUrl']
   assert p['detailBasis'] in detail['text'][:800], 'Wrong departure page captured'
   assert len(p['itinerary'])==len(detail['days'])
+  entry=copy[p['slug']]
+  assert len(entry['days'])==len(p['itinerary']) and all(entry['days']),p['slug']
+  page=(ROOT/'out/products'/p['slug']/'index.html').read_text()
+  body=unescape(re.sub('<[^>]+>', '', page.split('<main',1)[1].split('</main>',1)[0]))
+  assert entry['intro'].strip() and entry['intro'] in body,p['slug']
+  assert all(title in body for title in entry['days']),p['slug']
   assert p['duration']==f"{len(detail['days'])}일" and p['title'].endswith(p['duration'])
   assert p['detailCheckedAt']=='2026-09-30'
   reviewed=curation[p['slug']]

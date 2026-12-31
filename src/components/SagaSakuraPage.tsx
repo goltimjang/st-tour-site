@@ -59,7 +59,7 @@ export default function SagaSakuraPage() {
 
     <section id="courses" className={`${styles.section} ${styles.courseBand}`}>
       <div className={styles.wrap}>
-        <div className={styles.sectionHead}><h2>사가현에서 만나는 3색 골프</h2><span>텐잔CC, 사가클래식CC, 와카키CC에서 하루 18홀씩 라운드합니다.</span></div>
+        <div className={styles.sectionHead}><h2>사흘, 세 곳의 골프장</h2><span>텐잔CC, 사가클래식CC, 와카키CC에서 하루 18홀씩 라운드합니다.</span></div>
         <div className={styles.courseGrid}>
           {s.courses.map(c => <figure key={c.name} className={styles.course}>
             <div className={styles.courseImage}><Image src={c.image} alt={c.caption} fill sizes="(max-width: 767px) calc(100vw - 40px), 370px" className="object-cover" /></div>
@@ -82,7 +82,7 @@ export default function SagaSakuraPage() {
             <div className={styles.springCopy}>
               <p className={styles.courseDay}>3월 29일 월요일</p>
               <h3>다케오신사 벚꽃 산책</h3>
-              <p>미후네산 동쪽 기슭에 자리한 다케오에서 가장 오래된 신사입니다. 봄이면 돌다리와 도리이 주변을 벚꽃이 물들이고, 본전 뒤 대나무길 끝에는 수령 약 3,000년으로 알려진 녹나무가 서 있습니다.</p>
+              <p>다케오에서 가장 오래된 이 신사는 미후네산 동쪽 기슭에 자리합니다. 봄이면 돌다리에서 도리이로 이어지는 길에 벚꽃이 핍니다. 본전 뒤 대숲길을 따라가면 수령이 약 3,000년으로 알려진 녹나무가 보입니다.</p>
             </div>
           </div>
           <div className={styles.springCard}>
@@ -90,7 +90,7 @@ export default function SagaSakuraPage() {
             <div className={styles.springCopy}>
               <p className={styles.courseDay}>3월 30일 화요일</p>
               <h3>다케오 온천, 미인의 탕</h3>
-              <p>붉은 로몬 너머에는 약 1,300년 역사의 다케오 온천이 있습니다. 맑고 부드러운 약알칼리성 온천수로 예부터 ‘미인의 탕’이라 불려 왔습니다.</p>
+              <p>붉은 누문인 로몬을 지나면 약 1,300년의 역사를 간직한 다케오 온천이 나옵니다. 맑고 부드러운 약알칼리성 온천수로 이름나 예부터 ‘미인의 탕’으로 불렸습니다.</p>
             </div>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function SagaSakuraPage() {
           </div>
           <div className={styles.infoCopy}>
             <h3>{s.hotel}</h3>
-            <p>3박 동안 같은 호텔에서 머뭅니다.</p>
+            <p>사흘 밤 모두 이곳에 머뭅니다.</p>
             <dl className={styles.infoList}><div><dt>객실</dt><dd>1·2·4인실 선착순 배정</dd></div><div><dt>식사</dt><dd>조식 3회 · 석식 3회 포함</dd></div><div><dt>특식</dt><dd>3월 29일 후나모리 사시미</dd></div></dl>
             <p className={styles.small}>희망 객실의 예약 가능 여부와 추가 요금은 전화로 확인해 주세요.</p>
           </div>
@@ -164,11 +164,11 @@ export default function SagaSakuraPage() {
       <div>
         <h2>문의부터 예약까지</h2>
         <ol className={styles.steps} role="list">
-          <li><span aria-hidden="true">01</span><div><h3>전화로 여행 조건 알려주기</h3><p>인원과 희망 출발 공항, 객실 유형을 말씀해 주세요.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><h3>좌석과 최종 금액 확인</h3><p>항공편·객실·티타임을 확인하고, 추가 비용과 변경·취소 조건을 안내해 드립니다.</p></div></li>
-          <li><span aria-hidden="true">03</span><div><h3>조건 확인 후 예약금 납부</h3><p>예약금은 1인 700,000원이며 일부 항공료가 포함됩니다. 잔금은 확정 금액을 기준으로 출발 20~30일 전 안내해 드립니다.</p></div></li>
+          <li><span aria-hidden="true">01</span><div><h3>전화 상담</h3><p>인원과 희망 출발 공항, 객실 유형을 말씀해 주세요.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>일정과 비용 확인</h3><p>항공편·객실·티타임을 확인하고, 추가 비용과 변경·취소 조건을 안내해 드립니다.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>예약금 납부</h3><p>1인당 예약금은 700,000원으로 항공료 일부가 포함됩니다. 최종 여행 경비에서 예약금을 뺀 잔금은 출발 20~30일 전에 안내해 드립니다.</p></div></li>
         </ol>
-        <p className={styles.small}>온천 이용 시 개인 수건을 준비해 주세요. 취소·환불은 입금 전 안내받는 여행계약서와 항공·숙소·골프장의 조건을 확인해 주세요.</p>
+        <p className={styles.small}>온천에 가실 때는 개인 수건을 챙겨 주세요. 예약금 입금 전에는 여행계약서와 항공사, 숙소, 골프장별 취소·환불 조건을 확인해 주세요.</p>
         <ProductActions slug={s.slug} title={s.title} showSavedLink={false} />
       </div>
     </section>

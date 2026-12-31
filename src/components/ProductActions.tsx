@@ -10,7 +10,7 @@ export default function ProductActions({ slug, title, showSavedLink = true }: { 
   const [fallback, setFallback] = useState(false);
   const url = `${site.domain}/products/${slug}/`;
   async function copy() {
-    try { await navigator.clipboard.writeText(url); setMessage("상품 링크를 복사했습니다. 동행자에게 전달해 주세요."); setFallback(false); }
+    try { await navigator.clipboard.writeText(url); setMessage("상품 링크를 복사했습니다."); setFallback(false); }
     catch { setFallback(true); setMessage("아래 링크를 선택해 복사해 주세요."); }
   }
   async function share() {
@@ -27,6 +27,6 @@ export default function ProductActions({ slug, title, showSavedLink = true }: { 
     <p role="status" className="text-sm text-mute mt-2">{error || message}</p>
     {fallback && <input aria-label="공유할 상품 링크" className="field mt-2" value={url} readOnly onFocus={(e) => e.target.select()} />}
     {showSavedLink && <Link href="/saved/" className="inline-block py-2 text-sm text-royaldark underline">저장한 상품 보기</Link>}
-    <p className="text-sm text-mute">저장은 현재 브라우저에만 보관됩니다. 예약이나 재고 확보가 아닙니다.</p>
+    <p className="text-sm text-mute">저장한 상품은 이 브라우저에서만 볼 수 있습니다. 예약은 별도로 진행해 주세요.</p>
   </div>;
 }
