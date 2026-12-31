@@ -29,7 +29,7 @@ export default function BookingPage() {
           __html: JSON.stringify(breadcrumbLd([{ name: "할인부킹", path: "/booking/" }])),
         }}
       />
-      <div className={styles.page}>
+      <div className={styles.landing}>
         <TourHero title="국내 할인부킹" image="/booking/songnisan/course-pond.webp" alt="속리산CC 연못과 코스 전경">
           라운드 날짜와 인원을 알려주세요.<br />남은 티타임과 할인 요금을 확인해 드립니다.
         </TourHero>

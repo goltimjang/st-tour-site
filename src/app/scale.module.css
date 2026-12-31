@@ -1,0 +1,19 @@
+/* Shared by the company story, home and tour listings. */
+.scale {
+  --space: clamp(44px, 5.5vw, 72px);
+  --block: clamp(24px, 2.5vw, 32px);
+  --paragraph: clamp(14px, 1.4vw, 16px);
+  --title: clamp(29px, 3.3vw, 40px);
+  --subtitle: clamp(21px, 2vw, 25px);
+  --copy: clamp(16px, 1.55vw, 17px);
+  --cover: clamp(42px, 4.6vw, 74px);
+  --intro: clamp(17px, 1.38vw, 23px);
+  --display: "Paperlogy", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+}
+@media (max-width: 760px) {
+  .scale {
+    --title: clamp(24px, 7.2vw, 32px);
+    --cover: clamp(28px, 7.9vw, 42px);
+    --intro: clamp(14px, 4vw, 17px);
+  }
+}

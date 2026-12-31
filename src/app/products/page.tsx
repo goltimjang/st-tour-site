@@ -42,7 +42,7 @@ export default function ProductsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
 
-      <div className={styles.page}>
+      <div className={styles.landing}>
         <TourHero title="해외 골프상품" image="/images/destinations/guam-saipan.webp" alt="괌·사이판 해안 골프여행을 소개하는 AI 연출 이미지">
           골프텔과 다색골프, 파크골프 여행을 소개합니다.<br />출발지별로 코스와 숙소를 비교해 보세요.
         </TourHero>

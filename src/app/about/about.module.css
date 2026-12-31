@@ -1,20 +1,14 @@
 .story {
+  composes: scale from "../scale.module.css";
   background: white;
   color: #122b4e;
   --header: 81px;
-  --space: clamp(44px, 5.5vw, 72px);
-  --block: clamp(24px, 2.5vw, 32px);
-  --paragraph: clamp(14px, 1.4vw, 16px);
-  --title: clamp(29px, 3.3vw, 40px);
-  --subtitle: clamp(21px, 2vw, 25px);
-  --copy: clamp(16px, 1.55vw, 17px);
   --columns: minmax(0, 41%) minmax(0, 1fr);
   --gutter: clamp(32px, 6vw, 76px);
   --nav: 64px;
   --offset: calc(var(--header) + var(--nav));
   word-break: keep-all;
   overflow-wrap: anywhere;
-  --display: "Paperlogy", "Pretendard", "Apple SD Gothic Neo", sans-serif;
 }
 /* Offset the global 100px scroll padding by the actual sticky header height. */
 .story > section[id] { scroll-margin-top: calc(var(--offset) - 100px) }
@@ -37,8 +31,8 @@
 .hero img { z-index: -2; object-fit: cover; object-position: 60% 32% }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(112deg,#fff9,transparent 70%) }
 .hero .wrap { padding-top: clamp(46px, 5vw, 86px) }
-.hero h1 { font-size: clamp(42px, 4.6vw, 74px); line-height: 1.19 }
-.hero p { font-size: clamp(17px, 1.38vw, 23px); margin-top: 1.35em; line-height: 1.65; font-weight: 600 }
+.hero h1 { font-size: var(--cover); line-height: 1.19 }
+.hero p { font-size: var(--intro); margin-top: 1.35em; line-height: 1.65; font-weight: 600 }
 .jump {
   position: sticky; top: var(--header); z-index: 25; height: var(--nav);
   background: white; box-shadow: inset 0 -1px var(--color-line);
@@ -110,11 +104,10 @@
 @media (max-width: 760px) {
   .hero { min-height: clamp(310px,88vw,420px) }
   .hero .wrap { padding-top: clamp(74px,21vw,102px) }
-  .hero h1 { font-size: clamp(28px,7.9vw,42px) }
-  .hero p { max-width: 24em; font-size: clamp(14px, 4vw, 17px); margin-top: 14px; text-wrap: pretty }
+  .hero p { max-width: 24em; margin-top: 14px; text-wrap: pretty }
   .hero img { object-position: 91% center }
   .hero::before { background: linear-gradient(180deg, transparent 0%, #ffffff80 28%, #fffffff2 50%, #ffffffdc 64%, transparent 78%) }
-  .story { --nav: 52px; --title: clamp(24px, 7.2vw, 32px); --columns: minmax(0, 1fr) }
+  .story { --nav: 52px; --columns: minmax(0, 1fr) }
   .jump .wrap { gap: 0; justify-content: space-around; padding-inline: 6px }
   .jump a { font-size: clamp(13px,3.7vw,16px); padding: 0 5px }
 

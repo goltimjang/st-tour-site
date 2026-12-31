@@ -176,7 +176,7 @@ export default function OverseasExplorer() {
             검색 결과가 없습니다. 견적 요청서에 골프장 이름을 적어 주시면 현지에 확인해 드립니다.
           </p>
         ) : (
-          <ul className="grid md:grid-cols-2 gap-x-8 border-t border-line">
+          <ul data-course-list className="grid md:grid-cols-2 gap-x-8 border-t border-line">
             {listed.map((c) => (
               <li key={`${c.country}-${c.name}`} className="flex items-start justify-between gap-3 py-3.5 border-b border-line">
                 <div className="min-w-0">

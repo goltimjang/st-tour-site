@@ -211,7 +211,7 @@ export default function CourseExplorer() {
           </p>
         ) : (
           <>
-            <ul className="grid md:grid-cols-2 gap-x-8 border-t border-line">
+            <ul data-course-list className="grid md:grid-cols-2 gap-x-8 border-t border-line">
               {filtered.slice(0, limit).map((c) => {
                 const d = courseDetail(c.name);
                 const link = courseLink(c.name);

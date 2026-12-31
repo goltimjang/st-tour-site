@@ -358,7 +358,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           {inquiryProduct ? <div className="rounded-xl bg-paper p-4"><p className="text-sm text-royaldark font-bold">선택한 상품</p><p className="font-semibold text-sm my-1">{inquiryProduct.title}</p><p className="text-sm">{inquiryProduct.country} · {inquiryProduct.area} · {inquiryProduct.duration}</p></div> : <>
           <Field label={isDom ? "희망 지역 (복수 선택 가능)" : "희망 국가"} required>
             {isDom ? (
-              <div className="flex flex-wrap gap-2.5">
+              <div data-destinations="domestic" className="flex flex-wrap gap-2.5">
                 {[...REGIONS, "추천 받고 싶어요"].map((r) => (
                   <button key={r} type="button" className="choice" data-on={regions.includes(r)} aria-pressed={regions.includes(r)} onClick={() => toggleRegion(r)}>
                     {r === "추천 받고 싶어요" ? "추천받기" : r}
@@ -366,7 +366,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
                 ))}
               </div>
             ) : (
-              <div className="flex flex-wrap gap-2.5">
+              <div data-destinations="overseas" className="flex flex-wrap gap-2.5">
                 {destinations.filter((d) => d.tier === 1).map((d) => (
                   <button key={d.slug} type="button" className="choice" data-on={country === d.name} aria-pressed={country === d.name} onClick={() => selectCountry(d.name)}>
                     {d.name}

@@ -1,56 +1,56 @@
 .home {
-  --head: "Paperlogy", "Pretendard", "Apple SD Gothic Neo", sans-serif;
-  --space: clamp(52px,6vw,90px);
+  composes: scale from "./scale.module.css";
   background: white; color: var(--color-ink);
 }
 .wrap { max-width: 1152px; padding-inline: 20px; margin-inline: auto }
-.home h1, .home h2 { font: 700 clamp(29px,3vw,40px)/1.28 var(--head); letter-spacing: -.045em; color: var(--color-royal) }
+.home h1, .home h2 { font: 700 var(--title)/1.3 var(--display); letter-spacing: -.045em; color: var(--color-royal) }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #eaf3fe; min-height: clamp(440px,38vw,760px) }
 .hero img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 57% 50% }
 .hero .wrap { padding-block: clamp(60px,5.6vw,128px) 160px }
-.hero h1 { font-size: clamp(43px,4.55vw,74px); line-height: 1.16 }
-.hero p { font-size: clamp(17px,1.4vw,22px); font-weight: 600; margin-top: 20px; letter-spacing: -.025em }
-.heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; margin-bottom: 26px }
-.heading p { grid-column: 1/-1; color: #52637c; font-size: 17px }
+.hero h1 { font-size: var(--cover); line-height: 1.19 }
+.hero p { font-size: var(--intro); font-weight: 600; line-height: 1.65; margin-top: 1em; text-wrap: balance; letter-spacing: -.025em }
+.heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 10px; margin-bottom: var(--block) }
+.heading p { grid-column: 1/-1; color: #344968; font-size: var(--copy); line-height: 1.75; text-wrap: pretty; letter-spacing: -.015em }
 .heading a, .faq a, .band { display: inline-flex; align-items: center; gap: 6px; color: var(--color-royal); font-weight: 650; min-height: 44px }
 .heading a span { font-size: 20px }
 .heading a:hover, .band:hover, .faq a:hover { text-decoration: underline; text-underline-offset: 4px }
-.places { padding-block: clamp(32px,3.6vw,56px) var(--space) }
+.places { padding-block: clamp(28px,3vw,40px) var(--space) }
 .places :global(.country-rail) { grid-auto-columns: calc((100% - 72px)/5); gap: 18px }
 .places :global(.country-arrow) { top: calc(50% - 22px); color: var(--color-royal) }
 .places :global(.country-rail) a { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: end; aspect-ratio: 5/6; padding: 18px 20px; overflow: hidden; border-radius: 6px 36px 6px 6px; color: white; outline-offset: -4px }
 .places a > div { position: absolute; inset: 0; z-index: -2 }
 .places a > div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 32%,#031c41e0) }
-.places h3 { font: 700 25px/1.4 var(--head); letter-spacing: -.03em }
+.places h3 { font: 700 var(--subtitle)/1.4 var(--display); letter-spacing: -.03em }
 .places [data-featured=true] h3::before { content: ""; width: 24px; height: 4px; background: var(--color-flame); display: block; margin-bottom: 8px }
 .places img { transition-duration: .6s }
 .tours { background: #f4f7fc }
-.shelf { padding-block: clamp(36px,4.7vw,68px) }
+.shelf { padding-block: var(--space) }
 .shelf + .shelf { border-top: 1px solid var(--color-line) }
 .shelf :global(.product-card) { border-radius: 6px 38px 6px 6px; border: none; box-shadow: 0 3px 12px #06234e09 }
 .shelf :global(.product-card) h3 { font-size: clamp(18px,1.45vw,21px); color: #112642; letter-spacing: -.025em }
 .shelf :global(.product-card) > a { aspect-ratio: 1.65 }
 .shelf :global(.product-quote-link) { color: var(--color-royal); font-size: 16px }
 .booking, .guide, .events, .faq { padding-block: var(--space) }
+.booking h3 { font: 700 var(--subtitle)/1.35 var(--display); letter-spacing: -.035em; color: var(--color-royal) }
 .booking :global(.country-products-slide) > a { border-radius: 6px 44px 6px 6px }
 .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 4% }
 .themes a { position: relative; border-top: 2px solid var(--color-royal); padding: 22px 40px 16px 0; color: #516686 }
 .themes a::after { content: "↗"; position: absolute; right: 4px; top: 20px; color: var(--color-royal); font-size: 25px }
 .themes a:hover { border-color: var(--color-flame) }
-.themes strong { display: block; font-size: 24px; letter-spacing: -.04em; color: var(--color-royal) }
+.themes strong { display: block; font-size: var(--subtitle); margin-bottom: 4px; letter-spacing: -.04em; color: var(--color-royal) }
 .guide { background: var(--color-royal); color: white }
 .guide h2 { color: white }
-.guide ol { display: grid; grid-template-columns: repeat(3,1fr); margin-block: 44px 36px }
+.guide ol { display: grid; grid-template-columns: repeat(3,1fr); margin-block: calc(var(--block) + 8px) var(--block) }
 .guide li { position: relative; padding: 26px 12% 0 0; border-top: 1px solid #aec9f2 }
 .guide li::before { content: ""; position: absolute; left: 0; top: -7px; width: 13px; height: 13px; border-radius: 50%; background: white }
 .guide li:last-child::before { background: var(--color-flame); box-shadow: 0 0 0 4px var(--color-royal) }
-.guide h3 { font-size: 22px; letter-spacing: -.04em; font-weight: 700; margin-bottom: 8px }
-.guide p { color: #eef5ff; line-height: 1.8 }
+.guide h3 { font-size: var(--subtitle); line-height: 1.4; letter-spacing: -.04em; font-weight: 700; margin-bottom: 8px }
+.guide p { color: #eef5ff; line-height: 1.75; font-size: var(--copy); text-wrap: pretty }
 .guide a:focus-visible { outline-color: white }
 .events { overflow: hidden; background: #f4f7fc }
 .events figure { border: none; border-radius: 6px 30px 6px 6px }
 .band { margin-top: 14px }
-.faq { display: grid; grid-template-columns: 32% 1fr; gap: 32px }
+.faq { display: grid; grid-template-columns: 41% 1fr; gap: clamp(32px,6vw,76px) }
 .faq a { margin-top: 14px }
 .faq details { border-bottom: 1px solid var(--color-line) }
 .faq details:first-child { border-top: 2px solid var(--color-royal) }
@@ -58,7 +58,7 @@
 .faq summary::-webkit-details-marker { display: none }
 .faq summary::after { content: "+"; color: var(--color-royal); font-size: 22px }
 .faq details[open] summary::after { content: "−"; color: var(--color-flame) }
-.faq details p { padding-bottom: 24px; color: #435775; line-height: 1.9 }
+.faq details p { padding-bottom: 24px; color: #344968; line-height: 1.75; font-size: var(--copy); text-wrap: pretty }
 @media (min-width:2000px) { .hero img { object-position: center 68% } }
 @media (max-width:1050px) {
   .hero { min-height: 392px }
@@ -68,34 +68,28 @@
 }
 @media (max-width:870px) {
   .hero .wrap { padding-top: 42px }
-  .hero p { max-width: 335px; margin-top: 14px }
+  .hero p { margin-top: 14px }
   .hero img { object-position: 55% center }
 }
 @media (max-width:699px) {
   .hero { min-height: clamp(336px,98vw,550px) }
   .hero .wrap { padding-block: clamp(22px,7vw,40px) 140px }
   .hero img { object-position: center 60% }
-  .hero h1 { font-size: clamp(30px,8.5vw,44px); line-height: 1.2 }
-  .hero p { max-width: none; font-size: clamp(14px,3.9vw,17px); margin-top: 12px }
-  .home h2 { font-size: clamp(23px,6.5vw,29px) }
-  .heading { margin-bottom: 16px; gap: 4px }
+  .hero p { margin-top: 12px }
+  .heading { gap: 4px 8px }
   .heading a, .faq a { font-size: 14px; gap: 3px }
   .heading a span { font-size: 16px }
-  .heading p { font-size: 15px }
-  .places { padding-top: 20px; padding-bottom: 34px }
   .places :global(.country-rail) { gap: 12px; grid-auto-columns: 43% }
   .places :global(.country-rail) a { border-top-right-radius: 26px; padding: 12px 14px }
-  .places h3 { font-size: 21px }
   .themes, .guide ol, .faq { grid-template-columns: 1fr }
   .themes a { padding-block: 14px }
-  .themes strong { font-size: 21px }
-  .guide ol { margin-block: 26px 16px }
+  .guide ol { margin-block: var(--block) }
   .guide li { padding: 0 0 26px 24px; border: 0 }
   .guide li:not(:last-child)::after { position: absolute; content: ""; top: 16px; left: 0; bottom: -16px; width: 1px; background: #aec9f2 }
   .guide li::before { top: 11px; left: -6px; z-index: 1 }
-  .guide h3 { font-size: 19px; margin-bottom: 2px }
-  .guide p { font-size: 15px }
-  .faq { gap: 16px }
+  .guide h3 { margin-bottom: 6px }
+  .guide li:last-child { padding-bottom: 0 }
+  .faq { gap: var(--block) }
   .faq > div:first-child { display: flex; align-items: center; justify-content: space-between }
   .faq a { margin-top: 0 }
   .faq summary { font-size: 17px }

@@ -18,7 +18,7 @@ export default async function CountryProducts({params}: {params: Promise<{slug:s
   const path = `/products/country/${slug}/`;
   const schemas = [webPageLd(`${c.name} 골프여행 상품`, path, c.intro), breadcrumbLd([{name: "해외 골프상품", path:"/products/"}, {name:`${c.name} 골프여행`,path}]), {"@context":"https://schema.org","@type":"ItemList",name:`${c.name} 골프여행 상품`,numberOfItems:c.products.length,itemListElement:c.products.map((p,i)=>({"@type":"ListItem",position:i+1,name:p.title,url:`${site.domain}/products/${p.slug}/`}))}];
   return <>{schemas.map((s,i)=><script key={i} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(s)}}/>)}
-    <div className={styles.page}>
+    <div className={styles.landing}>
       <TourHero title={`${c.name} 골프여행`} image={c.image} alt={`${c.name} 지역 소개용 AI 이미지, 실제 상품 시설 아님`}
         back={<Link href="/products/">← 전체 해외 골프상품</Link>}>
         {c.intro}

@@ -14,7 +14,7 @@ export default function CustomTour({ type, faqs }: Props) {
   const domestic = type === "domestic";
   const region = domestic ? "국내" : "해외";
   const prices = domestic ? domesticPrices : overseasPrices;
-  return <div className={styles.page}>
+  return <div className={styles.landing}>
     <TourHero title={`${region} 맞춤 골프여행`}
       image={domestic ? "/images/domestic.jpg" : "/images/destinations/vietnam.webp"}
       alt={domestic ? "산자락을 따라 펼쳐진 국내 골프여행 소개 이미지" : "베트남 골프여행을 소개하는 AI 연출 이미지"}>

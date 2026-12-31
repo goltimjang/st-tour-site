@@ -26,17 +26,17 @@ function BookingBanner({ course }: { course: typeof geumgang }) {
         <p className={`mb-2 text-sm font-bold ${festa ? "text-[#a4092b]" : "text-[#0B3B82]"}`}>
           {festa ? `충북 보은 · ${winter.limit}` : "전북 익산 · 할인부킹"}
         </p>
-        <h2 className="headline text-2xl lg:text-3xl">
+        <h3>
           {course.name}<br />{festa ? "겨울 골프 페스타" : "티타임별 할인 요금"}
-        </h2>
+        </h3>
         {festa ? (
-          <div className="mt-3 text-sm leading-relaxed lg:text-base">
+          <div className="mt-3 text-[15px] leading-relaxed sm:text-base">
             <p className="font-bold">그린피 <span className="whitespace-nowrap">주중 {winter.weekday}</span> · <span className="whitespace-nowrap">주말 {winter.weekend}</span></p>
             <p>2인·3인 플레이 시 카트비 1인 {winter.cart}</p>
             <p>{winter.period} · 조기 마감 가능</p>
           </div>
         ) : (
-          <p className="mt-3 text-sm leading-relaxed text-[#304662] lg:text-base">
+          <p className="mt-3 text-[15px] leading-relaxed text-[#304662] sm:text-base">
             라운드 날짜와 시간대를 알려주세요.<br />예약 가능한 티타임과 그린피를 확인해 드립니다.
           </p>
         )}
@@ -63,7 +63,7 @@ export default function HomeBookingBanners() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-10" aria-label="국내 할인부킹">
+    <section className="mx-auto max-w-6xl px-5 pb-6 lg:pb-8" aria-label="국내 할인부킹">
       {showWinter ? (
         <CountryProductCarousel label="할인부킹" banner>
           <BookingBanner course={songnisan} />

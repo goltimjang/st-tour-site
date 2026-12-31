@@ -19,7 +19,7 @@ const pageLd = webPageLd("시즌별 골프여행 추천 | 월별로 어디가 �
 
 export default function SeasonsPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.landing}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
 
@@ -30,16 +30,16 @@ export default function SeasonsPage() {
         <MonthNav />
       </div>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14 space-y-6">
+      <section className={styles.wrap + " " + styles.seasons}>
         {seasons.map((s) => (
           <Reveal key={s.month}>
             <article id={`m${s.month}`} className="rounded-[6px_34px_6px_6px] bg-white shadow-soft overflow-hidden">
               <div className="bg-royal px-5 py-6 sm:px-8 text-white">
                 <p className="font-bold mb-2">{s.month}월</p>
-                <h2 className="headline text-[21px] sm:text-[25px] mb-2">{s.title}</h2>
-                <p className="text-[14.5px] leading-relaxed opacity-85 max-w-3xl">{s.summary}</p>
+                <h2 className="headline mb-2">{s.title}</h2>
+                <p className="leading-relaxed text-white/95 max-w-3xl">{s.summary}</p>
               </div>
-              <div className="grid md:grid-cols-2 gap-x-10 gap-y-6 px-6 sm:px-8 py-6">
+              <div className="grid md:grid-cols-2 gap-x-10 gap-y-6 px-5 sm:px-8 py-6">
                 <PickList title="해외 추천" items={s.overseas} />
                 <PickList title="국내 추천" items={s.domestic} />
               </div>
@@ -51,7 +51,7 @@ export default function SeasonsPage() {
           <p className="text-[15.5px] leading-relaxed">
             가고 싶은 달과 지역이 정해졌나요? <b>날짜와 인원만 알려주시면</b> 그 시기 요금으로 견적을 드립니다.
           </p>
-          <div className="flex gap-3 shrink-0">
+          <div className="flex flex-wrap gap-3 shrink-0">
             <Link href="/domestic/#quote" className="btn btn-royal !min-h-[46px] !px-5 text-[15px]">국내 견적</Link>
             <Link href="/overseas/#quote" className="btn btn-light !min-h-[46px] !px-5 text-[15px]">해외 견적</Link>
           </div>
@@ -64,13 +64,13 @@ export default function SeasonsPage() {
 function PickList({ title, items }: { title: string; items: { name: string; href: string; why: string }[] }) {
   return (
     <div>
-      <p className="text-[12.5px] font-black tracking-wide text-mute mb-3">{title}</p>
+      <p className="text-sm font-bold text-mute mb-3">{title}</p>
       <ul className="space-y-2.5">
         {items.map((it) => (
           <li key={it.name + it.why}>
-            <Link href={it.href} className="group flex items-start gap-3 rounded-xl border border-line px-4 py-3 hover:border-royal transition-colors">
-              <span className="font-bold text-[15.5px] text-ink group-hover:text-royal shrink-0 w-[92px]">{it.name}</span>
-              <span className="text-[14px] text-mute leading-relaxed">{it.why}</span>
+            <Link href={it.href} className="group flex flex-col sm:flex-row items-start gap-1 sm:gap-3 rounded-xl border border-line px-4 py-3 hover:border-royal transition-colors">
+              <span className="font-bold text-base text-ink group-hover:text-royal sm:shrink-0 sm:w-[92px]">{it.name}</span>
+              <span className="text-[15px] text-[#425675] leading-relaxed">{it.why}</span>
             </Link>
           </li>
         ))}
