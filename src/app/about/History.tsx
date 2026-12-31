@@ -7,7 +7,7 @@ import styles from "./about.module.css";
 // ST GROUP 주요연혁·핵심연혁 (2026.12). 동호회 창설과 여행사 설립은 별개입니다.
 const chapters = [
   {
-    period: "2015 ~ 2019", title: "세종에서 시작한 골프 모임",
+    period: "2015 ~ 2019", title: "세종골프클럽에서 에스티투어로",
     photo: "/images/hero.jpg", width: 1920, height: 1072, caption: "",
     years: [
       [2015, "세종시 토탈 골프 동호회 창설", "첫 정기 월례회 개최, 제주 골프투어 진행"],

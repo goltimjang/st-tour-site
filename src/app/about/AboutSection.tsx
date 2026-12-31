@@ -7,10 +7,10 @@ import styles from "./about.module.css";
 type Section = keyof typeof aboutPages;
 
 const descriptions: Record<Section, string> = {
-  greeting: "에스티골프투어 대표 인사말입니다. 세종에서 시작한 골프 모임부터 국내외 골프여행을 준비하는 마음까지 소개합니다.",
+  greeting: "에스티골프투어 대표가 세종골프클럽에서 회원들과 골프여행을 시작한 이야기와 여행 일정을 짤 때 살피는 것들을 들려드립니다.",
   brand: "ST그룹의 불꽃 심벌과 에스티골프투어 로고, 로열 네이비와 플레임 레드에 담긴 의미를 소개합니다.",
   group: "골프여행과 스크린골프장 운영, 골프 아카데미, 마케팅과 부동산까지 ST그룹의 일곱 브랜드를 소개합니다.",
-  history: "2015년 세종시 토탈 골프 동호회부터 에스티투어 설립과 국내외 골프대회까지, ST그룹의 연혁과 행사 사진을 만나보세요.",
+  history: "2015년 세종골프클럽에서 열린 첫 월례회부터 에스티투어 설립과 국내외 골프대회까지, ST그룹의 연혁과 행사 사진을 소개합니다.",
 };
 
 export function sectionMetadata(section: Section): Metadata {

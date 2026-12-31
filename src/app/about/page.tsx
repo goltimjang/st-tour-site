@@ -8,7 +8,7 @@ import LegacyLinks from "./LegacyLinks";
 import styles from "./about.module.css";
 
 const title = "회사소개 | 에스티골프투어와 ST그룹의 이야기";
-const description = "세종에서 시작한 골프 모임이 국내외 골프여행과 대회를 준비하는 여행사로 성장했습니다. 에스티골프투어 대표 인사말과 ST그룹의 브랜드, 연혁, 행사 사진을 만나보세요.";
+const description = "세종골프클럽에서 시작한 에스티골프투어의 이야기입니다. 대표 인사말과 ST그룹의 일곱 브랜드, 연혁과 행사 사진을 소개합니다.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/about/" },
   openGraph: { title, description, url: "/about/", images: ["/og-share-st.jpg"], type: "website", locale: "ko_KR" },
@@ -24,8 +24,8 @@ export default function AboutPage() {
     <section className={styles.hero}>
       <Image src="/brand/coast.webp" fill priority alt="" sizes="100vw" />
       <div className={styles.wrap}>
-        <h1>세종의 골프 모임에서<br />세계의 페어웨이로</h1>
-        <p>에스티골프투어는 국내외 골프여행과<br />티타임 예약, 골프대회를 준비하는 여행사입니다.</p>
+        <h1>세종골프클럽에서<br />시작한 골프여행</h1>
+        <p>에스티골프투어는 국내외 골프장 예약부터<br />여행 일정과 대회 준비까지 맡고 있습니다.</p>
       </div>
     </section>
     <nav className={styles.directory} aria-label="회사소개 바로가기">

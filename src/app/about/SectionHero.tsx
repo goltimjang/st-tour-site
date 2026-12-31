@@ -5,7 +5,7 @@ import styles from "./about.module.css";
 const heroes = {
   greeting: {
     title: "대표 인사말",
-    message: <>좋은 사람과 함께한 라운드가<br />여행이 끝난 뒤에도 오래도록 기억되길 바랍니다.</>,
+    message: <>세종골프클럽에서 만난 분들과<br />제주로 골프를 치러 간 게 시작이었습니다.</>,
     image: "/images/domestic.jpg",
     alt: "",
   },
@@ -23,7 +23,7 @@ const heroes = {
   },
   history: {
     title: "ST그룹의 역사",
-    message: <>2015년 세종에서 함께한 첫 월례회가<br />국내외 골프여행과 대회의 시작이었습니다.</>,
+    message: <>2015년 세종골프클럽에서<br />첫 월례회를 열었습니다.</>,
     image: "/brand/history-tee.webp",
     alt: "더힐 골프대회에서 티샷을 하는 참가자",
   },
