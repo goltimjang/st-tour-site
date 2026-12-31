@@ -38,6 +38,14 @@ for route,p in pages.items():
    qs=[q['name'] for q in ld['mainEntity']]
    if len(qs)!=len(set(qs)):errors.append(f'{route}: duplicate FAQ')
 assert '25,000' in (ROOT/'about/index.html').read_text(), 'stats must render server-side'
+# Company pages must remain independently addressable from the header and sitemap.
+sitemap = (ROOT/'sitemap.xml').read_text()
+for key in ['greeting', 'brand', 'group', 'history']:
+ route = f'/about/{key}/'
+ assert route in pages and key in pages[route].ids, f'missing company section {route}'
+ assert route in pages['/'].links and route in pages['/about/'].links, f'missing navigation {route}'
+ assert f'<loc>https://www.stgolftours.com{route}</loc>' in sitemap, f'missing sitemap URL {route}'
+assert {'posters','event-photos','history-2015','history-2020','history-2024','history-2026'} <= pages['/about/history/'].ids
 from datetime import datetime, timedelta
 modified = next(ld['dateModified'] for ld in pages['/'].ld if ld.get('@type')=='WebPage')
 expected = (datetime.fromisoformat(modified)-timedelta(hours=9)).strftime('%Y-%m-%dT%H:%M:%S.000Z')

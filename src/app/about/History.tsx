@@ -78,7 +78,7 @@ export default function History() {
       <Image src="/events/royalcc-2026-trophy-large.webp" alt="2026년 로얄CC 클럽 페스티벌 시상식" width={2160} height={1251} />
       <div className={styles.wrap}>
         <p className={styles.eyebrow} lang="en">ST Group History</p>
-        <h2 id="history-heading">ST그룹이 걸어온 길</h2>
+        <h1 id="history-heading">ST그룹이 걸어온 길</h1>
         <p>2015년, 세종의 작은 골프 모임에서 시작했습니다.</p>
       </div>
     </div>

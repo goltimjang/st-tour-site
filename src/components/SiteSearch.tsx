@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { countryBySlug } from "@/data/overseas-meta";
+import { aboutLinks } from "@/data/about";
 import { publishedProducts } from "@/data/products";
 
 type Kr = { name: string; sido: string; city: string; region: string };
@@ -15,7 +16,8 @@ const PAGES = [
   { label: "해외 골프투어 견적", href: "/overseas/#quote", keys: "해외 견적 투어" },
   { label: "시즌별 추천 여행지", href: "/seasons/", keys: "시즌 계절 월별 추천 언제" },
   { label: "저장한 상품", href: "/saved/", keys: "찜 즐겨찾기 보관함" },
-  { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST그룹 연혁 브랜드 대표 인사말" },
+  { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST그룹 회사 정보" },
+  ...aboutLinks,
   { label: "로얄CC 클럽 페스티벌 · 행사 기록", href: "/promotion/", keys: "하노이 닌빈 사진 시상식" },
   { label: "이용약관 · 취소환불 규정", href: "/terms/", keys: "취소 환불 위약금" },
   { label: "개인정보처리방침", href: "/privacy/", keys: "개인 정보 보관 파기" },

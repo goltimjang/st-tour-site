@@ -11,7 +11,7 @@ export default function Brand() {
       <div className={styles.wrap}>
         <div>
           <p className={styles.eyebrow} lang="en">ST Brand Identity</p>
-          <h2 id="brand-heading">ST 위에 피어난 불꽃</h2>
+          <h1 id="brand-heading">ST 위에 피어난 불꽃</h1>
           <p className={styles.meaning}>새로운 코스에 도전하는 골퍼의 열정을 불꽃에 담았습니다. 힘차게 뻗어 나가는 불꽃과 그 아래 단단히 자리한 ST가 일곱 브랜드를 하나로 잇습니다.</p>
         </div>
         <div className={styles.stationery}>
@@ -21,7 +21,7 @@ export default function Brand() {
     </div>
     <div className={styles.wrap + " " + styles.guide}>
       <div>
-        <h3>에스티골프투어 로고</h3>
+        <h2>에스티골프투어 로고</h2>
         <div className={styles.preview} data-dark={dark}>
           <Image hidden={dark} src="/brand/tour.svg" width={356} height={108} alt="ST골프투어" />
           <Image hidden={!dark} loading="eager" src="/brand/tour-white.svg" width={356} height={108} alt="ST골프투어" />
@@ -32,7 +32,7 @@ export default function Brand() {
         </div>
       </div>
       <div>
-        <h3>브랜드 전용 색상</h3>
+        <h2>브랜드 전용 색상</h2>
         <dl className={styles.palette}>
           <div>
             <dt>로열 네이비 <span>#0B3B82</span></dt>

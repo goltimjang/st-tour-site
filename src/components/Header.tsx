@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
+import { aboutLinks } from "@/data/about";
 import SiteSearch from "@/components/SiteSearch";
 
 type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
@@ -14,7 +15,7 @@ const nav: NavItem[] = [
   { href: "/overseas/", label: "맞춤 골프여행", children: [{ href: "/overseas/", label: "해외 맞춤 견적·골프장" }, { href: "/domestic/", label: "국내 맞춤 견적·골프장" }, { href: "/seasons/", label: "시즌별 여행지" }] },
   { href: "/booking/", label: "할인부킹" },
   { href: "/promotion/", label: "로얄CC 행사 기록" },
-  { href: "/about/", label: "회사소개" },
+  { href: "/about/", label: "회사소개", children: aboutLinks },
 ];
 
 
@@ -34,16 +35,20 @@ export default function Header() {
 
   useEffect(() => { setOpen(false); setSubmenu(null); }, [pathname]);
   useEffect(() => {
-    const outside = (event: PointerEvent) => {
+    const outside = (event: PointerEvent | FocusEvent) => {
       if (!header.current?.contains(event.target as Node)) { setOpen(false); setSubmenu(null); }
     };
     const close = () => { setOpen(false); setSubmenu(null); };
     const desktop = window.matchMedia("(min-width: 1280px)");
+    // WebKit can blur a menu trigger with no relatedTarget before clicking a link.
+    // Close only when focus or the pointer actually moves outside the header.
+    document.addEventListener("focusin", outside);
     document.addEventListener("pointerdown", outside);
     window.addEventListener("popstate", close);
     window.addEventListener("hashchange", close);
     desktop.addEventListener("change", close);
     return () => {
+      document.removeEventListener("focusin", outside);
       document.removeEventListener("pointerdown", outside);
       window.removeEventListener("popstate", close);
       window.removeEventListener("hashchange", close);
@@ -68,8 +73,7 @@ export default function Header() {
 
   return (
     <header ref={header} className="sticky top-0 z-50 bg-white border-b border-line"
-      onClickCapture={e => { if ((e.target as Element).closest("a")) closeMenus(); }}
-      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenus(); }}>
+      onClickCapture={e => { if ((e.target as Element).closest("a")) closeMenus(); }}>
       <div className="mx-auto max-w-6xl">
         <div className="h-[68px] sm:h-20 flex items-center justify-between gap-2 px-5">
           <Link href="/" className="shrink-0" aria-label="에스티골프투어 홈">
@@ -82,7 +86,7 @@ export default function Header() {
                 <div key={n.href} className="relative"
                   onPointerEnter={e => { if (e.pointerType === "mouse") setSubmenu(n.href); }}
                   onPointerLeave={() => setSubmenu(current => current === n.href ? null : current)}
-                  onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSubmenu(current => current === n.href ? null : current); }}>
+                  onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setSubmenu(current => current === n.href ? null : current); }}>
                   <div className="flex items-center">
                   <a
                     href={n.href}
@@ -107,6 +111,7 @@ export default function Header() {
                         <a
                           key={c.href}
                           href={c.href}
+                          aria-current={pathname === c.href ? "page" : undefined}
                           className="block whitespace-nowrap px-4 py-2.5 text-[14.5px] font-semibold text-ink/80 hover:text-royal hover:bg-paper"
                         >
                           {c.label}
@@ -155,7 +160,23 @@ export default function Header() {
 
         {open && (
           <nav id="mobile-menu" className="xl:hidden" aria-label="모바일 메뉴">
-            {nav.map(n => n.children ? (
+            {nav.map(n => n.href === "/about/" ? (
+              <details key={n.href} className="mobile-about"
+                onToggle={e => {
+                  const block = e.currentTarget;
+                  const menu = block.parentElement;
+                  if (!block.open || !menu) return;
+                  const overflow = block.getBoundingClientRect().bottom - menu.getBoundingClientRect().bottom;
+                  if (overflow > 0) menu.scrollTop += overflow;
+                }}>
+                <summary>{n.label}</summary>
+                <div className="mobile-links">
+                  {aboutLinks.map(c => (
+                    <a key={c.href} href={c.href} aria-current={pathname === c.href ? "page" : undefined}>{c.label}</a>
+                  ))}
+                </div>
+              </details>
+            ) : n.children ? (
               <div key={n.href} className="mobile-links">
                 <strong>{n.label}</strong>
                 {n.children.map(c => (

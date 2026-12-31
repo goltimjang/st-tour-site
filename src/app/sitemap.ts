@@ -5,13 +5,14 @@ import { bookingCourses } from "@/data/booking-courses";
 import { site } from "@/data/site";
 import { tier1 } from "@/data/destinations";
 import { catalogCountries } from "@/data/catalog";
+import { aboutLinks } from "@/data/about";
 import { publishedProducts } from "@/data/products";
 import { sagaSakura } from "@/data/saga-sakura";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.domain;
   const now = new Date(site.contentUpdatedISO + "T00:00:00+09:00");
-  const pages = ["/", "/booking/", "/domestic/", "/overseas/", "/products/", "/seasons/", "/promotion/", "/about/", "/faq/", "/terms/", "/privacy/"];
+  const pages = ["/", "/booking/", "/domestic/", "/overseas/", "/products/", "/seasons/", "/promotion/", "/about/", ...aboutLinks.map(page => page.href), "/faq/", "/terms/", "/privacy/"];
   return [
     ...pages.map((p) => ({
       url: `${base}${p}`.replace(/([^:])\/\//g, "$1/"),
