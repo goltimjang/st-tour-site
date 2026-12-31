@@ -65,7 +65,7 @@ export default function History() {
         reveal.unobserve(entry.target);
       }
     }, { rootMargin: "0px 0px -7%" });
-    root.querySelectorAll("li, figure, h4").forEach(row => reveal.observe(row));
+    root.querySelectorAll("li, figure, h3").forEach(row => reveal.observe(row));
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -73,15 +73,7 @@ export default function History() {
       reveal.disconnect();
     };
   }, []);
-  return <section className={styles.history} id="history" aria-labelledby="history-heading">
-    <div className={styles.historyIntro}>
-      <Image src="/events/royalcc-2026-trophy-large.webp" alt="2026년 로얄CC 클럽 페스티벌 시상식" width={2160} height={1251} />
-      <div className={styles.wrap}>
-        <p className={styles.eyebrow} lang="en">ST Group History</p>
-        <h1 id="history-heading">ST그룹이 걸어온 길</h1>
-        <p>2015년, 세종의 작은 골프 모임에서 시작했습니다.</p>
-      </div>
-    </div>
+  return <section className={styles.history} id="history" aria-labelledby="history-title">
     <nav className={styles.periods} aria-label="시기별 연혁">
       <div className={styles.wrap}>
         {chapters.map((c, i) => <a key={c.period} href={"#history-" + c.years[0][0]}
@@ -94,10 +86,10 @@ export default function History() {
         return <article key={start} id={"history-" + start} data-era={c.period} className={styles.chapter}>
           <div className={styles.wrap}>
             <div className={styles.chapterLead}>
-              <h3>
+              <h2>
                 <span className={styles.dates}>{start}{end && <span>–&thinsp;{end}</span>}</span>
                 {c.title}
-              </h3>
+              </h2>
               <figure>
                 <Image src={c.photo} alt="" width={c.width} height={c.height} />
                 {c.caption && <figcaption>{c.caption}</figcaption>}
@@ -105,7 +97,7 @@ export default function History() {
             </div>
             <div className={styles.log}>
               {c.years.map(([year, ...events]) => <div className={styles.year} key={year}>
-                <h4>{year}</h4>
+                <h3>{year}</h3>
                 <ul>{events.map((event, i) => <li key={event} style={{ animationDelay: Math.min(i, 4) * 65 + "ms" }}>{event}</li>)}</ul>
               </div>)}
             </div>

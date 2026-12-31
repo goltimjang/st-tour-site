@@ -17,7 +17,7 @@ const family = [
 export default function GroupPage() {
   return <AboutSection section="group">
     <section id="group" className={styles.wrap + " " + styles.group}>
-      <h1>ST그룹의 일곱 브랜드</h1>
+      <h2>ST그룹의 일곱 브랜드</h2>
       <p>골프를 배우는 연습장부터 함께 떠나는 여행까지, ST그룹이 하는 일을 소개합니다.</p>
       <ul>{family.map(([logo, name, role, width]) => <li key={logo}>
         <Image src={`/brand/${logo}.svg`} width={width} height={108} alt={name} />

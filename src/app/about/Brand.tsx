@@ -11,11 +11,11 @@ export default function Brand() {
       <div className={styles.wrap}>
         <div>
           <p className={styles.eyebrow} lang="en">ST Brand Identity</p>
-          <h1 id="brand-heading">ST 위에 피어난 불꽃</h1>
+          <h2 id="brand-heading">ST 위에 피어난 불꽃</h2>
           <p className={styles.meaning}>새로운 코스에 도전하는 골퍼의 열정을 불꽃에 담았습니다. 힘차게 뻗어 나가는 불꽃과 그 아래 단단히 자리한 ST가 일곱 브랜드를 하나로 잇습니다.</p>
         </div>
-        <div className={styles.stationery}>
-          <div><Image src="/brand/st.svg" width={145} height={108} alt="ST그룹의 불꽃 심벌" /></div>
+        <div className={styles.symbol}>
+          <Image src="/brand/st.svg" width={145} height={108} alt="ST그룹의 불꽃 심벌" />
         </div>
       </div>
     </div>

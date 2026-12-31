@@ -27,7 +27,7 @@
 .jump a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1) }
 .greeting { display: grid; grid-template-columns: 41% 1fr; gap: 8%; align-items: center; padding-block: var(--space) }
 .greeting > img { width: 100%; height: auto; border-radius: 0 80px 0 0 }
-.greeting h1 { margin-bottom: 32px; font-size: clamp(30px, 3vw, 43px) }
+.greeting h2 { margin-bottom: 32px; font-size: clamp(30px, 3vw, 43px) }
 .greeting p:not(.eyebrow), .group p, .photos p { color: #425675; font-size: 17px; line-height: 1.85; letter-spacing: -.015em; margin-top: 16px }
 .name { margin-top: 30px; color: var(--color-royal); font-weight: 600 }
 .name strong { font: 700 24px var(--display); margin-left: 12px; letter-spacing: .14em }
@@ -79,7 +79,7 @@
   .greeting { grid-template-columns: 1fr; gap: 32px }
   .greeting > img { max-width: 420px; border-radius: 0 60px 0 0 }
   .greeting p:not(.eyebrow), .group p, .photos p { font-size: 16px }
-  .greeting h1 { margin-bottom: 20px }
+  .greeting h2 { margin-bottom: 20px }
   .group ul { grid-template-columns: 1fr; margin-top: 28px }
   .group li { padding: 21px 0 }
   .group li img { height: min(12.4vw,48px) }
@@ -104,28 +104,12 @@
 .brand { border-bottom: 1px solid var(--color-line) }
 .brandIntro {
   overflow: hidden;
-  background: linear-gradient(117deg, #f6f9ff 10%, #e7eef9 52%, #b0c2dc 100%);
+  background: #f4f7fc;
 }
 .brandIntro .wrap, .guide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7% }
 .brandIntro .wrap { align-items: center; padding-block: clamp(64px,7vw,104px) }
-.brandIntro h1 { font-size: clamp(32px,3.8vw,54px) }
+.brandIntro h2 { font-size: clamp(32px,3.8vw,54px) }
 .meaning { margin-top: 23px; font-size: clamp(17px,1.5vw,20px); line-height: 1.85; color: #344968; max-width: 24em; text-wrap: pretty }
-.stationery { position: relative; width: 86%; margin-left: 5%; aspect-ratio: 1.68; isolation: isolate }
-.stationery::before, .stationery > div {
-  content: ""; position: absolute; inset: 0; border-radius: 3px;
-  box-shadow: 0 2px 1px #20365755, 0 10px 15px -6px #071d4266, 0 35px 45px -15px #112d5f42;
-}
-.stationery::before {
-  background: linear-gradient(135deg,#164c95,var(--color-royal) 52%,#032759);
-  transform: translate(11%,8%) rotate(9deg);
-}
-.stationery > div {
-  display: grid; place-items: center;
-  transform: translate(-3%,-6%) rotate(-10deg);
-  background: linear-gradient(118deg,#e7edf4,#fff 37%,#fdfdfd 67%,#e7ecf3);
-}
-.stationery > div::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(30deg,#51618408 0 1px, transparent 1px 3px) }
-.stationery img { width: 40%; height: auto; filter: drop-shadow(0 1px 1px #0b3b8236) }
 .guide { padding-block: clamp(48px,5.2vw,80px) }
 .guide h2 { font: 650 clamp(20px,2vw,26px)/1.4 var(--display); letter-spacing: -.04em; margin-bottom: 22px }
 .preview { background: #f4f7fb; display: grid; justify-items: center; align-content: center; gap: 28px; min-height: 244px; padding-top: 12px }
@@ -142,18 +126,12 @@
 .palette dt { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-weight: 750; font-size: 20px }
 .palette dt span { font: 600 15px var(--display); letter-spacing: .04em }
 .palette dd { color: #425675; font-size: 16px }
-@media (prefers-reduced-motion: no-preference) {
-  .stationery > div, .stationery::before { transition: transform .65s cubic-bezier(.2,.7,.2,1) }
-  .stationery:hover > div { transform: translate(-5%,-8%) rotate(-5deg) }
-  .stationery:hover::before { transform: translate(13%,11%) rotate(13deg) }
-}
 @media (max-width: 760px) {
   .brandIntro .wrap, .guide { grid-template-columns: 1fr; row-gap: 40px }
   .brandIntro .wrap { padding-block: 46px 60px }
-  .brandIntro h1 { font-size: clamp(28px,7.9vw,38px) }
+  .brandIntro h2 { font-size: clamp(28px,7.9vw,38px) }
   .eyebrow { font-size: 12px; margin-bottom: 12px }
   .meaning { margin-top: 14px; font-size: 16px; max-width: none }
-  .stationery { width: min(75%,340px); margin: 8px auto 0; left: -3% }
   .guide h2 { margin-bottom: 15px }
   .preview { min-height: 186px; gap: 16px }
   .palette > div { border-top-width: 30px }
@@ -163,15 +141,6 @@
 
 /* History */
 .history { --bar: 68px; border-bottom: 1px solid var(--color-line) }
-.historyIntro { position: relative; isolation: isolate; background: #061c40; color: white }
-.historyIntro img { position: absolute; z-index: -2; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: 50% 59% }
-.historyIntro::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,#061c40 36%,rgba(6,28,64,.82) 43%, transparent 70%);
-}
-.historyIntro .wrap { padding-block: clamp(72px,9vw,165px) }
-.historyIntro h1 { color: white; font-size: clamp(30px,3.65vw,54px) }
-.historyIntro p:last-child { margin-top: 16px; font-size: clamp(16px,1.4vw,20px); max-width: 43%; text-wrap: balance }
 .periods {
   position: sticky; top: var(--header); z-index: 20;
   background: var(--color-royaldark); color: #c5d6ef;
@@ -197,7 +166,7 @@
 @media (min-height: 670px) and (min-width: 801px) {
   .chapterLead { position: sticky; top: calc(var(--header) + var(--bar) + 32px) }
 }
-.chapterLead h3 { font: 650 clamp(21px,2vw,29px)/1.4 var(--display); letter-spacing: -.045em }
+.chapterLead h2 { color: #122b4e; font: 650 clamp(21px,2vw,29px)/1.4 var(--display); letter-spacing: -.045em }
 .dates {
   display: flex; align-items: baseline; color: var(--color-royal);
   font: 700 clamp(62px,6.4vw,94px)/1 var(--display); letter-spacing: -.065em; margin-bottom: 18px;
@@ -210,7 +179,7 @@
 .year { display: grid; grid-template-columns: max-content 1fr; gap: clamp(18px,2.4vw,36px); padding: 26px 0 }
 .year:last-child { padding-bottom: 0 }
 .year + .year { border-top: 1px solid #ccd7e5 }
-.year h4 { font: 700 clamp(22px,2.05vw,30px)/1.25 var(--display); letter-spacing: -.04em; color: var(--color-royal) }
+.year h3 { font: 700 clamp(22px,2.05vw,30px)/1.25 var(--display); letter-spacing: -.04em; color: var(--color-royal) }
 .year li { position: relative; padding-left: 15px; color: #284363; font-size: 17px; line-height: 1.65; font-weight: 500; letter-spacing: -.02em }
 .year li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--color-flame) }
 .year li + li { margin-top: 10px }
@@ -219,11 +188,6 @@
 }
 @media (max-width: 800px) {
   .history { --bar: 54px }
-  .historyIntro img { position: relative; width: 100%; height: auto }
-  .historyIntro { display: flex; flex-direction: column-reverse }
-  .historyIntro::before { background: linear-gradient(#061c40 0%,transparent 30%); top: auto; height: 58vw }
-  .historyIntro .wrap { width: 100%; padding-block: 44px 14px }
-  .historyIntro p:last-child { max-width: none; margin-top: 10px; font-size: clamp(15px,3.7vw,18px) }
   .periods .wrap { padding-inline: 6px }
   .periods a { font-size: clamp(12px,3.4vw,17px); letter-spacing: -.035em }
   .periods a:last-child { flex: .7 }
@@ -264,3 +228,112 @@
   .greeting { padding-top: 32px }
   .greeting > img { margin-inline: auto }
 }
+
+/* Full-width company photography */
+.masthead {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(420px, 36vw, 660px);
+  overflow: hidden;
+  color: white;
+  background: #092958;
+}
+.masthead .scenery { object-fit: cover; z-index: -2 }
+.masthead::before { content: ""; position: absolute; inset: 0; z-index: -1 }
+.masthead .wrap { width: 100%; padding-block: 60px }
+.masthead h1 { color: white; font-size: clamp(48px, 5vw, 80px); letter-spacing: -.055em; line-height: 1.22 }
+.masthead h1::before {
+  content: ""; display: block; width: 42px; height: 4px;
+  background: var(--color-flame); margin-bottom: 24px;
+}
+.masthead p { margin-top: 22px; font-weight: 500; font-size: clamp(18px,1.55vw,24px); line-height: 1.65; letter-spacing: -.018em }
+.masthead:is([data-section=greeting],[data-section=group]) { text-align: center }
+.masthead:is([data-section=greeting],[data-section=group]) h1::before { margin-inline: auto }
+.masthead[data-section=greeting] .scenery { object-position: 58% 23% }
+.masthead[data-section=greeting]::before {
+  background: radial-gradient(ellipse at center, #051630ac, transparent 72%), linear-gradient(#12294c30,#071e414d);
+}
+.masthead[data-section=history] .scenery { object-position: 68% 14%; filter: grayscale(1) }
+.masthead[data-section=history]::before {
+  background: linear-gradient(90deg, #041326ed, #061a36c9 38%, #0a1c3426 68%), linear-gradient(transparent 65%,#07162e6b);
+}
+.masthead[data-section=group] { align-items: start; min-height: max(420px, 40vw) }
+.masthead[data-section=group] .scenery { object-position: 50% top }
+.masthead[data-section=group]::before { background: linear-gradient(#051d42e8, #041a3bc9 38%, #071e4314 65%, #03163540) }
+.masthead[data-section=group] .wrap { padding-top: clamp(42px,4.5vw,100px) }
+.masthead[data-section=group] p { text-shadow: 0 1px 5px #041229c9 }
+.masthead[data-section=brand] {
+  background: linear-gradient(115deg,#041b42 4%,#0b3b82 54%,#295ea4 75%,#082759 100%);
+}
+.masthead[data-section=brand]::before {
+  background: linear-gradient(125deg,transparent 60%,#00163933 60.1%,transparent 80%),
+    repeating-linear-gradient(35deg,#ffffff05 0 1px,transparent 1px 3px);
+}
+.stationery {
+  position: absolute; z-index: -1; width: min(40vw, 660px); aspect-ratio: 1.8;
+  top: 50%; left: 72%; transform: translate(-50%,-50%) rotate(-13deg);
+}
+.stationery::before, .stationery > div {
+  content: ""; position: absolute; inset: 0; border-radius: 3px;
+  box-shadow: 0 2px 0 #939eae,0 5px 0 #d2d9e0,0 9px 1px #a9b3be,0 18px 20px -4px #03152ca6,0 42px 48px -12px #0415358a;
+}
+.stationery::before {
+  background: linear-gradient(130deg,#0b428e,#061f48);
+  transform: translate(9%,7%) rotate(21deg);
+  box-shadow: 0 2px 0 #082253,0 6px 0 #082f68,0 12px 1px #051d43,0 24px 35px #001937aa;
+}
+.stationery > div {
+  display: grid; place-items: center;
+  background: linear-gradient(125deg,#d0dbea,#fafcfe 35%,white 61%,#c4d0df);
+}
+.stationery > div::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(30deg,#51618408 0 1px,transparent 1px 3px);
+}
+.stationery img { width: 39%; height: auto; filter: drop-shadow(0 2px 1px #0b3b8236) }
+.symbol {
+  display: grid; place-items: center; padding: 36px;
+  background: linear-gradient(#0b3b8210 1px,transparent 1px),linear-gradient(90deg,#0b3b8210 1px,transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse, black 50%, transparent 75%);
+}
+.symbol img { width: 48%; height: auto }
+@media (min-width: 761px) {
+  .masthead[data-section=group] br { display: none }
+  .masthead[data-section=group] p { margin-top: 14px }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .masthead[data-section=group] { min-height: 45vw }
+  .masthead[data-section=group] .wrap { padding-top: 2.6vw }
+  .masthead[data-section=group] h1::before { margin-bottom: 12px }
+  .masthead[data-section=group] p { margin-top: 12px }
+}
+@media (max-width: 760px) {
+  .masthead { min-height: clamp(315px,86vw,425px) }
+  .masthead h1 { font-size: clamp(34px,9.6vw,49px) }
+  .masthead h1::before { width: 32px; height: 3px; margin-bottom: 17px }
+  .masthead .wrap { padding-block: 44px }
+  .masthead p { font-size: clamp(15px,4vw,19px); margin-top: 15px; text-wrap: balance }
+  .masthead[data-section=greeting] .scenery { object-position: 61% center }
+  .masthead[data-section=greeting]::before { background: linear-gradient(#0d284c3d,#031733a8 63%,#09234a40) }
+  .masthead[data-section=history] { align-items: end; min-height: clamp(380px,106vw,480px) }
+  .masthead[data-section=history] .scenery { object-position: 87% 22% }
+  .masthead[data-section=history]::before { background: linear-gradient(transparent 15%,#081a313d 38%,#04162ee8 80%) }
+  .masthead[data-section=group] { min-height: calc(151px + 46vw) }
+  .masthead[data-section=group] .scenery { top: auto !important; height: auto !important; object-fit: contain }
+  .masthead[data-section=group]::before { background: linear-gradient(to top,transparent 21vw,#092958bd 39vw,#092958 49vw) }
+  .masthead[data-section=brand] { text-align: center; align-items: start; min-height: calc(220px + min(51vw,260px)) }
+  .masthead[data-section=brand] h1::before { margin-inline: auto }
+  .stationery { width: min(59vw,300px); left: 48%; top: auto; bottom: 13%; transform: translateX(-50%) rotate(-12deg) }
+  .symbol { padding: 18px }
+  .symbol img { width: min(48%,175px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masthead .wrap { animation: unfold .85s ease-out }
+  .masthead:not([data-section=group]) .scenery { animation: settle 1.6s ease-out }
+  .stationery > div { transition: transform .6s ease-out }
+  .masthead:hover .stationery > div { transform: rotate(4deg) }
+}
+@keyframes settle { from { transform: scale(1.04) } }

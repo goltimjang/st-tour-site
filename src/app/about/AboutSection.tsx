@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { aboutLinks, aboutPages } from "@/data/about";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
+import SectionHero from "./SectionHero";
 import styles from "./about.module.css";
 
 type Section = keyof typeof aboutPages;
@@ -39,6 +40,7 @@ export default function AboutSection({ section, children }: { section: Section; 
           aria-current={href === item.href ? "page" : undefined}>{item.label}</a>)}
       </div>
     </nav>
+    <SectionHero section={section} />
     {children}
   </div>;
 }
