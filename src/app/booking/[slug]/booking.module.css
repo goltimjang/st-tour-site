@@ -1,0 +1,160 @@
+.page {
+  composes: landing from "../../../components/Tour.module.css";
+  --body: #344968;
+  --muted: #425675;
+  --gutter: clamp(28px, 3vw, 44px);
+  font-size: var(--copy);
+  line-height: 1.75;
+  letter-spacing: -.015em;
+}
+.wrap { margin-inline: auto; max-width: 1152px; padding-inline: 20px }
+.page h1, .page h2, .features h3 {
+  font: 700 var(--title)/1.3 var(--display);
+  color: var(--color-royal);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.intro h2, .features h3 { font-size: var(--subtitle); line-height: 1.4 }
+.hero { background: white; padding-bottom: calc(var(--space) - var(--block)) }
+.back { padding-block: 20px; display: inline-block; font-size: 14px; color: var(--muted); font-weight: 600 }
+.back:hover { text-decoration: underline }
+.overview, .festa {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+  gap: var(--block) var(--gutter);
+  align-items: center;
+}
+
+/* The course and the poster retain their own proportions. */
+.overview { grid-template-areas: "photo title" "photo intro"; grid-template-rows: auto 1fr; align-items: start }
+.title { grid-area: title }
+.identity { display: flex; gap: 12px; align-items: center }
+.identity img { width: clamp(36px,4vw,48px); height: auto }
+.coursePhoto { grid-area: photo; position: relative; align-self: stretch; border-radius: var(--edge); overflow: hidden }
+.intro { grid-area: intro }
+.intro > p, .features p { margin-top: 8px; color: var(--body); text-wrap: pretty }
+.fees { margin-block: var(--block); background: #edf5ff; border-radius: var(--edge); padding: 18px 22px }
+.fees h3 { font-size: 18px; font-weight: 700; color: var(--color-royal); margin-bottom: 5px }
+.fees p { color: var(--body); text-wrap: pretty }
+.steps { display: grid; grid-template-columns: 1fr 1.15fr .8fr; gap: 12px; font-weight: 600; line-height: 1.5; font-size: 16px }
+.steps li { border-top: 1px solid #afc3df; padding-top: 10px; text-wrap: balance }
+.steps span { display: block; margin-bottom: 4px; color: var(--color-royal); font-weight: 750; font-variant-numeric: tabular-nums }
+.inquiry { padding-block: var(--block) var(--space) }
+.facilities, .faq { padding-block: var(--space) }
+.inquiry :global(.quote-form) { padding: var(--block); border-radius: var(--edge) }
+.inquiry :global(.quote-form) h2 { font-size: var(--subtitle); margin-top: 6px }
+.inquiry :global(.quote-form) h2 + p { margin-block: 8px var(--block); color: var(--muted); font-size: 16px; text-wrap: pretty }
+.inquiry fieldset > div { min-width: 0 }
+.inquiry textarea { display: block; resize: vertical }
+@media (min-width: 1024px) {
+  .inquiry textarea { min-height: 234px }
+}
+.inquiry :global(.field) { font-size: 16px; font-weight: 400 }
+.inquiry :global(.choice) { font-size: 16px }
+.inquiry :global(.text-mute) { color: var(--muted); text-wrap: pretty }
+
+/* Songnisan winter rates */
+.winter { padding-bottom: var(--space); background: linear-gradient(180deg, #e5f2ff, #f6fbff 56%, #fff) }
+.offer { grid-column: 2; grid-row: 1 }
+.limit { color: #a81031; font-size: 15px; font-weight: 700 }
+.eventTitle { margin-top: 6px }
+.cart { margin-top: var(--paragraph); color: var(--color-royaldark); font-size: clamp(16px,1.4vw,19px) }
+.prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block: var(--block);
+  padding: 18px 0;
+  background: var(--color-royal);
+  color: white;
+  border-radius: var(--edge);
+  text-align: center;
+}
+.prices div + div { border-left: 1px solid #ffffff52 }
+.prices dd { margin-top: 4px; font-size: clamp(23px,2.4vw,32px); font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.035em }
+.terms { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px }
+.terms dt { font-weight: 700; color: var(--color-royaldark) }
+.terms dd { font-variant-numeric: tabular-nums; text-wrap: pretty }
+.contact { border-top: 1px solid #c8d7eb; margin-top: var(--block); padding-top: var(--paragraph); color: var(--body); text-wrap: pretty }
+.poster { overflow: hidden; width: min(100%,540px); margin-inline: auto; border-radius: 10px; box-shadow: var(--lift) }
+
+/* Shared course gallery and questions */
+.facilities { background: white; border-top: 1px solid #e2e9f4 }
+.gallery { position: relative; margin-block: var(--block) }
+.gallery figure { border-radius: var(--edge); overflow: hidden }
+.gallery :global(.auto-rail-photos) { padding: 0 }
+.gallery :global(.auto-rail-photos) + div { margin-top: 14px }
+.gallery button { font-size: 15px }
+.gallery button:first-child, .gallery button:last-child { font-size: 24px; padding: 0; width: 44px; line-height: 1 }
+.gallery button:hover { background-color: #edf5ff }
+.address {
+  position: absolute;
+  left: 0;
+  max-width: calc(100% - 236px);
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.address a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--color-royal); font-weight: 650 }
+.address a:hover { text-decoration: underline }
+.features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--block); border-top: 1px solid var(--color-line); padding-top: var(--block) }
+.faq .wrap { display: grid; grid-template-columns: 35% minmax(0,1fr); gap: var(--block) }
+.questions { border-top: 2px solid var(--color-royal) }
+.questions details { border-bottom: 1px solid #cad6e7 }
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  gap: 18px;
+  padding-block: 18px;
+  font-weight: 650;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.questions summary::-webkit-details-marker { display: none }
+.questions summary::after { content: "+" / ""; color: var(--color-royal); font-size: 24px; line-height: 1 }
+.questions details[open] summary::after { content: "−" / "" }
+.questions details[open] summary, .questions summary:hover { color: var(--color-royal) }
+.questions p { padding: 0 24px 22px 0; color: var(--body); text-wrap: pretty }
+
+@media (max-width: 959px) {
+  .wrap { max-width: 760px }
+  .overview, .festa { grid-template-columns: minmax(0,1fr) }
+  .overview { grid-template-areas: "title" "photo" "intro"; grid-template-rows: auto; gap: 18px }
+  .coursePhoto { aspect-ratio: 1.85 }
+  .offer { grid-column: auto; grid-row: auto }
+  .poster { max-width: 440px }
+  .faq .wrap { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-width: 759px) {
+  .back { padding-block: 13px }
+  .overview { gap: 16px }
+  .fees { padding: 16px 18px }
+  .features { grid-template-columns: minmax(0,1fr); gap: 20px }
+  .features p { margin-top: 5px }
+  .terms { gap: 10px 14px }
+  .prices { padding-block: 16px; margin-block: 18px }
+  .contact { margin-top: 18px }
+  .address { position: static; max-width: none; margin-top: 10px; font-size: 14px }
+  .gallery :global(.auto-rail-photos) + div { margin-top: 10px }
+  .inquiry :global(.quote-form) { padding: clamp(16px,5vw,24px) }
+  .inquiry textarea { height: 110px }
+  .questions summary { padding-block: 16px }
+  .steps { font-size: 15px; gap: 8px }
+}
+@media (max-width: 479px) {
+  .steps { grid-template-columns: 1fr 1.1fr .78fr }
+  .inquiry :global(.quote-form) h2 + p { font-size: 15px }
+  .address { display: block }
+  .address a { display: flex; width: fit-content }
+}
+@media (max-width: 359px) {
+  .wrap { padding-inline: 16px }
+  .terms { gap: 10px }
+  .prices dt { font-size: 13px }
+}

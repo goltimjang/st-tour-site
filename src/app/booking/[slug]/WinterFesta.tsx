@@ -1,3 +1,4 @@
+import styles from "./booking.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
@@ -5,34 +6,34 @@ import { winter } from "@/data/songnisan-winter";
 
 export default function WinterFesta() {
   return (
-    <section className="bg-linear-to-b from-[#e5f2ff] via-[#f6fbff] to-white text-navy">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-2 pb-9 lg:pb-14">
-        <Link href="/booking/" className="inline-block py-3 text-sm font-semibold">
+    <section className={styles.winter}>
+      <div className={styles.wrap}>
+        <Link href="/booking/" className={styles.back}>
           ← 할인부킹 골프장
         </Link>
-        <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:mt-2">
-          <div id="reservation" className="min-w-0 scroll-mt-24 lg:col-start-2 lg:row-start-1">
-            <p className="text-sm font-bold text-[#ae0a2c]">{winter.limit} · 조기 마감 가능</p>
-            <h1 className="headline mt-2 text-[clamp(1.5rem,7vw,2.4rem)]">{winter.title}</h1>
-            <p className="mt-3 text-base sm:text-lg">
+        <div className={styles.festa}>
+          <div id="reservation" className={styles.offer}>
+            <p className={styles.limit}>{winter.limit} · 조기 마감 가능</p>
+            <h1 className={styles.eventTitle}>{winter.title}</h1>
+            <p className={styles.cart}>
               이번 겨울에는 두 분도 예약할 수 있습니다.
               <br />
               2인·3인 카트비는 <strong className="whitespace-nowrap">1인 {winter.cart}</strong>
             </p>
-            <dl className="my-5 grid grid-cols-2 divide-x divide-white/30 rounded-xl bg-royal py-4 text-center text-white">
+            <dl className={styles.prices}>
               {[
                 ["주중", winter.weekday],
                 ["주말", winter.weekend],
               ].map(([day, price]) => (
                 <div key={day}>
                   <dt className="text-sm font-medium text-white">{day} 그린피 (1인)</dt>
-                  <dd className="mt-1 text-2xl sm:text-3xl font-extrabold leading-tight tabular-nums">
+                  <dd>
                     {price}
                   </dd>
                 </div>
               ))}
             </dl>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 leading-relaxed text-ink">
+            <dl className={styles.terms}>
               <dt className="font-bold">행사 기간</dt>
               <dd>{winter.period}</dd>
               <dt className="font-bold">티타임</dt>
@@ -45,8 +46,8 @@ export default function WinterFesta() {
                 입금해 주세요.
               </dd>
             </dl>
-            <div className="mt-5 border-t border-royal/20 pt-4">
-              <p className="text-[15px]">
+            <div className={styles.contact}>
+              <p>
                 전화로 날짜와 시간대, 인원을 알려주시면 남은 티타임을 확인해 드립니다.
               </p>
               <a
@@ -64,7 +65,7 @@ export default function WinterFesta() {
             href={winter.poster}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-auto block w-full max-w-xl rounded-2xl shadow-lg lg:col-start-1 lg:row-start-1"
+            className={styles.poster}
           >
             <Image
               src={winter.preview}
@@ -72,7 +73,7 @@ export default function WinterFesta() {
               height={1600}
               loading="eager"
               alt={`${winter.title} 행사 포스터 원본 보기 (새 창)`}
-              className="w-full h-auto rounded-2xl"
+              className="w-full h-auto"
             />
           </a>
         </div>
