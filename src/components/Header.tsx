@@ -51,17 +51,25 @@ export default function Header() {
     };
   }, []);
 
+  // WebKit does not always focus buttons on tap, so Escape may target the body.
+  useEffect(() => {
+    if (!open && !submenu) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+      event.preventDefault();
+      if (open) mobileTrigger.current?.focus({ preventScroll: true });
+      else if (submenu) submenuTriggers.current[submenu]?.focus({ preventScroll: true });
+      setOpen(false);
+      setSubmenu(null);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open, submenu]);
+
   return (
     <header ref={header} className="sticky top-0 z-50 bg-white border-b border-line"
       onClickCapture={e => { if ((e.target as Element).closest("a")) closeMenus(); }}
-      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenus(); }}
-      onKeyDown={e => {
-        if (e.key !== "Escape" || (!open && !submenu)) return;
-        e.preventDefault();
-        if (open) mobileTrigger.current?.focus({ preventScroll: true });
-        else if (submenu) submenuTriggers.current[submenu]?.focus({ preventScroll: true });
-        closeMenus();
-      }}>
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenus(); }}>
       <div className="mx-auto max-w-6xl">
         <div className="h-[68px] sm:h-20 flex items-center justify-between gap-2 px-5">
           <Link href="/" className="shrink-0" aria-label="에스티골프투어 홈">
