@@ -2,7 +2,14 @@
   background: white;
   color: #122b4e;
   --header: 81px;
-  --space: clamp(48px, 6vw, 86px);
+  --space: clamp(44px, 5.5vw, 72px);
+  --block: clamp(24px, 2.5vw, 32px);
+  --paragraph: clamp(14px, 1.4vw, 16px);
+  --title: clamp(29px, 3.3vw, 40px);
+  --subtitle: clamp(21px, 2vw, 25px);
+  --copy: clamp(16px, 1.55vw, 17px);
+  --columns: minmax(0, 41%) minmax(0, 1fr);
+  --gutter: clamp(32px, 6vw, 76px);
   --nav: 64px;
   --offset: calc(var(--header) + var(--nav));
   word-break: keep-all;
@@ -13,11 +20,19 @@
 .story > section[id] { scroll-margin-top: calc(var(--offset) - 100px) }
 .wrap { max-width: 1152px; margin-inline: auto; padding-inline: 20px }
 .story h1, .story h2 {
-  font: 700 clamp(30px, 3.4vw, 46px)/1.32 var(--display);
+  font: 700 var(--title)/1.3 var(--display);
   letter-spacing: -.045em;
   color: var(--color-royal);
   text-wrap: balance;
 }
+.story h3 { font: 700 var(--subtitle)/1.4 var(--display); letter-spacing: -.035em }
+.letter p, .meaning, .group p, .chapterStory, .photos p {
+  font-size: var(--copy); line-height: 1.75; color: #344968; letter-spacing: -.015em; text-wrap: pretty;
+}
+.greeting, .brandIntro .wrap, .guide, .group, .chapter .wrap {
+  display: grid; grid-template-columns: var(--columns); column-gap: var(--gutter); align-items: start;
+}
+.greeting, .group, .brand, .chapter .wrap, .photos, .info { padding-block: var(--space) }
 .hero { position: relative; isolation: isolate; min-height: clamp(420px, 42vw, 860px); overflow: hidden }
 .hero img { z-index: -2; object-fit: cover; object-position: 60% 32% }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(112deg,#fff9,transparent 70%) }
@@ -39,24 +54,23 @@
 }
 .jump a:is(:hover,:focus-visible,[aria-current]) { color: var(--color-royal) }
 .jump a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1) }
-.greeting { display: grid; grid-template-columns: 41% 1fr; gap: 8%; align-items: center; padding-block: var(--space) }
-.greeting > img { width: 100%; height: auto; border-radius: 0 80px 0 0 }
-.greeting h2 { margin-bottom: 32px; font-size: clamp(30px, 3vw, 43px) }
-.greeting p:not(.eyebrow), .group p, .photos p { color: #425675; font-size: 17px; line-height: 1.85; letter-spacing: -.015em; margin-top: 16px }
-.name { margin-top: 30px; color: var(--color-royal); font-weight: 600 }
-.name strong { font: 700 24px var(--display); margin-left: 12px; letter-spacing: .14em }
-.posters { background: var(--color-royal); color: white }
-.posters h2 { color: white }
-.group, .photos, .info { padding-block: var(--space) }
-.group { display: grid; grid-template-columns: 36% 1fr; gap: 7%; align-items: start }
-.groupLead { position: sticky; top: calc(var(--offset) + 40px) }
-.groupLead h2 { text-wrap: pretty }
-.groupLead p { max-width: 21em }
-.groupLead img { margin-top: 26px; width: 100%; height: auto; border-radius: 0 44px 0 0 }
+
+/* Greeting and group */
+.greeting { grid-template-rows: auto 1fr; row-gap: 22px }
+.greeting > img {
+  grid-area: 1 / 1 / 3 / 2; width: 100%; height: auto; border-radius: 0 64px 0 0;
+  position: sticky; top: calc(var(--offset) + 24px);
+}
+.letter p + p, .groupLead p, .meaning { margin-top: var(--paragraph) }
+.name { margin-top: 24px; color: var(--color-royal); font-weight: 600 }
+.name strong { font: 700 22px var(--display); margin-left: 10px; letter-spacing: .12em }
+.groupLead { position: sticky; top: calc(var(--offset) + 32px) }
+.groupLead img { margin-top: var(--block); width: 100%; height: auto; border-radius: 0 44px 0 0 }
 .group ul { border-bottom: 1px solid var(--color-line) }
-.group li { padding: 23px 0; border-top: 1px solid var(--color-line) }
-.group li img { height: clamp(36px,3.7vw,49px); width: auto; max-width: 100%; object-fit: contain; object-position: left }
-.group li p { font-size: 16px; margin-top: 12px }
+.group li { padding: 20px 0; border-top: 1px solid var(--color-line) }
+.group li img { height: clamp(36px,3.5vw,44px); width: auto; max-width: 100%; object-fit: contain; object-position: left }
+.group li p { margin-top: 10px; line-height: 1.65 }
+
 @keyframes unfold {
   from { opacity: .15; transform: translateY(21px) }
   to { opacity: 1; transform: translateY(0) }
@@ -68,74 +82,79 @@
 @media (prefers-reduced-motion: reduce) {
   .jump a::after { transition: none }
 }
-.posters { padding: 76px 0 44px; overflow: hidden }
-.posters h2 { margin-bottom: 22px }
-.photos { overflow: hidden }
-.photos p { margin-bottom: 25px }
-.info { padding-top: 0 }
-.info dl { display: grid; grid-template-columns: 1fr 1fr; margin: 32px 0; border-block: 1px solid var(--color-line) }
-.info dl > div { display: grid; grid-template-columns: 124px 1fr; gap: 10px; padding: 18px 12px 18px 0 }
+
+/* Event archive and company details */
+.posters { background: var(--color-royal); color: white; padding-block: var(--space); overflow: hidden }
+.posters h2 { color: white; margin-bottom: var(--block) }
+.posters > div:last-child { padding-block: 0 }
+.posters a { text-align: center; text-wrap: balance }
+.posters img { aspect-ratio: 4/5; object-fit: contain }
+.photos { overflow: hidden; padding-bottom: 0 }
+.photos p { margin: 10px 0 var(--block) }
+.info dl { display: grid; grid-template-columns: 1fr 1fr; margin: var(--block) 0; border-block: 1px solid var(--color-line) }
+.info dl > div { display: grid; grid-template-columns: 118px 1fr; gap: 10px; padding: 16px 12px 16px 0 }
+.info dl > div:nth-child(n+3) { border-top: 1px solid var(--color-line) }
+.info dd { text-wrap: pretty }
+.info dd span { display: inline-block; max-width: 100% }
 .info dt { font-weight: 700; color: var(--color-royal) }
 .links { display: flex; flex-wrap: wrap; gap: 12px }
 @media (max-width: 940px) {
-  .greeting, .group { gap: 5% }
+  .story { --gutter: 32px }
   .info dl { grid-template-columns: 1fr }
-  .info dl > div { padding-block: 10px }
+  .info dl > div { padding-block: 12px }
+  .info dl > div + div { border-top: 1px solid var(--color-line) }
   .hero { min-height: 430px }
   .hero img { object-position: 72% center }
   .hero .wrap { padding-top: 50px }
 }
 @media (max-width: 760px) {
-  .hero { min-height: clamp(360px,100vw,448px) }
-  .hero .wrap { padding-top: clamp(99px,27vw,125px) }
+  .hero { min-height: clamp(310px,88vw,420px) }
+  .hero .wrap { padding-top: clamp(74px,21vw,102px) }
   .hero h1 { font-size: clamp(28px,7.9vw,42px) }
   .hero p { max-width: 24em; font-size: clamp(14px, 4vw, 17px); margin-top: 14px; text-wrap: pretty }
   .hero img { object-position: 91% center }
-  .hero::before { background: linear-gradient(180deg, transparent 0%, #ffffffac 27%, #ffffffed 53%, #ffffffa8 61%, transparent 74%) }
-  .story { --nav: 52px }
+  .hero::before { background: linear-gradient(180deg, transparent 0%, #ffffff80 28%, #fffffff2 50%, #ffffffdc 64%, transparent 78%) }
+  .story { --nav: 52px; --title: clamp(24px, 7.2vw, 32px); --columns: minmax(0, 1fr) }
   .jump .wrap { gap: 0; justify-content: space-around; padding-inline: 6px }
   .jump a { font-size: clamp(13px,3.7vw,16px); padding: 0 5px }
 
-  .greeting { grid-template-columns: 1fr; gap: 28px; padding-block: 34px 42px }
-  .greeting > img { max-width: 380px; margin-inline: auto; border-radius: 0 60px 0 0 }
-  .greeting p:not(.eyebrow), .group p, .photos p { font-size: 16px }
-  .greeting h2 { margin-bottom: 20px }
-  .group { display: block }
+  .greeting { grid-template-rows: auto; row-gap: var(--block); max-width: 600px }
+  .salutation br, .salutation .eyebrow { display: none }
+  .greeting > img { grid-area: auto; position: static; max-width: 368px; margin-inline: auto; border-radius: 0 48px 0 0 }
+  .name strong { font-size: 20px }
+  .group { row-gap: var(--block); max-width: 600px }
   .groupLead { position: static }
-  .groupLead p { max-width: none }
-  .group ul { margin-top: 25px }
-  .group li { padding: 21px 0 }
-  .group li img { height: min(12.4vw,48px) }
-  .group li p { font-size: 15px; margin-top: 8px }
-  .posters { padding-block: 56px 28px }
-  .info dl > div { grid-template-columns: 96px 1fr; padding-right: 0; font-size: 15px }
+  .group li { padding: 18px 0 }
+  .group li img { height: min(11.4vw,42px) }
+  .group li p { margin-top: 8px }
+  .info dl > div { grid-template-columns: 100px 1fr; padding-right: 0; font-size: 15px }
   .links { display: grid; gap: 10px }
 }
-.record { border-top: 1px solid var(--color-line); padding-block: clamp(32px,4vw,58px); text-align: center }
+.record { border-top: 1px solid var(--color-line); padding-block: clamp(30px,3.5vw,44px); text-align: center }
 .record dl { display: grid; grid-template-columns: repeat(3, 1fr) }
 .record dl div + div { border-left: 1px solid var(--color-line) }
-.record dt { font-size: clamp(12px,2.6vw,17px); font-weight: 600 }
-.record dd { font: 700 clamp(18px,4.6vw,47px)/1.4 var(--display); color: var(--color-royal); margin-top: 8px; letter-spacing: -.04em }
-.record p { font-size: 13px; text-wrap: balance; margin-top: 22px; color: #535f71 }
+.record dt { font-size: clamp(12px,3.3vw,16px); font-weight: 600 }
+.record dd { font: 700 clamp(18px,5.1vw,40px)/1.4 var(--display); color: var(--color-royal); margin-top: 8px; letter-spacing: -.04em }
+.record p { font-size: 13px; text-wrap: balance; margin-top: 18px; color: #535f71 }
 
 /* Brand */
 .eyebrow {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
   font-size: 14px; font-weight: 750; letter-spacing: .04em; color: var(--color-royal);
 }
 .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--color-flame) }
-.brand { border-bottom: 1px solid var(--color-line) }
-.brandIntro {
-  overflow: hidden;
-  background: #f4f7fc;
+.brand { background: #f4f7fc }
+.brandIntro .wrap { align-items: center }
+.symbol {
+  display: grid; place-items: center; padding: 24px;
+  background: linear-gradient(#0b3b8210 1px,transparent 1px),linear-gradient(90deg,#0b3b8210 1px,transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse, black 50%, transparent 75%);
 }
-.brandIntro .wrap, .guide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7% }
-.brandIntro .wrap { align-items: center; padding-block: clamp(64px,7vw,104px) }
-.brandIntro h2 { font-size: clamp(32px,3.8vw,54px) }
-.meaning { margin-top: 23px; font-size: clamp(17px,1.5vw,20px); line-height: 1.85; color: #344968; max-width: 24em; text-wrap: pretty }
-.guide { padding-block: clamp(48px,5.2vw,80px) }
-.guide h2 { font: 650 clamp(20px,2vw,26px)/1.4 var(--display); letter-spacing: -.04em; margin-bottom: 22px }
-.preview { background: #f4f7fb; display: grid; justify-items: center; align-content: center; gap: 28px; min-height: 244px; padding-top: 12px }
+.symbol img { width: min(48%, 218px); height: auto }
+.guide { margin-top: clamp(36px,4vw,56px) }
+.guide h3 { color: var(--color-royal); margin-bottom: 18px }
+.preview { background: white; display: grid; justify-items: center; align-content: center; gap: 24px; min-height: 244px; padding-top: 12px }
 .preview[data-dark=true] { background: var(--color-royal); color: white }
 .preview img { width: min(65%,285px); height: auto }
 .preview [role=group] { display: flex; gap: 20px }
@@ -148,18 +167,17 @@
 .palette > div + div { border-color: var(--color-flame) }
 .palette dt { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-weight: 750; font-size: 20px }
 .palette dt span { font: 600 15px var(--display); letter-spacing: .04em }
-.palette dd { color: #425675; font-size: 16px }
+.palette dd { color: #344968; font-size: 16px; margin-top: 3px }
 @media (max-width: 760px) {
-  .brandIntro .wrap, .guide { grid-template-columns: 1fr; row-gap: 40px }
-  .brandIntro .wrap { padding-block: 46px 60px }
-  .brandIntro h2 { font-size: clamp(28px,7.9vw,38px) }
-  .eyebrow { font-size: 12px; margin-bottom: 12px }
-  .meaning { margin-top: 14px; font-size: 16px; max-width: none }
-  .guide h2 { margin-bottom: 15px }
+  .brandIntro .wrap, .guide { max-width: 600px; row-gap: var(--block) }
+  .symbol { padding: 10px }
+  .symbol img { width: min(45%,156px) }
+  .eyebrow { font-size: 13px; margin-bottom: 10px }
+  .guide h3 { margin-bottom: 14px }
   .preview { min-height: 186px; gap: 16px }
   .palette > div { border-top-width: 30px }
   .palette dt { font-size: 18px }
-  .palette dd { font-size: 15px }
+  .palette { gap: 18px }
 }
 
 /* History */
@@ -174,7 +192,7 @@
 }
 .historyHead .wrap { width: 100% }
 .historyHead h2 { color: white }
-.historyHead p { font-size: clamp(16px,1.45vw,22px); margin-top: 18px; line-height: 1.68 }
+.historyHead p { font-size: clamp(16px,1.45vw,20px); margin-top: var(--paragraph); line-height: 1.68 }
 .history { --bar: 56px; border-bottom: 1px solid var(--color-line) }
 .periods {
   position: sticky; top: var(--offset); z-index: 20;
@@ -194,36 +212,32 @@
 .periods a[aria-current]::after { transform: scaleX(1) }
 .chapter { scroll-margin-top: calc(var(--bar) + var(--offset) - 100px) }
 .chapter:nth-child(even) { background: #f4f7fc }
-.chapter .wrap {
-  display: grid; grid-template-columns: 43% 1fr; gap: 8%; align-items: start;
-  padding-block: clamp(54px,5.5vw,86px);
-}
 @media (min-height: 800px) and (min-width: 801px) {
   .chapterLead { position: sticky; top: calc(var(--offset) + var(--bar) + 32px) }
 }
-.chapterLead h3 { color: #122b4e; font: 650 clamp(21px,2vw,29px)/1.4 var(--display); letter-spacing: -.045em }
+.chapterLead h3 { color: #122b4e; text-wrap: balance }
 .dates {
   display: flex; align-items: baseline; color: var(--color-royal);
-  font: 700 clamp(62px,6.4vw,94px)/1 var(--display); letter-spacing: -.065em; margin-bottom: 18px;
+  font: 700 clamp(52px,5.6vw,72px)/1 var(--display); letter-spacing: -.065em; margin-bottom: 14px;
 }
 .dates span { font-size: .58em; letter-spacing: -.05em; font-weight: 500; margin-left: .32em }
-.chapterStory { margin-top: 14px; color: #425675; line-height: 1.8; font-size: 16px }
-.chapterStory, .group p, .palette dd, .chapterLead h3 { text-wrap: pretty }
+.chapterStory { margin-top: 12px }
+.palette dd, .year li { text-wrap: pretty }
 .chapter figure { margin-top: 24px }
 .chapter img { width: 100%; height: auto; border-radius: 0 52px 0 0 }
 .chapter figcaption { margin-top: 10px; font-size: 14px; color: #425675 }
 .log { border-top: 2px solid var(--color-royal) }
-.year { display: grid; grid-template-columns: max-content 1fr; gap: clamp(18px,2.4vw,36px); padding: 26px 0 }
+.year { display: grid; grid-template-columns: max-content 1fr; gap: clamp(18px,2.4vw,36px); padding: 22px 0 }
 .year:last-child { padding-bottom: 0 }
 .year + .year { border-top: 1px solid #ccd7e5 }
-.year h4 { font: 700 clamp(22px,2.05vw,30px)/1.25 var(--display); letter-spacing: -.04em; color: var(--color-royal) }
-.year li { position: relative; padding-left: 15px; color: #284363; font-size: 17px; line-height: 1.65; font-weight: 500; letter-spacing: -.02em }
+.year h4 { font: 700 clamp(21px,2vw,26px)/1.25 var(--display); letter-spacing: -.04em; color: var(--color-royal) }
+.year li { position: relative; padding-left: 15px; color: #284363; font-size: var(--copy); line-height: 1.65; font-weight: 500; letter-spacing: -.02em }
 .year li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--color-flame) }
-.year li + li { margin-top: 10px }
+.year li + li { margin-top: 8px }
 @media (prefers-reduced-motion: no-preference) {
   .periods a::after { transition: transform .32s ease }
 }
-@media (max-width: 800px) {
+@media (max-width: 760px) {
   .history { --bar: 46px }
   .historyHead { min-height: 290px; align-items: end }
   .historyHead .wrap { padding-bottom: 26px }
@@ -233,35 +247,21 @@
   .periods .wrap { padding-inline: 6px }
   .periods a { font-size: clamp(12px,3.4vw,17px); letter-spacing: -.035em }
   .periods a:last-child { flex: .7 }
-  .chapter .wrap { grid-template-columns: 1fr; gap: 28px; padding-block: 48px; max-width: 600px }
-  .dates { font-size: clamp(50px,12.8vw,68px); margin-bottom: 12px }
+  .chapter .wrap { row-gap: var(--block); max-width: 600px }
+  .dates { font-size: clamp(44px,12.3vw,58px); margin-bottom: 12px }
   .chapter figure { margin-top: 20px }
   .chapter img { border-top-right-radius: 36px }
-  .chapter figcaption { font-size: 13px }
-  .year { grid-template-columns: 1fr; padding-block: 22px; gap: 12px }
-  .year li { font-size: 16px }
+  .year { padding-block: 18px; gap: 10px }
   .year li + li { margin-top: 7px }
+}
+@media (max-width: 560px) {
+  .year { grid-template-columns: 1fr }
 }
 @media (max-width: 639px) {
   .story { --header: 69px }
 }
 
-.symbol {
-  display: grid; place-items: center; padding: 36px;
-  background: linear-gradient(#0b3b8210 1px,transparent 1px),linear-gradient(90deg,#0b3b8210 1px,transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse, black 50%, transparent 75%);
-}
-.symbol img { width: 48%; height: auto }
-
-@media (max-width: 760px) {
-  .symbol { padding: 10px }
-  .symbol img { width: min(45%,168px) }
-  .brandIntro .wrap { row-gap: 20px; padding-block: 40px }
-  .greeting h2 br { display: none }
-  .greeting h2 { font-size: clamp(23px,6.3vw,32px); text-wrap: pretty }
-}
 @media (max-height: 560px) {
-  .jump, .periods, .groupLead { position: static }
+  .jump, .periods, .groupLead, .greeting > img { position: static }
   .story > section[id], .chapter { scroll-margin-top: calc(var(--header) - 100px) }
 }

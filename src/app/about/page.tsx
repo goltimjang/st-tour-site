@@ -37,7 +37,7 @@ export default function AboutPage() {
     <section className={styles.wrap + " " + styles.record} aria-label="에스티골프투어 운영 실적">
       <dl>
         <div><dt>국내외 골프여행</dt><dd>{site.stats.teams.toLocaleString("ko-KR")}팀</dd></div>
-        <div><dt>함께한 골퍼</dt><dd>{site.stats.people} 명</dd></div>
+        <div><dt>함께한 골퍼</dt><dd>{site.stats.people}명</dd></div>
         <div><dt>대회 주최·주관</dt><dd>{parseInt(site.stats.tournaments, 10)}회 이상</dd></div>
       </dl>
       <p>에스티골프투어 자체 집계 기준으로, 인원은 한 팀당 4명으로 환산했습니다.</p>
@@ -61,7 +61,13 @@ export default function AboutPage() {
       <dl>{[
         ["상호", "에스티투어 (ST TOUR)"], ["대표", c.ceo], ["설립", c.since + "년"], ["사업자등록번호", c.bizNo],
         ["소재지", c.address], ["보증보험", c.insurance], ["대표전화", site.phone], ["상담시간", c.hours],
-      ].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      ].map(([label, value]) => {
+        const note = value.indexOf(" (");
+        return <div key={label}>
+          <dt>{label}</dt>
+          <dd>{note < 0 ? value : <>{value.slice(0, note)} <span>{value.slice(note + 1)}</span></>}</dd>
+        </div>;
+      })}</dl>
       <div className={styles.links}>
         <a href={site.phoneHref} className="btn btn-royal">전화 상담 {site.phone}</a>
         <Link href="/#quick-quote" className="btn btn-light">맞춤 견적 요청</Link>

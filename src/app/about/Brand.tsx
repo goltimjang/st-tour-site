@@ -21,7 +21,7 @@ export default function Brand() {
     </div>
     <div className={styles.wrap + " " + styles.guide}>
       <div>
-        <h2>에스티골프투어 로고</h2>
+        <h3>에스티골프투어 로고</h3>
         <div className={styles.preview} data-dark={dark}>
           <Image hidden={dark} src="/brand/tour.svg" width={356} height={108} alt="ST골프투어" />
           <Image hidden={!dark} loading="eager" src="/brand/tour-white.svg" width={356} height={108} alt="ST골프투어" />
@@ -32,7 +32,7 @@ export default function Brand() {
         </div>
       </div>
       <div>
-        <h2>ST의 두 가지 색</h2>
+        <h3>ST의 두 가지 색</h3>
         <dl className={styles.palette}>
           <div>
             <dt>로열 네이비 <span>#0B3B82</span></dt>
