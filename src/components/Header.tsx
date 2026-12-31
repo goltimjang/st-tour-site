@@ -17,7 +17,7 @@ const nav: NavItem[] = [
   { href: "/about/", label: "회사소개" },
 ];
 
-/** 밝은 플로팅 카드형 헤더: 흰색 라운드 바 + 부드러운 그림자 */
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [submenu, setSubmenu] = useState<string | null>(null);
@@ -47,7 +47,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header ref={header} className="sticky top-0 z-50 px-3 sm:px-5 pt-3 pb-1"
+    <header ref={header} className="sticky top-0 z-50 bg-white border-b border-line"
       onClickCapture={e => { if ((e.target as Element).closest("a")) closeMenus(); }}
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenus(); }}
       onKeyDown={e => {
@@ -57,13 +57,13 @@ export default function Header() {
         else if (submenu) submenuTriggers.current[submenu]?.focus({ preventScroll: true });
         closeMenus();
       }}>
-      <div className="mx-auto max-w-6xl rounded-2xl bg-white/95 backdrop-blur-md border border-white shadow-[0_10px_34px_rgba(6,20,62,0.10)]">
-        <div className="h-[64px] flex items-center justify-between gap-2 px-3 sm:px-5">
+      <div className="mx-auto max-w-6xl">
+        <div className="h-[68px] sm:h-20 flex items-center justify-between gap-2 px-5">
           <Link href="/" className="shrink-0" aria-label="에스티골프투어 홈">
-            <Image src="/logo-black.png" alt="에스티골프투어" width={214} height={28} priority className="h-auto w-[156px] sm:w-[190px]" />
+            <Image src="/brand/tour.svg" alt="ST골프투어" width={356} height={108} priority className="h-auto w-[145px] sm:w-[174px] mb-2" />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-4" aria-label="주 메뉴">
+          <nav className="hidden xl:flex items-center gap-6" aria-label="주 메뉴">
             {nav.map((n) =>
               n.children ? (
                 <div key={n.href} className="relative"
@@ -73,7 +73,7 @@ export default function Header() {
                   <div className="flex items-center">
                   <Link
                     href={n.href}
-                    className="flex items-center gap-1 whitespace-nowrap text-[14.5px] font-semibold text-ink/75 hover:text-royal transition-colors"
+                    className="flex items-center gap-1 whitespace-nowrap text-[16px] font-bold text-ink hover:text-royal transition-colors"
                   >
                     {n.label}
                   </Link>
@@ -105,7 +105,8 @@ export default function Header() {
                 <Link
                   key={n.href}
                   href={n.href}
-                  className="whitespace-nowrap text-[14.5px] font-semibold text-ink/75 hover:text-royal transition-colors"
+                  aria-current={pathname === n.href ? "page" : undefined}
+                  className="aria-[current=page]:text-royal aria-[current=page]:underline aria-[current=page]:decoration-flame aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 whitespace-nowrap text-[16px] font-bold text-ink hover:text-royal transition-colors"
                 >
                   {n.label}
                 </Link>
@@ -117,7 +118,7 @@ export default function Header() {
             <SiteSearch onOpen={closeMenus} />
             <a
               href={site.phoneHref}
-              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-royal text-white px-4 py-2.5 text-[14.5px] font-bold hover:bg-royalhover transition-colors shadow-[0_6px_18px_rgba(13,79,245,0.28)]"
+              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-royal text-white px-4 py-2.5 text-[14.5px] font-bold hover:bg-royalhover transition-colors"
             >
               <PhoneIcon />
               {site.phone}

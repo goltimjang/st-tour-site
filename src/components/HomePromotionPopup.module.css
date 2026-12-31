@@ -46,7 +46,7 @@
 .header button:focus-visible, .posterLink:focus-visible { outline-offset: -3px; }
 .header button[aria-pressed] { color: #54627b; }
 .header button[aria-pressed="true"] {
-  color: #0734ad;
+  color: #082D64;
   background: #eaf0ff;
 }
 .header .playback { display: grid; place-items: center; margin-left: auto; }

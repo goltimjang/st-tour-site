@@ -113,7 +113,7 @@ export default function CourseExplorer() {
               onClick={() => { setRegion(r); reset(); }}
               aria-pressed={region === r}
               className={`rounded-xl px-2 py-3 text-center transition-colors ${
-                region === r ? "bg-gold text-navydeep font-bold" : "bg-white/10 hover:bg-white/20 text-white"
+                region === r ? "bg-white text-royal font-bold" : "bg-white/10 hover:bg-white/20 text-white"
               }`}
             >
               <span className="block text-[15px] font-bold leading-tight">{r}</span>
@@ -124,7 +124,7 @@ export default function CourseExplorer() {
 
         {region !== "전체" && REGION_NOTE[region] && (
           <p className="text-center text-[14.5px] text-white/80 mb-5 leading-relaxed">
-            <b className="text-gold">{region}</b> · {REGION_NOTE[region]}
+            <b className="text-sky">{region}</b> · {REGION_NOTE[region]}
           </p>
         )}
 

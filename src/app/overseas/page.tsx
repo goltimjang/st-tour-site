@@ -65,7 +65,7 @@ export default function OverseasPage() {
           </h1>
           <p className="text-white/75 max-w-2xl text-[16.5px]">
             항공·숙박·그린피·차량을 묶어 예산에 맞게 설계합니다. 국가만 정해도 되고, 어디가 좋을지 몰라도 됩니다.
-            시기와 인원을 보내주시면 <strong className="text-gold">예약 가능 여부를 확인해</strong> 견적서를 보내드립니다.
+            시기와 인원을 보내주시면 <strong className="text-white underline decoration-flame decoration-2 underline-offset-4">예약 가능 여부를 확인해</strong> 견적서를 보내드립니다.
           </p>
           <p className="text-white/60 max-w-2xl text-[14px] mt-3">
             일본골프투어·태국골프투어·베트남골프투어·중국골프투어·필리핀골프투어는 국가 페이지에서 시즌과 견적 조건을 확인하실 수 있습니다.

@@ -1,154 +1,108 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
 import PosterShelf from "@/components/PosterShelf";
 import EventGallery from "@/components/EventGallery";
-import Counter from "@/components/Counter";
-import Reveal from "@/components/Reveal";
+import History from "./History";
+import styles from "./about.module.css";
 
+const title = "회사소개 | 에스티골프투어와 ST그룹의 이야기";
+const description = "세종에서 시작한 골프 모임이 국내외 골프여행과 대회를 준비하는 여행사로 성장했습니다. 에스티골프투어 대표 인사말과 ST그룹의 브랜드, 연혁, 행사 사진을 만나보세요.";
 export const metadata: Metadata = {
-  title: "회사소개 | 세종 골프투어 전문 여행사",
-  description:
-    "에스티골프투어(ST TOUR)는 세종시의 종합여행업 등록 골프투어 전문 여행사입니다. 국내·해외 맞춤 골프투어, 골프부킹, 골프대회 행사를 전문으로 하며 영업보증보험을 갖추고 있습니다.",
-  alternates: { canonical: "/about/" },
+  title, description, alternates: { canonical: "/about/" },
+  openGraph: { title, description, url: "/about/", images: ["/og-share-st.jpg"], type: "website", locale: "ko_KR" },
 };
-
 const crumbLd = breadcrumbLd([{ name: "회사소개", path: "/about/" }]);
-const pageLd = webPageLd("회사소개 | 세종 골프투어 전문 여행사", "/about/", site.positioning);
+const pageLd = webPageLd(title, "/about/", description);
+const family = [
+  ["tour", "ST골프투어", "국내외 골프여행 기획, 티타임 예약과 대회 운영", 356],
+  ["callaway", "ST캘러웨이스크린골프 장군점", "스크린골프 매장 직영과 동호회 대회 운영", 747],
+  ["friends", "ST프렌즈스크린골프 나성점", "스크린골프 매장 운영과 지역 골프 행사", 694],
+  ["gdr", "ST지디알골프아카데미 세종점", "골프 연습과 레슨을 위한 아카데미", 745],
+  ["goltimjang", "ST골팀장", "골프 매장 운영·마케팅과 매장 양도양수 정보 제공", 307],
+  ["adworks", "ST애드웍스", "광고 기획과 홍보 콘텐츠 제작", 358],
+  ["realty", "ST공인중개사사무소", "부동산 매매·임대차 중개와 상담", 570],
+] as const;
 
 export default function AboutPage() {
   const c = site.company;
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
-      {/* 헤더 */}
-      <section className="bg-white border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16 hero-anim">
-          <p className="eyebrow text-royal mb-3">About ST TOUR</p>
-          <h1 className="headline text-[30px] sm:text-[42px] mb-4 text-navy">에스티골프투어를 소개합니다</h1>
-          <p className="text-mute max-w-2xl text-[16.5px]">{site.positioning}</p>
+  return <div className={styles.story}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
+    <section className={styles.hero}>
+      <Image src="/brand/coast.webp" fill priority alt="" sizes="100vw" />
+      <div className={styles.wrap}>
+        <h1>세종의 골프 모임에서<br />세계의 페어웨이로</h1>
+        <p>에스티골프투어는 국내외 골프여행과<br />티타임 예약, 골프대회를 준비하는 여행사입니다.</p>
+      </div>
+    </section>
+    <nav className={styles.jump} aria-label="회사소개 바로가기">
+      <div className={styles.wrap}>
+        <a href="#greeting">대표 인사말</a><a href="#brand">로고 이야기</a><a href="#group">그룹 소개</a>
+        <a href="#history">연혁</a><a href="#posters">행사 포스터</a><a href="#event-photos">현장 사진</a>
+      </div>
+    </nav>
+    <section id="greeting" className={styles.wrap + " " + styles.greeting}>
+      <Image src="/brand/profile.webp" alt={`에스티골프투어 ${c.ceo} 대표`} width={1200} height={1500} />
+      <div>
+        <h2>함께 떠나는 분들의<br />하루를 먼저 생각합니다.</h2>
+        <p>안녕하세요. 에스티골프투어 대표 {c.ceo}입니다.</p>
+        <p>2015년 세종에서 시작한 골프 동호회가 저희의 출발점입니다. 첫 월례회에 이어 제주와 중국 하이난으로 함께 라운드를 떠났습니다. 그 경험을 바탕으로 {c.since}년 에스티투어를 설립했습니다.</p>
+        <p>첫 해외 라운드에 나서는 두 분과 수십 명이 함께하는 동호회에는 서로 다른 일정이 필요합니다. 이른 티오프 전에 아침 식사가 가능한지, 공항에서 숙소까지 얼마나 걸리는지, 현지에서 따로 낼 비용은 얼마인지 꼼꼼히 살핍니다.</p>
+        <p>여행을 다녀오신 뒤 가장 먼저 떠오르는 기억이 좋은 사람들과 함께한 라운드가 되도록 준비하겠습니다.</p>
+        <div className={styles.name}>에스티골프투어 대표 <strong>{c.ceo}</strong></div>
+      </div>
+    </section>
+    <section id="brand" className={styles.identity}>
+      <div className={styles.wrap}>
+        <Image src="/brand/tour-white.svg" width={356} height={108} alt="ST골프투어" />
+        <div>
+          <h2>ST 위에 피어난 불꽃</h2>
+          <p>ST 위로 힘차게 뻗는 불꽃은 새 코스에 도전하는 골퍼의 열정을 닮았습니다. 플레임 레드는 그 설렘을, 불꽃을 받치는 로열 네이비는 여행을 믿고 맡겨주신 분들과의 약속을 상징합니다.</p>
         </div>
-      </section>
-
-      {/* 하는 일 */}
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <div className="grid md:grid-cols-3 gap-5 mb-14">
-          {[
-            ["맞춤 골프투어", "정해진 상품에 고객을 맞추지 않습니다. 날짜와 지역, 예산에 맞춰 일정을 새로 설계합니다."],
-            ["골프부킹", "전국 500여 개 골프장 네트워크로 원하는 날짜의 티타임을 찾아드립니다."],
-            ["골프대회 · 행사", "동호회 월례회부터 600팀 규모 페스티벌까지, 행사 전체를 대행합니다."],
-          ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl border border-line bg-white p-7 shadow-soft">
-              <p className="font-bold text-[18px] mb-2">{t}</p>
-              <p className="text-[14.5px] text-mute">{d}</p>
-            </div>
-          ))}
-        </div>
-
-        <h2 className="headline text-xl sm:text-2xl mb-5">진행 방식</h2>
-        <ol className="space-y-3 mb-4 max-w-2xl">
-          {[
-            "홈페이지·전화·카카오톡으로 여행 조건을 보내주세요. 견적은 무료입니다.",
-            "여행 조건과 예약 가능 여부를 확인해 견적서를 안내합니다. 총액과 포함·불포함 내역이 항목별로 명확히 적혀 있습니다.",
-            "조건을 조정하며 일정을 확정합니다. 견적서는 발행 후 7일간 유효합니다.",
-            "계약금 입금과 함께 티타임과 좌석을 확보하고, 출발 전 최종 일정표를 드립니다.",
-          ].map((s, i) => (
-            <li key={i} className="flex gap-4 rounded-xl border border-line bg-white p-5">
-              <span className="font-display text-golddeep text-lg shrink-0">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-[15.5px]">{s}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 실적 숫자 */}
-      <section className="bg-white border-y border-line">
-        <div className="mx-auto max-w-6xl px-5 py-14">
-          <Reveal>
-            <p className="eyebrow text-royal mb-2">Track Record</p>
-            <h2 className="headline text-2xl sm:text-3xl mb-8">숫자로 보는 에스티골프투어</h2>
-          </Reveal>
-          <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl">
-            {[
-              [<Counter key="c" to={site.stats.teams} suffix="팀" />, "누적 국내·해외 송출"],
-              [`${site.stats.people} 명`, "함께한 골퍼 (인원 환산)"],
-              [`${site.stats.tournaments}회`, "대회·페스티벌 주최·주관"],
-            ].map(([n, t], i) => (
-              <Reveal key={i} delay={i * 100}>
-                <div className="border-l-2 border-gold pl-4 sm:pl-5">
-                  <p className="font-display text-[22px] sm:text-[28px] text-golddeep mb-0.5">{n}</p>
-                  <p className="text-[13px] sm:text-[14.5px] text-mute font-semibold">{t}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <p className="text-[12.5px] text-mute mt-5">누적 팀 수는 에스티골프투어 자체 집계 기준입니다.</p>
-        </div>
-      </section>
-
-      {/* 직접 만든 대회들: 다크 밴드 (포스터) */}
-      <section id="posters" className="scroll-mt-24 bg-navydeep text-white overflow-hidden">
-        <div className="mx-auto max-w-6xl px-5 pt-16 pb-2">
-          <Reveal>
-            <p className="eyebrow text-sky mb-2">Tournaments</p>
-            <h2 className="headline text-2xl sm:text-3xl mb-3">골프대회와 시즌 행사</h2>
-            <p className="text-white/70 max-w-2xl">
-              속리산CC 겨울 골프 페스타부터 로얄CC 클럽 페스티벌까지, 에스티골프투어의 행사 포스터를 만나보세요.
-            </p>
-          </Reveal>
-        </div>
-        <Reveal delay={100}>
-          <div className="pb-14"><PosterShelf onDark /></div>
-        </Reveal>
-      </section>
-
-      {/* 현장 스케치: 라이트 (사진) */}
-      <section id="event-photos" className="scroll-mt-24 bg-paper overflow-hidden border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 pt-16 pb-4">
-          <Reveal>
-            <p className="eyebrow text-royal mb-2">On Site</p>
-            <h2 className="headline text-2xl sm:text-3xl mb-3">현장 스케치</h2>
-            <p className="text-mute max-w-2xl">포스터 속 대회들이 실제로 열린 날의 기록입니다.</p>
-          </Reveal>
-        </div>
-        <Reveal delay={100}>
-          <div className="pb-14"><EventGallery /></div>
-        </Reveal>
-      </section>
-
-      {/* 회사 정보 */}
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <h2 className="headline text-xl sm:text-2xl mb-5">회사 정보</h2>
-        <div className="rounded-2xl border border-line bg-white overflow-x-auto mb-8">
-          <table className="w-full text-[15px]">
-            <tbody>
-              {[
-                ["상호", `에스티투어 (ST TOUR) · 브랜드명 에스티골프투어`],
-                ["대표", c.ceo],
-                ["소재지", c.address],
-                ["설립", `${c.since}년`],
-                ["사업자등록번호", c.bizNo],
-                ["보증보험", c.insurance],
-                ["대표전화", site.phone],
-                ["상담시간", c.hours],
-              ].map(([k, v]) => (
-                <tr key={k} className="border-b border-line last:border-0">
-                  <th className="px-5 py-3 text-left font-bold w-44 bg-paper whitespace-nowrap">{k}</th>
-                  <td className="px-5 py-3">{v}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-3">
-          <a href={site.phoneHref} className="btn btn-royal">전화 상담 {site.phone}</a>
-          <a href={site.bandUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">밴드 커뮤니티 보기</a>
-          <Link href="/domestic#quote" className="btn btn-light">견적 요청하기</Link>
-        </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+    <section id="group" className={styles.wrap + " " + styles.group}>
+      <h2>ST그룹의 일곱 브랜드</h2>
+      <p>골프를 배우는 연습장부터 함께 떠나는 여행까지, ST그룹이 하는 일을 소개합니다.</p>
+      <ul>{family.map(([logo, name, role, width]) => <li key={logo}>
+        <Image src={`/brand/${logo}.svg`} width={width} height={108} alt={name} />
+        <p>{role}</p>
+      </li>)}</ul>
+    </section>
+    <History />
+    <section className={styles.wrap + " " + styles.record} aria-label="에스티골프투어 운영 실적">
+      <dl>
+        <div><dt>국내외 골프여행</dt><dd>{site.stats.teams.toLocaleString("ko-KR")}팀</dd></div>
+        <div><dt>함께한 골퍼</dt><dd>{site.stats.people} 명</dd></div>
+        <div><dt>대회 주최·주관</dt><dd>{parseInt(site.stats.tournaments, 10)}회 이상</dd></div>
+      </dl>
+      <p>에스티골프투어 자체 집계 기준으로, 인원은 한 팀당 4명으로 환산했습니다.</p>
+    </section>
+    <section id="posters" className={styles.posters}>
+      <div className={styles.wrap}><h2>골프대회와 시즌 행사</h2></div>
+      <PosterShelf onDark />
+    </section>
+    <section id="event-photos" className={styles.photos}>
+      <div className={styles.wrap}>
+        <h2>함께한 라운드의 기록</h2>
+        <p>행사 사진을 누르면 큰 화면으로 보실 수 있습니다.</p>
+      </div>
+      <EventGallery />
+    </section>
+    <section className={styles.wrap + " " + styles.info}>
+      <h2>회사 정보</h2>
+      <dl>{[
+        ["상호", "에스티투어 (ST TOUR)"], ["대표", c.ceo], ["설립", c.since + "년"], ["사업자등록번호", c.bizNo],
+        ["소재지", c.address], ["보증보험", c.insurance], ["대표전화", site.phone], ["상담시간", c.hours],
+      ].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div className={styles.links}>
+        <a href={site.phoneHref} className="btn btn-royal">전화 상담 {site.phone}</a>
+        <Link href="/#quick-quote" className="btn btn-light">맞춤 견적 요청</Link>
+        <a href={site.bandUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">밴드 커뮤니티 보기</a>
+      </div>
+    </section>
+  </div>;
 }

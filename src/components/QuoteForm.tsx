@@ -496,7 +496,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           {!!email && !emailOk && <p className="text-sm text-red-700" role="alert">이메일 형식을 확인해 주세요.</p>}
           <div className="rounded-xl bg-paper p-4">
             <label className="flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1.5 h-5 w-5 accent-[#0d4ff5]" />
+              <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1.5 h-5 w-5 accent-[#0B3B82]" />
               <span className="text-[15px]">
                 <strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.{" "}
                 <button type="button" className="underline text-royal" onClick={() => setShowPrivacy(!showPrivacy)}>

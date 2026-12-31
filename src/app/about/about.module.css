@@ -1,0 +1,126 @@
+.story {
+  background: white;
+  color: #122b4e;
+  --space: clamp(4rem, 8vw, 7.5rem);
+  --display: "Paperlogy", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+}
+.story section { scroll-margin-top: 80px }
+.wrap { max-width: 1152px; margin-inline: auto; padding-inline: 20px }
+.story h1, .story h2, .year h4 {
+  font: 700 clamp(30px, 3.4vw, 46px)/1.32 var(--display);
+  letter-spacing: -.045em;
+  color: var(--color-royal);
+  text-wrap: balance;
+}
+.hero { position: relative; isolation: isolate; min-height: clamp(515px, 47vw, 790px); overflow: hidden }
+.hero img { z-index: -2; object-fit: cover; object-position: 60% 40% }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(112deg,#fff9,transparent 70%) }
+.hero .wrap { padding-top: clamp(66px, 6vw, 120px) }
+.hero h1 { font-size: clamp(42px, 5vw, 78px); line-height: 1.19 }
+.hero p { font-size: clamp(17px, 1.38vw, 23px); margin-top: 1.35em; line-height: 1.65; font-weight: 600 }
+.jump { border-bottom: 1px solid var(--color-line) }
+.jump .wrap { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center }
+.jump a { font-weight: 700; font-size: 17px; padding: 23px 0; position: relative }
+.jump a::after { content: ""; position: absolute; inset: auto 20% 0; height: 3px; background: var(--color-flame); transform: scaleX(0); transition: transform .24s }
+.jump a:is(:hover,:focus-visible)::after { transform: scaleX(1) }
+.greeting, .identity .wrap { display: grid; grid-template-columns: 41% 1fr; gap: 8%; align-items: center; padding-block: var(--space) }
+.greeting > img { width: 100%; height: auto; border-radius: 0 80px 0 0 }
+.greeting h2 { margin-bottom: 32px; font-size: clamp(30px, 3vw, 43px) }
+.greeting p, .identity p, .group p, .photos p { color: #425675; font-size: 17px; line-height: 1.85; letter-spacing: -.015em; margin-top: 16px }
+.name { margin-top: 30px; color: var(--color-royal); font-weight: 600 }
+.name strong { font: 700 24px var(--display); margin-left: 12px; letter-spacing: .14em }
+.identity, .posters { background: var(--color-royal); color: white }
+.identity img { width: 85%; height: auto }
+.identity h2, .posters h2 { color: white }
+.identity p { color: #edf5ff; font-size: 18px }
+.group, .history, .photos, .info { padding-block: var(--space) }
+.group ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 7%; margin-top: 42px }
+.group li { padding: 30px 0; border-top: 1px solid var(--color-line) }
+.group li img { height: clamp(37px,4.1vw,56px); width: auto; max-width: 100%; object-fit: contain; object-position: left }
+.group li p { font-size: 16px; margin-top: 12px }
+.history { background: #f2f6fc }
+.journey { display: grid; grid-template-columns: 41% 1fr; gap: 8%; margin-top: 65px; align-items: start }
+.sticky { position: sticky; top: max(115px,18vh); display: grid }
+.sticky figure { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .5s, visibility .5s }
+.sticky figure[data-current="true"] { visibility: visible; opacity: 1 }
+.sticky p { font: 700 clamp(34px, 4vw, 56px)/1.2 var(--display); color: var(--color-royal); letter-spacing: -.045em }
+.sticky strong { display: block; font-size: clamp(18px, 1.8vw, 24px); margin: 12px 0 26px }
+.sticky img, .mobilePhoto img { width: 100%; height: auto }
+.sticky img { aspect-ratio: 2; object-fit: cover; border-radius: 0 46px 0 0 }
+.history figcaption { margin-top: 10px; font-size: 14px; color: #425675 }
+.mobileChapter, .mobilePhoto { display: none }
+@media (min-width: 761px) { .mobileChapter { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } }
+.track { position: relative; padding-left: 44px; min-width: 0 }
+.track::before, .track::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #c3d2e6 }
+.track::after { background: var(--color-royal); transform: scaleY(var(--distance,0)); transform-origin: top }
+.year { position: relative; padding-bottom: 49px }
+.track > div:last-child .year { padding-bottom: 0 }
+.year h4 { font-size: 33px; margin-bottom: 14px; font-variant-numeric: tabular-nums }
+.year::before { content: ""; position: absolute; left: -50px; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-flame); z-index: 1; box-shadow: 0 0 0 6px #f2f6fc }
+.year li { font-size: 17px; font-weight: 500; padding: 4px 0; color: #314968; line-height: 1.55 }
+@keyframes unfold {
+  from { opacity: .15; transform: translateY(21px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrived { animation: unfold .65s cubic-bezier(.23,.75,.21,1) backwards }
+  .hero .wrap { animation: unfold .85s ease-out }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticky figure, .jump a::after { transition: none }
+  .track::after { transform: none }
+}
+.posters { padding: 76px 0 44px; overflow: hidden }
+.posters h2 { margin-bottom: 22px }
+.photos { overflow: hidden }
+.photos p { margin-bottom: 25px }
+.info { padding-top: 0 }
+.info dl { display: grid; grid-template-columns: 1fr 1fr; margin: 32px 0; border-block: 1px solid var(--color-line) }
+.info dl > div { display: grid; grid-template-columns: 124px 1fr; gap: 10px; padding: 18px 12px 18px 0 }
+.info dt { font-weight: 700; color: var(--color-royal) }
+.links { display: flex; flex-wrap: wrap; gap: 12px }
+@media (max-width: 940px) {
+  .greeting, .identity .wrap, .journey { gap: 5% }
+  .info dl { grid-template-columns: 1fr }
+  .info dl > div { padding-block: 10px }
+  .hero { min-height: 480px }
+  .hero img { object-position: 72% center }
+  .hero .wrap { padding-top: 80px }
+}
+@media (max-width: 760px) {
+  .hero { min-height: clamp(443px,110vw,500px) }
+  .hero .wrap { padding-top: clamp(121px,29vw,142px) }
+  .hero h1 { font-size: clamp(28px,7.9vw,42px) }
+  .hero p { max-width: 24em; font-size: clamp(14px, 4vw, 17px); margin-top: 14px; text-wrap: pretty }
+  .hero img { object-position: 91% center }
+  .hero::before { background: linear-gradient(180deg, transparent 0%, #ffffffac 27%, #ffffffed 50%, transparent 73%) }
+  .jump .wrap { grid-template-columns: repeat(3, 1fr); padding-block: 6px }
+  .jump a { font-size: 15px; padding: 11px 0 }
+  .greeting, .identity .wrap, .journey { grid-template-columns: 1fr; gap: 32px }
+  .greeting > img { max-width: 420px; border-radius: 0 60px 0 0 }
+  .greeting p, .identity p, .group p, .photos p, .year li { font-size: 16px }
+  .identity img { width: 210px }
+  .greeting h2 { margin-bottom: 20px }
+  .group ul { grid-template-columns: 1fr; margin-top: 28px }
+  .group li { padding: 21px 0 }
+  .group li img { height: min(12.4vw,48px) }
+  .group li p { font-size: 15px; margin-top: 8px }
+  .journey { margin-top: 36px }
+  .sticky { display: none }
+  .track { padding-left: 25px; margin-left: 6px }
+  .year { padding-bottom: 30px }
+  .year::before { left: -30px; top: 11px; width: 12px; height: 12px }
+  .year h4 { font-size: 27px; margin-bottom: 7px }
+  .mobileChapter { display: block; font-size: 20px; font-weight: 750; margin-bottom: 22px }
+  .mobilePhoto { display: block; margin-bottom: 46px }
+  .track > div:last-child .mobilePhoto { margin: 22px 0 0 }
+  .posters { padding-block: 56px 28px }
+  .info dl > div { grid-template-columns: 96px 1fr; padding-right: 0; font-size: 15px }
+  .links { display: grid; gap: 10px }
+}
+.record { padding-block: clamp(52px,6vw,90px); text-align: center }
+.record dl { display: grid; grid-template-columns: repeat(3, 1fr) }
+.record dl div + div { border-left: 1px solid var(--color-line) }
+.record dt { font-size: clamp(12px,2.6vw,17px); font-weight: 600 }
+.record dd { font: 700 clamp(18px,4.6vw,47px)/1.4 var(--display); color: var(--color-royal); margin-top: 8px; letter-spacing: -.04em }
+.record p { font-size: 13px; margin-top: 22px; color: #535f71 }

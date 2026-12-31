@@ -27,9 +27,9 @@ export default function BookingPage() {
           __html: JSON.stringify(breadcrumbLd([{ name: "할인부킹", path: "/booking/" }])),
         }}
       />
-      <section className="bg-[#edf3eb]">
+      <section className="bg-[#EDF3FB]">
         <div className="max-w-6xl mx-auto px-5 py-12 sm:py-16">
-          <p className="eyebrow text-[#315d42] mb-3">에스티골프투어 할인부킹</p>
+          <p className="eyebrow text-[#0B3B82] mb-3">에스티골프투어 할인부킹</p>
           <h1 className="headline text-3xl sm:text-5xl leading-tight">
             같은 골프장, 더 알뜰하게.
             <br />

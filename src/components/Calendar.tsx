@@ -139,8 +139,8 @@ export default function Calendar({ start, end, onChange }: Props) {
                 "relative flex justify-center",
                 // 범위 사이 배경 띠 (출발·도착 칸은 반쪽만)
                 inRange ? "bg-royal/10" : "",
-                isStart && end && start !== end ? "bg-[linear-gradient(to_right,transparent_50%,rgba(13,79,245,0.1)_50%)]" : "",
-                isEnd && start !== end ? "bg-[linear-gradient(to_right,rgba(13,79,245,0.1)_50%,transparent_50%)]" : "",
+                isStart && end && start !== end ? "bg-[linear-gradient(to_right,transparent_50%,rgba(11,59,130,0.1)_50%)]" : "",
+                isEnd && start !== end ? "bg-[linear-gradient(to_right,rgba(11,59,130,0.1)_50%,transparent_50%)]" : "",
               ].join(" ")}
             >
               <button

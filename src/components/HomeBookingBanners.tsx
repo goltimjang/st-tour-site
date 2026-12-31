@@ -16,14 +16,14 @@ function BookingBanner({ course }: { course: typeof geumgang }) {
   return (
     <Link
       href={`/booking/${course.slug}/`}
-      className={`group grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-3xl focus-visible:!outline-offset-[-4px] sm:grid-cols-[.8fr_1fr] sm:grid-rows-1 ${festa ? "bg-[#e6f2fc] text-[#003c39]" : "bg-[#edf3eb]"}`}
+      className={`group grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-3xl focus-visible:!outline-offset-[-4px] sm:grid-cols-[.8fr_1fr] sm:grid-rows-1 ${festa ? "bg-[#e6f2fc] text-[#003c39]" : "bg-[#EDF3FB]"}`}
     >
       <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-64">
         <BookingImage src={photo.src} alt={photo.caption} fill sizes="(max-width: 639px) 100vw, 500px"
           className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
       </div>
       <div className="self-center p-5 sm:p-6 lg:p-8">
-        <p className={`mb-2 text-sm font-bold ${festa ? "text-[#a4092b]" : "text-[#315d42]"}`}>
+        <p className={`mb-2 text-sm font-bold ${festa ? "text-[#a4092b]" : "text-[#0B3B82]"}`}>
           {festa ? `충북 보은 · ${winter.limit}` : "전북 익산 · 할인부킹"}
         </p>
         <h2 className="headline text-2xl lg:text-3xl">
@@ -36,11 +36,11 @@ function BookingBanner({ course }: { course: typeof geumgang }) {
             <p>{winter.period} · 조기 마감 가능</p>
           </div>
         ) : (
-          <p className="mt-3 text-sm leading-relaxed text-[#394d42] lg:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#304662] lg:text-base">
             일반 예약보다 부담을 낮출 수 있는 할인 혜택.<br />원하는 날짜와 희망 부를 남겨주세요.
           </p>
         )}
-        <span className={`btn mt-5 text-white max-sm:w-full max-sm:!px-2 ${festa ? "bg-[#ad082b]" : "bg-[#315d42]"}`}>
+        <span className={`btn mt-5 text-white max-sm:w-full max-sm:!px-2 ${festa ? "bg-[#ad082b]" : "bg-[#0B3B82]"}`}>
           {festa ? "행사 자세히 보기" : "가능 여부 · 할인 금액 문의"} <span aria-hidden="true">→</span>
         </span>
       </div>

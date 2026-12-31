@@ -96,7 +96,7 @@ export default function KoreaMap({
               r={(isActive ? 8 : 4.6) / Math.max(1, zoom.scale * 0.72)}
               fill={isActive ? "#ffffff" : p.type === "회원제" ? "#0b1f4d" : "#f0b429"}
               fillOpacity={dim ? 0.16 : 1}
-              stroke={isActive ? "#0d4ff5" : "#ffffff"}
+              stroke={isActive ? "#0B3B82" : "#ffffff"}
               strokeWidth={(isActive ? 3 : 1.2) / Math.max(1, zoom.scale * 0.72)}
               strokeOpacity={dim ? 0.2 : 0.95}
               className="cursor-pointer transition-all"

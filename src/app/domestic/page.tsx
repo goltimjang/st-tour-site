@@ -63,7 +63,7 @@ export default function DomesticPage() {
           </h1>
           <p className="text-white/75 max-w-2xl text-[16.5px]">
             지역만 골라도 되고, 골프장을 콕 집어도 됩니다. 1박 2일 골프여행부터 동호회·기업 단체 행사까지.
-            조건을 보내주시면 <strong className="text-gold">예약 가능 여부를 확인해</strong> 티타임·숙박·이동이 포함된 견적서를 보내드립니다.
+            조건을 보내주시면 <strong className="text-white underline decoration-flame decoration-2 underline-offset-4">예약 가능 여부를 확인해</strong> 티타임·숙박·이동이 포함된 견적서를 보내드립니다.
           </p>
         </div>
       </section>

@@ -60,10 +60,10 @@ export default function PromotionPage() {
           <div className="absolute inset-0" style={{ background: "linear-gradient(92deg, rgba(3,13,44,.9) 0%, rgba(3,13,44,.62) 55%, rgba(3,13,44,.22) 100%)" }} />
         </div>
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:py-24 hero-anim">
-          <p className="eyebrow text-gold mb-3">베트남 하노이 · 닌빈</p>
+          <p className="eyebrow text-sky mb-3">베트남 하노이 · 닌빈</p>
           <span className="inline-block rounded-full bg-golddeep text-white text-[14px] font-black px-3.5 py-1.5 mb-5">행사 종료</span>
           <h1 className="headline text-[30px] sm:text-[46px] mb-3 drop-shadow max-w-3xl">{r.title}</h1>
-          <a href="#guest-pro" className="inline-flex min-h-11 items-center text-gold font-bold mb-2 underline underline-offset-4">정민상 프로 특별 초청 · 공개레슨</a>
+          <a href="#guest-pro" className="inline-flex min-h-11 items-center text-sky font-bold mb-2 underline underline-offset-4">정민상 프로 특별 초청 · 공개레슨</a>
           <p className="text-white/85 text-[16.5px] mb-1">{r.venue}</p>
           <p className="text-white/85 text-[16.5px] mb-6">{r.date} · {r.format}</p>
           <p className="mb-6 text-[15px] text-white/90">이 행사는 종료되어 참가 신청을 받지 않습니다.</p>
@@ -150,7 +150,7 @@ export default function PromotionPage() {
       <section id="course" className="product-section bg-navy text-white">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
           <Reveal>
-            <p className="eyebrow text-gold mb-2">{r.course.eyebrow}</p>
+            <p className="eyebrow text-sky mb-2">{r.course.eyebrow}</p>
             <h2 className="headline text-2xl sm:text-3xl mb-3">{r.course.title}</h2>
             <p className="text-white/75 max-w-2xl mb-9 leading-relaxed">{r.course.desc}</p>
           </Reveal>
@@ -160,14 +160,14 @@ export default function PromotionPage() {
                 <figure className="group relative aspect-[4/5] rounded-2xl overflow-hidden">
                   <Image src={f.img} alt={f.alt} fill sizes="(max-width: 640px) 100vw, 360px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navydeep/90 to-transparent px-4 pt-10 pb-4">
-                    <span className="eyebrow text-gold">{f.tag}</span>
+                    <span className="eyebrow text-sky">{f.tag}</span>
                   </figcaption>
                 </figure>
               </Reveal>
             ))}
           </div>
           <Reveal>
-            <p className="eyebrow text-gold mb-1">Course Moments</p>
+            <p className="eyebrow text-sky mb-1">Course Moments</p>
             <p className="text-white/80 mb-5">낮부터 석양과 야간까지 달라지는 로얄CC의 풍경</p>
           </Reveal>
           <div className="grid grid-cols-3 gap-3 mb-12">
@@ -184,7 +184,7 @@ export default function PromotionPage() {
             {r.course.points.map(([t, d], i) => (
               <Reveal key={t} delay={i * 60}>
                 <div className="rounded-2xl bg-white/8 border border-white/12 p-6 h-full">
-                  <p className="font-display text-gold text-[15px] mb-2">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-display text-sky text-[15px] mb-2">{String(i + 1).padStart(2, "0")}</p>
                   <p className="font-bold text-[17px] mb-1.5">{t}</p>
                   <p className="text-[14.5px] text-white/75 leading-relaxed">{d}</p>
                 </div>
@@ -195,7 +195,7 @@ export default function PromotionPage() {
             <dl className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 rounded-2xl bg-white/6 border border-white/10 p-6">
               {r.course.facility.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-[12.5px] font-bold text-gold mb-1">{k}</dt>
+                  <dt className="text-[12.5px] font-bold text-sky mb-1">{k}</dt>
                   <dd className="text-[13.5px] text-white/80 leading-relaxed">{v}</dd>
                 </div>
               ))}
@@ -255,7 +255,7 @@ export default function PromotionPage() {
             <figure className="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden mb-4">
               <Image src={r.stay.hero.img} alt={r.stay.hero.alt} fill sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navydeep/85 to-transparent text-white px-6 pt-12 pb-5">
-                <span className="eyebrow text-gold block mb-1">{r.stay.hero.tag}</span>
+                <span className="eyebrow text-sky block mb-1">{r.stay.hero.tag}</span>
                 <span className="text-[14.5px]">{r.stay.hero.caption}</span>
               </figcaption>
             </figure>
@@ -297,7 +297,7 @@ export default function PromotionPage() {
             <ul className="space-y-3">
               {r.dining.items.map(([t, d]) => (
                 <li key={t} className="flex gap-4 rounded-xl border border-line bg-white p-4">
-                  <span className="text-gold font-black shrink-0" aria-hidden="true">✓</span>
+                  <span className="text-royal font-black shrink-0" aria-hidden="true">✓</span>
                   <span>
                     <b className="block text-[15.5px]">{t}</b>
                     <span className="text-[14px] text-mute">{d}</span>
@@ -346,7 +346,7 @@ export default function PromotionPage() {
             <h2 className="font-bold text-[18px] mb-4 text-golddeep">당시 여행 경비 포함 사항</h2>
             <ul className="space-y-2.5 text-[15px]">
               {r.includes.map((x) => (
-                <li key={x} className="flex gap-2.5"><span className="text-gold font-black shrink-0" aria-hidden="true">·</span>{x}</li>
+                <li key={x} className="flex gap-2.5"><span className="text-royal font-black shrink-0" aria-hidden="true">·</span>{x}</li>
               ))}
             </ul>
           </div>
@@ -372,7 +372,7 @@ export default function PromotionPage() {
       <section className="bg-navy text-white">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
           <Reveal>
-            <p className="eyebrow text-gold mb-2">페스티벌 시상</p>
+            <p className="eyebrow text-sky mb-2">페스티벌 시상</p>
             <h2 className="headline text-2xl sm:text-3xl mb-2">총 1억원 상당의 프리미엄 시상품</h2>
             <p className="text-white/75 mb-9 max-w-2xl">라운드의 즐거움에 특별한 혜택을 더합니다. 오직 로얄CC 클럽 페스티벌에서만 경험할 수 있는 시상과 추억을 준비했습니다.</p>
           </Reveal>
@@ -380,7 +380,7 @@ export default function PromotionPage() {
             {r.awardsDetail.map((g, i) => (
               <Reveal key={g.group} delay={i * 90}>
                 <div className="rounded-2xl bg-white/8 border border-white/12 p-6 h-full">
-                  <p className="font-display text-gold text-[18px] mb-4">{g.group}</p>
+                  <p className="font-display text-sky text-[18px] mb-4">{g.group}</p>
                   <ul className="space-y-3">
                     {g.rows.map(([k, v]) => (
                       <li key={k} className="flex gap-3 text-[14.5px]">

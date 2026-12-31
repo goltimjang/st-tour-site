@@ -24,7 +24,7 @@ export default function Footer() {
     <div className="footer-information mx-auto max-w-6xl px-5">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link href="/" aria-label="에스티골프투어 홈"><Image src="/logo-white.png" alt="에스티골프투어" width={214} height={28} className="h-7 w-auto" /></Link>
+          <Link href="/" aria-label="에스티골프투어 홈"><Image src="/brand/tour-white.svg" alt="ST골프투어" width={356} height={108} className="h-auto w-[176px]" /></Link>
           <p>국내 라운드부터 해외 골프여행까지.<br />떠나고 싶은 마음에, 딱 맞는 여행을.</p>
           <div className="footer-socials">
             {site.kakaoUrl && <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer">카카오톡 상담 <span aria-hidden="true">↗</span></a>}
