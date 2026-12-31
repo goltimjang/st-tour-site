@@ -33,6 +33,36 @@ def land_inclusion(text):
     return clean('\n'.join(lines)).replace('하나투어', '공급사')
 
 
+
+def apply_ayutthaya_schedule(p, detail):
+    # The day 5 template repeats day 6. Only the latter contains flight times.
+    # Keep this correction specific to the reviewed departure, not the product family.
+    assert len(detail['days']) == 6 and '4박 6일' in detail['text']
+    arrival = ' '.join(detail['days'][5]['text'].split())
+    assert '7C2504 01:00 2026.11.06(금) 방콕 BKK 출발 08:25 2026.11.06(금) 서울 ICN 도착' in arrival
+    p['detailCheckedAt'] = p['updatedAt'] = '2026-12-31'
+    p['itineraryNote'] = ('2026년 11월 1일 인천에서 출발해 11월 6일 귀국하는 일정 예시입니다. 항공편은 현지 시각 기준이며 항공권은 별도입니다. '
+                          '실제 항공편과 코스는 출발일에 따라 달라질 수 있습니다.')
+    p['includes'] = ['숙박비 (2인 1실)', '2~4일차 호텔 조식, 클럽하우스 중식, 한식 석식', '36홀씩 3회 그린피']
+    p['excludes'] = [x for x in p['excludes'] if x != '기타 : 가격문의 (일정 내 석식 (자유식))']
+    p['excludes'].append('첫날 석식과 5·6일차 조식')
+    round_day = ('호텔에서 아침 식사 후 골프장으로 이동합니다. 차량으로 약 30~40분 걸립니다.\n'
+                 '36홀 라운드 중 점심은 클럽하우스에서 준비됩니다.\n')
+    evening = '라운드 후 호텔로 돌아와 자유롭게 시간을 보냅니다.\n저녁은 한식으로 준비됩니다.'
+    plans = [
+        '제주항공 7C2503편\n19:30 인천(ICN) 출발\n23:50 방콕 수완나품공항(BKK) 도착\n'
+        '공항에서 센타라 아유타야 호텔 또는 동급 호텔까지 차량으로 약 1시간 이동합니다.\n석식 불포함',
+        round_day + '아유타야CC, 방사이CC, 노던랑싯CC, 라차캄CC, 왕노이CC 중 세 곳을 하루 한 곳씩 방문합니다. 코스 순서와 티타임은 현지에서 정하며 미리 지정할 수 없습니다.\n' + evening,
+        round_day + evening,
+        round_day + '라운드 후에는 자유시간이 있습니다. 저녁은 한식입니다.\n호텔 체크아웃 시간은 출발 전 확정 일정표에서 확인해 주세요.',
+        '다음 날 새벽 출발하는 귀국편에 맞춰 방콕 수완나품공항에서 탑승 수속을 준비합니다.\n'
+        '공항 이동 시간은 확정 일정표에서 확인해 주세요.\n조식 불포함',
+        '제주항공 7C2504편 · 비행시간 5시간 25분\n01:00 방콕 수완나품공항(BKK) 출발\n08:25 인천공항(ICN) 도착\n조식 불포함',
+    ]
+    for i, (day, plan) in enumerate(zip(p['itinerary'], plans), 1):
+        day.update(day=f"{i}일차 · 11월 {i}일({'일월화수목금'[i-1]})", summary=plan.splitlines()[0], plan=plan)
+
+
 TITLE_FIXES = {
     (3, 0): '샤먼 다색골프 · 준특급 호텔',
     (15, 1): '고베 토조노모리CC · 루트인 호텔',
@@ -114,6 +144,8 @@ for p in products:
             stops = ['항공 이동 일정 (항공권 별도)' if re.search('출발|도착|기내', day['text']) else '상세 진행 순서는 출발일별 견적서로 안내합니다.']
         summary = golf[0] + (' 외 예정 코스' if len(golf) > 1 else '') if golf else next((s.split('\n')[0] for s in stops if len(s.split('\n')[0]) > 6 and not re.search(r'조식|중식|석식|예정 숙소', s)), stops[0].split('\n')[0])
         p['itinerary'].append({'day': f'{i + 1}일차', 'summary': summary, 'plan': '\n'.join(unique(stops))})
+    if p['detailBasis'] == 'AAG2012611017C6':
+        apply_ayutthaya_schedule(p, d)
     if key[0] == 7:
         p['includes'] = [x for x in p['includes'] if '숙박비' not in x] + ['르 블랑 헤리티지 호텔 숙박 (객실 인원 조건은 견적 시 확인)']
         p['inclusionNote'] += ' 객실 사용 인원은 견적 시 확인합니다.'

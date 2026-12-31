@@ -43,7 +43,17 @@ for p in products:
   assert entry['intro'].strip() and entry['intro'] in body,p['slug']
   assert all(title in body for title in entry['days']),p['slug']
   assert p['duration']==f"{len(detail['days'])}일" and p['title'].endswith(p['duration'])
-  assert p['detailCheckedAt']=='2026-09-30'
+  if p['slug']=='hana-7a3c79d27d22':
+   assert p['detailBasis']=='AAG2012611017C6' and p['detailCheckedAt']=='2026-12-31'
+   days=p['itinerary']
+   assert [i for i,d in enumerate(days,1) if '36홀 라운드' in d['plan']]==[2,3,4]
+   assert '공항으로 이동' not in days[3]['plan']
+   assert '인천' not in days[4]['plan'] and '예정 골프장' not in days[4]['plan']
+   assert all('조식 불포함' in d['plan'] for d in days[4:])
+   assert all(t in body for t in ('6일차 · 11월 6일','7C2504','01:00 방콕','08:25 인천공항','항공권은 별도'))
+   assert '중복 기재' not in body and '전일정 조/중/석식' not in body and '전 일정 조/중/석식' not in body
+  else:
+   assert p['detailCheckedAt']=='2026-09-30'
   reviewed=curation[p['slug']]
   assert reviewed['sourceUrl']==detail['url']
   prefix=['/images/product-photo-pending.svg'] if p.get('photoPending') else []

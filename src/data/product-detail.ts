@@ -83,7 +83,6 @@ export function productDetail(slug: string): Product | undefined {
   const scheduleNotice = ({
     "hana-3fd6eb7ee0f9": "2026년 12월 9일 출발한 골프챌린지는 종료되었습니다. 다른 날짜에는 대회를 제외한 치앙마이 골프여행으로 상담해 드립니다.",
     "hana-cb72bc8eb717": "디오픈 관람은 2027년 7월 14일 출발 일정에만 포함됩니다. 다른 날짜에는 대회 관람을 제외한 골프여행으로 상담해 드립니다.",
-    "hana-7a3c79d27d22": "현지 일정표에 귀국 일정이 5일차와 6일차에 중복 기재돼 있습니다. 실제 귀국일과 마지막 날 조식 포함 여부는 예약 전에 확인해 드립니다.",
   } as Record<string, string>)[slug] ?? p.scheduleNotice;
 
   return {
