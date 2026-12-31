@@ -1,0 +1,32 @@
+.guide { width: min(100%, 860px); margin: auto; padding: clamp(30px,5vw,70px) 20px 64px; overflow-wrap: anywhere }
+.guide h1 { font: 700 clamp(27px,4vw,44px)/1.3 var(--font-display); letter-spacing: -.045em; color: var(--color-royal); text-wrap: balance }
+.guide h1::before { content: ""; display: block; width: 28px; height: 4px; background: var(--color-flame); margin-bottom: 16px }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 12px 0 28px; padding-bottom: 22px; border-bottom: 1px solid #ccd8eb; color: #52637c; font-size: 14px }
+.guide h2 { color: var(--color-royal); font-size: clamp(19px,2vw,23px); line-height: 1.45 }
+.guide th { background: var(--color-royal); color: white }
+.guide td, .guide th { padding-inline: clamp(10px,3vw,22px); width: 50% }
+.guide tr:nth-child(even) { background: #f0f6ff }
+.faq { max-width: 1152px; width: 100% }
+.columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,32%); gap: 36px; align-items: start }
+.questions { background: white; border-radius: 6px 36px 6px 6px; padding-inline: clamp(16px,2vw,28px); box-shadow: 0 8px 32px #06234e0a }
+.questions details + details { border-top: 1px solid var(--color-line) }
+.questions summary { display: flex; gap: 14px; align-items: center; justify-content: space-between; font-weight: 700; font-size: clamp(16px,1.4vw,18px); padding-block: 20px; line-height: 1.5; cursor: pointer; list-style: none }
+.questions summary::-webkit-details-marker { display: none }
+.questions summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--color-royal) }
+.questions details[open] summary::after { content: "−" }
+.questions summary:hover, .questions details[open] summary { color: var(--color-royal) }
+.questions p { margin-bottom: 22px; color: #435874 }
+.contact { position: sticky; top: 104px; padding: 28px; border-radius: 6px 36px 6px 6px; color: white; background: var(--color-royal) }
+.contact h2 { color: white; margin-bottom: 6px }
+.contact p { margin-bottom: 20px; color: #deecff }
+.contact a { width: 100%; margin-top: 10px }
+.links { position: relative; margin-top: -28px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--color-line); border-radius: 6px 34px 6px 6px; overflow: hidden; box-shadow: 0 8px 32px #06234e10 }
+.links a { background: white; padding: clamp(18px,3vw,32px); color: #465a76; font-size: 15px }
+.links strong { display: flex; justify-content: space-between; align-items: center; font-size: clamp(18px,2vw,22px); color: var(--color-royal); margin-bottom: 4px }
+.links strong::after { content: "→"; font-size: 21px }
+.links a:is(:hover,:focus-visible) { background: #edf5ff; outline-offset: -4px }
+@media (max-width: 869px) {
+  .columns, .links { grid-template-columns: minmax(0,1fr) }
+  .contact { position: static; padding: 22px }
+  .questions summary { padding-block: 16px }
+}

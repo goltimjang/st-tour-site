@@ -1,4 +1,5 @@
 "use client";
+import { useKoreaDate } from "@/lib/useKoreaDate";
 
 import { useState } from "react";
 import { koreaToday } from "@/lib/booking-inquiry";
@@ -20,7 +21,7 @@ export default function HeroQuoteWidget() {
   const [flexible, setFlexible] = useState(true);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
-  const today = koreaToday();
+  const today = useKoreaDate();
   function go() {
     if (!flexible && !validTravelRange(start, end, koreaToday())) return;
     const q = new URLSearchParams();

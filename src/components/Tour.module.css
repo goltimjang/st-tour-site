@@ -90,12 +90,16 @@
 .questions summary::marker, .example summary::marker { color: var(--color-royal) }
 .questions p, .example p { color: #465a76; margin-bottom: 20px }
 .example li { margin-block: 8px }
-.courses :global(.headline) { color: white }
+.page :global(.text-white) :global(.headline) { color: inherit }
 .courses { padding-block: 40px 64px; border-top: 1px solid var(--color-line) }
 .facts, .months { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 24px 28px; gap: 18px }
 .facts dt { font-size: 14px; color: #52637c }
 .facts dd { font-size: 18px; font-weight: 700; color: var(--color-royal); margin-top: 4px }
-.months { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 6px; padding: 10px; background: white; border-radius: 10px }
+.months { position: relative; margin-top: var(--overlap); grid-template-columns: repeat(12,minmax(0,1fr)); gap: 4px; padding: 12px; background: white; border-radius: var(--edge); box-shadow: var(--lift) }
+.months a { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; min-height: 56px; font-weight: 700; border-radius: 6px; font-size: 16px }
+.months a:hover { background: #edf5ff; color: var(--color-royal) }
+.months a[aria-current] { background: var(--color-royal); color: white; gap: 2px }
+.months a span { white-space: nowrap }
 .page.wrap { background: white }
 .lead { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); padding-block: 8px 48px }
 .price { background: #edf5ff; padding: 22px; border-radius: var(--edge); margin-top: 22px }

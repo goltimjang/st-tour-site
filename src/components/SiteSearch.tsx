@@ -14,6 +14,11 @@ const PAGES = [
   { label: "국내 골프투어 견적", href: "/domestic/#quote", keys: "국내 견적 투어" },
   { label: "해외 골프투어 견적", href: "/overseas/#quote", keys: "해외 견적 투어" },
   { label: "시즌별 추천 여행지", href: "/seasons/", keys: "시즌 계절 월별 추천 언제" },
+  { label: "저장한 상품", href: "/saved/", keys: "찜 즐겨찾기 보관함" },
+  { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST그룹 연혁 브랜드 대표 인사말" },
+  { label: "로얄CC 클럽 페스티벌 · 행사 기록", href: "/promotion/", keys: "하노이 닌빈 사진 시상식" },
+  { label: "이용약관 · 취소환불 규정", href: "/terms/", keys: "취소 환불 위약금" },
+  { label: "개인정보처리방침", href: "/privacy/", keys: "개인 정보 보관 파기" },
   { label: "자주 묻는 질문", href: "/faq/", keys: "질문 faq 취소 환불 결제" },
 ];
 const norm = (s: string) => s.replace(/\s/g, "").toLowerCase();
@@ -79,7 +84,7 @@ export default function SiteSearch({ onOpen }: { onOpen?: () => void }) {
         </div>
         <div className="overflow-y-auto overscroll-contain p-3">
           {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.title} sub={`${p.date ?? p.duration} · ${p.priceLabel ? `${p.priceLabel} ` : ""}${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
-          {pageHits.length > 0 && <Group title="여행지 안내·맞춤 상담">{pageHits.map((p) => <Item key={p.href} href={p.href} title={p.label} onGo={close} />)}</Group>}
+          {pageHits.length > 0 && <Group title="페이지 바로가기">{pageHits.map((p) => <Item key={p.href} href={p.href} title={p.label} onGo={close} />)}</Group>}
           {term && (!kr || !ov) && !loadError && <p role="status" className="p-3 text-sm text-mute">골프장 정보를 불러오는 중입니다.</p>}
           {loadError && <div role="status" className="p-3 text-sm"><p>골프장 정보를 불러오지 못했습니다. 상품·여행지 안내는 이용할 수 있습니다.</p><button type="button" className="min-h-11 underline text-royaldark" onClick={() => setAttempt((n) => n + 1)}>다시 불러오기</button></div>}
           {none && <div className="p-3"><p className="font-bold">검색 결과가 없습니다</p><p className="text-sm text-mute mt-2">찾으시는 지역이나 골프장을 알려주시면 가능한 조건을 확인해 드립니다.</p><a onClick={close} href="/overseas/?flexible=1#quote" className="btn btn-royal mt-3">맞춤 여행 문의</a></div>}

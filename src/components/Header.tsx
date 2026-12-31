@@ -13,7 +13,7 @@ const nav: NavItem[] = [
   { href: "/products/", label: "해외 골프상품", children: [{ href: "/products/", label: "전체 해외 상품" }, { href: "/products/country/vietnam/", label: "베트남 골프상품" }, { href: "/products/country/thailand/", label: "태국 골프상품" }, { href: "/products/country/japan/", label: "일본 골프상품" }, { href: "/products/?theme=파크골프", label: "파크골프 여행" }, { href: "/saved/", label: "저장한 상품" }] },
   { href: "/overseas/", label: "맞춤 골프여행", children: [{ href: "/overseas/", label: "해외 맞춤 견적·골프장" }, { href: "/domestic/", label: "국내 맞춤 견적·골프장" }, { href: "/seasons/", label: "시즌별 여행지" }] },
   { href: "/booking/", label: "할인부킹" },
-  { href: "/promotion/", label: "로얄CC 페스티벌" },
+  { href: "/promotion/", label: "로얄CC 행사 기록" },
   { href: "/about/", label: "회사소개" },
 ];
 
@@ -25,6 +25,11 @@ export default function Header() {
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const submenuTriggers = useRef<Record<string, HTMLButtonElement | null>>({});
   const pathname = usePathname();
+  const currentSection = (item: NavItem) => {
+    if (pathname === item.href) return "page";
+    if (pathname.startsWith(item.href) || item.children?.some(c => pathname.startsWith(c.href))) return "location";
+    return undefined;
+  };
   const closeMenus = () => { setOpen(false); setSubmenu(null); };
 
   useEffect(() => { setOpen(false); setSubmenu(null); }, [pathname]);
@@ -71,12 +76,13 @@ export default function Header() {
                   onPointerLeave={() => setSubmenu(current => current === n.href ? null : current)}
                   onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSubmenu(current => current === n.href ? null : current); }}>
                   <div className="flex items-center">
-                  <Link
+                  <a
                     href={n.href}
+                    aria-current={currentSection(n)}
                     className="flex items-center gap-1 whitespace-nowrap text-[16px] font-bold text-ink hover:text-royal transition-colors"
                   >
                     {n.label}
-                  </Link>
+                  </a>
                   <button type="button" ref={el => { submenuTriggers.current[n.href] = el; }}
                     aria-label={`${n.label} 하위 메뉴`} aria-expanded={submenu === n.href} aria-controls={`nav-${n.href.split('/')[1]}`}
                     className="min-h-11 min-w-6 flex items-center justify-center rounded text-ink/75 hover:text-royal"
@@ -90,13 +96,13 @@ export default function Header() {
                   <div id={`nav-${n.href.split('/')[1]}`} hidden={submenu !== n.href} className="absolute left-1/2 -translate-x-1/2 top-full pt-1">
                     <div className="rounded-xl bg-white border border-line shadow-[0_12px_30px_rgba(6,20,62,0.14)] py-2 min-w-[180px]">
                       {n.children.map((c) => (
-                        <Link
+                        <a
                           key={c.href}
                           href={c.href}
                           className="block whitespace-nowrap px-4 py-2.5 text-[14.5px] font-semibold text-ink/80 hover:text-royal hover:bg-paper"
                         >
                           {c.label}
-                        </Link>
+                        </a>
                       ))}
                     </div>
                   </div>
@@ -105,7 +111,7 @@ export default function Header() {
                 <Link
                   key={n.href}
                   href={n.href}
-                  aria-current={pathname === n.href ? "page" : undefined}
+                  aria-current={currentSection(n)}
                   className="aria-[current=page]:text-royal aria-[current=page]:underline aria-[current=page]:decoration-flame aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 whitespace-nowrap text-[16px] font-bold text-ink hover:text-royal transition-colors"
                 >
                   {n.label}
@@ -140,32 +146,23 @@ export default function Header() {
         </div>
 
         {open && (
-          <nav id="mobile-menu" className="xl:hidden max-h-[70dvh] overflow-y-auto border-t border-line pb-4" aria-label="모바일 메뉴">
-            {nav.flatMap((n) =>
-              n.children
-                ? n.children.map((c) => (
-                    <Link
-                      key={c.href}
-                      href={c.href}
-                      onClick={() => setOpen(false)}
-                      className="block px-7 py-3.5 text-[17px] font-semibold text-ink/85 hover:text-royal hover:bg-paper"
-                    >
-                      {c.label}
-                    </Link>
-                  ))
-                : [
-                    <Link
-                      key={n.href}
-                      href={n.href}
-                      onClick={() => setOpen(false)}
-                      className="block px-7 py-3.5 text-[17px] font-semibold text-ink/85 hover:text-royal hover:bg-paper"
-                    >
-                      {n.label}
-                    </Link>,
-                  ]
-            )}
-            <div className="px-7 py-3 flex flex-wrap gap-5"><a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="underline">카카오톡 상담</a><a href={site.bandUrl} target="_blank" rel="noopener noreferrer" className="underline">밴드 소식</a></div>
-            <a href={site.phoneHref} className="mx-5 mt-2 btn btn-royal w-[calc(100%-40px)]">
+          <nav id="mobile-menu" className="xl:hidden" aria-label="모바일 메뉴">
+            {nav.map(n => n.children ? (
+              <div key={n.href} className="mobile-links">
+                <strong>{n.label}</strong>
+                {n.children.map(c => (
+                  <a key={c.href} href={c.href}>{c.label}</a>
+                ))}
+              </div>
+            ) : (
+              <Link key={n.href} href={n.href} aria-current={currentSection(n)}>{n.label}</Link>
+            ))}
+            <Link href="/faq/">자주 묻는 질문</Link>
+            <div className="mobile-contact">
+              <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer">카카오톡 상담 ↗</a>
+              <a href={site.bandUrl} target="_blank" rel="noopener noreferrer">네이버 밴드 ↗</a>
+            </div>
+            <a href={site.phoneHref} className="btn btn-royal w-full">
               <PhoneIcon /> 전화 상담 {site.phone}
             </a>
           </nav>

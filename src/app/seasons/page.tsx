@@ -1,3 +1,4 @@
+import MonthNav from "./MonthNav";
 import TourHero from "@/components/TourHero";
 import styles from "@/components/Tour.module.css";
 import type { Metadata } from "next";
@@ -16,10 +17,7 @@ export const metadata: Metadata = {
 const crumbLd = breadcrumbLd([{ name: "시즌별 추천", path: "/seasons/" }]);
 const pageLd = webPageLd("시즌별 골프여행 추천 | 월별로 어디가 좋을까", "/seasons/", "월별 국내·해외 골프 여행지 추천.");
 
-const MONTH_NAMES = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];
-
 export default function SeasonsPage() {
-  const thisMonth = new Date().getMonth() + 1;
   return (
     <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
@@ -29,28 +27,15 @@ export default function SeasonsPage() {
         출발할 달을 선택해 보세요.<br />날씨와 계절에 맞는 국내외 코스를 추천합니다.
       </TourHero>
       <div className={styles.wrap}>
-          <nav className={styles.months} aria-label="월 선택">
-            {MONTH_NAMES.map((m, i) => (
-              <a
-                key={m}
-                href={`#m${i + 1}`}
-                className={`rounded-lg py-2.5 text-center text-[14px] font-bold transition-colors ${
-                  i + 1 === thisMonth ? "bg-royal text-white" : "bg-paper text-ink hover:bg-line/70"
-                }`}
-              >
-                {m}
-              </a>
-            ))}
-          </nav>
-          <p className="text-[12.5px] text-mute mt-2">파란색이 이번 달입니다.</p>
+        <MonthNav />
       </div>
 
       <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14 space-y-6">
         {seasons.map((s) => (
           <Reveal key={s.month}>
-            <article id={`m${s.month}`} className="scroll-mt-24 rounded-2xl border border-line bg-white shadow-soft overflow-hidden">
-              <div className={`px-6 sm:px-8 py-6 ${s.month === thisMonth ? "bg-royal text-white" : "bg-navy text-white"}`}>
-                <p className="font-display text-[13px] tracking-widest opacity-75 mb-1">{MONTH_NAMES[s.month - 1]}{s.month === thisMonth ? " · 이번 달" : ""}</p>
+            <article id={`m${s.month}`} className="rounded-[6px_34px_6px_6px] bg-white shadow-soft overflow-hidden">
+              <div className="bg-royal px-5 py-6 sm:px-8 text-white">
+                <p className="font-bold mb-2">{s.month}월</p>
                 <h2 className="headline text-[21px] sm:text-[25px] mb-2">{s.title}</h2>
                 <p className="text-[14.5px] leading-relaxed opacity-85 max-w-3xl">{s.summary}</p>
               </div>
@@ -67,8 +52,8 @@ export default function SeasonsPage() {
             가고 싶은 달과 지역이 정해졌나요? <b>날짜와 인원만 알려주시면</b> 그 시기 요금으로 견적을 드립니다.
           </p>
           <div className="flex gap-3 shrink-0">
-            <Link href="/domestic#quote" className="btn btn-royal !min-h-[46px] !px-5 text-[15px]">국내 견적</Link>
-            <Link href="/overseas#quote" className="btn btn-light !min-h-[46px] !px-5 text-[15px]">해외 견적</Link>
+            <Link href="/domestic/#quote" className="btn btn-royal !min-h-[46px] !px-5 text-[15px]">국내 견적</Link>
+            <Link href="/overseas/#quote" className="btn btn-light !min-h-[46px] !px-5 text-[15px]">해외 견적</Link>
           </div>
         </div>
       </section>

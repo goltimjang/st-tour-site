@@ -1,4 +1,4 @@
-.quote { position: relative; margin-top: -64px; scroll-margin-top: 104px; text-align: center }
+.quote { position: relative; margin-top: -64px; text-align: center }
 .form {
   background: white; border-radius: 16px; box-shadow: 0 10px 36px #082d641c;
   display: grid; grid-template-columns: 1.25fr 1fr 1fr .88fr;

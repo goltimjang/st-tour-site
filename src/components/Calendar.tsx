@@ -1,6 +1,6 @@
 "use client";
 
-import { koreaToday } from "@/lib/booking-inquiry";
+import { useKoreaDate } from "@/lib/useKoreaDate";
 import { isTravelDate } from "@/lib/travel-date";
 import { useEffect, useMemo, useState } from "react";
 
@@ -36,23 +36,35 @@ type Props = {
   onChange: (start: string, end: string) => void;
 };
 
-export default function Calendar({ start, end, onChange }: Props) {
-  const today = useMemo(() => {
-    const t = new Date(koreaToday() + "T00:00:00");
-    return { y: t.getFullYear(), m: t.getMonth(), d: t.getDate() };
-  }, []);
+export default function Calendar(props: Props) {
+  const date = useKoreaDate();
+  if (!date) return <div className="min-h-[390px]" role="status">달력을 불러오는 중입니다.</div>;
+  return <DateGrid {...props} date={date} />;
+}
 
-  const init = new Date((isTravelDate(start) && start >= koreaToday() ? start : koreaToday()) + "T00:00:00");
+function DateGrid({ start, end, onChange, date }: Props & {date: string}) {
+  const today = useMemo(() => {
+    const t = new Date(date + "T00:00:00");
+    return { y: t.getFullYear(), m: t.getMonth(), d: t.getDate() };
+  }, [date]);
+
+  const init = new Date((isTravelDate(start) && start >= date ? start : date) + "T00:00:00");
   const [year, setYear] = useState(init.getFullYear());
   const [month, setMonth] = useState(init.getMonth());
 
   useEffect(() => {
-    if (!isTravelDate(start) || start < koreaToday()) return;
+    if (!isTravelDate(start) || start < date) {
+      if (year < today.y || (year === today.y && month < today.m)) {
+        setYear(today.y);
+        setMonth(today.m);
+      }
+      return;
+    }
     const selected = new Date(start + "T00:00:00");
     if (Number.isNaN(selected.getTime())) return;
     setYear(selected.getFullYear());
     setMonth(selected.getMonth());
-  }, [start]);
+  }, [start, date]);
 
   const canGoPrev = year > today.y || (year === today.y && month > today.m);
 
@@ -115,7 +127,7 @@ export default function Calendar({ start, end, onChange }: Props) {
       {/* 요일 */}
       <div className="grid grid-cols-7 mb-1">
         {WEEKDAYS.map((w, i) => (
-          <div key={w} className={`text-center text-[14px] font-bold py-1 ${i === 0 ? "text-red-500" : i === 6 ? "text-royal" : "text-mute"}`}>
+          <div key={w} className={`text-center text-[14px] font-bold py-1 ${i === 0 ? "text-red-700" : i === 6 ? "text-royal" : "text-mute"}`}>
             {w}
           </div>
         ))}
@@ -153,7 +165,7 @@ export default function Calendar({ start, end, onChange }: Props) {
                   "h-11 w-full max-w-10 rounded-full text-[14.5px] font-semibold transition-colors",
                   past ? "text-line cursor-not-allowed" : "hover:bg-royal/10",
                   isStart || isEnd ? "!bg-royal !text-white font-bold" : "",
-                  !isStart && !isEnd && !past && dow === 0 ? "text-red-500" : "",
+                  !isStart && !isEnd && !past && dow === 0 ? "text-red-700" : "",
                   !isStart && !isEnd && !past && dow === 6 ? "text-royal" : "",
                   !isStart && !isEnd && isToday ? "ring-1 ring-royal/50" : "",
                 ].join(" ")}

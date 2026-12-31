@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
         </div>
         <nav aria-label="푸터 바로가기" className="footer-navigation">
-          <Link href="/products/">해외 골프상품</Link><Link href="/booking/">국내 할인부킹</Link><Link href="/promotion/">로얄CC 페스티벌</Link><Link href="/about/">에스티골프투어 소개</Link>
+          <Link href="/products/">해외 골프상품</Link><Link href="/booking/">국내 할인부킹</Link><Link href="/promotion/">로얄CC 행사 기록</Link><Link href="/faq/">자주 묻는 질문</Link><Link href="/about/">에스티골프투어 소개</Link>
         </nav>
         <div className="footer-contact">
           <p>여행을 함께 준비하는 상담</p>

@@ -4,7 +4,6 @@
   --space: clamp(4rem, 8vw, 7.5rem);
   --display: "Paperlogy", "Pretendard", "Apple SD Gothic Neo", sans-serif;
 }
-.story section { scroll-margin-top: 80px }
 .wrap { max-width: 1152px; margin-inline: auto; padding-inline: 20px }
 .story h1, .story h2, .year h4 {
   font: 700 clamp(30px, 3.4vw, 46px)/1.32 var(--display);

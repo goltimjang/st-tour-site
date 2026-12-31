@@ -393,7 +393,7 @@ export default function PromotionPage() {
               </Reveal>
             ))}
           </div>
-          <p className="text-[13px] text-white/55 mt-5">홀인원 수상자는 니어리스트 시상에서 제외됩니다. 세부 규정은 참가자에게 별도 안내합니다.</p>
+          <p className="text-[13px] text-white/85 mt-5">홀인원 수상자는 니어리스트 시상에서 제외됩니다. 세부 규정은 참가자에게 별도 안내합니다.</p>
         </div>
       </section>
 

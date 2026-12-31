@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useKoreaDate } from "@/lib/useKoreaDate";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { deliverQuote, usesInquiryBackend } from "@/lib/quote-delivery";
@@ -8,8 +9,7 @@ import { track } from "@/lib/analytics";
 import { BOOKING_SESSIONS, bookingPayload, koreaToday, validateBooking, type BookingInquiry } from "@/lib/booking-inquiry";
 
 export default function BookingInquiryForm({ course }: { course: { name: string; slug: string } }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => { setReady(true); }, []);
+  const today = useKoreaDate();
   const [values, setValues] = useState<BookingInquiry>({ date: "", session: "", name: "", phone: "", people: "4", teams: "", memo: "", agree: false });
   const [errors, setErrors] = useState<Partial<Record<keyof BookingInquiry, string>>>({});
   const [sending, setSending] = useState(false);
@@ -69,8 +69,8 @@ export default function BookingInquiryForm({ course }: { course: { name: string;
   return <form method="post" noValidate onSubmit={submit} className="quote-form rounded-3xl border border-line bg-white p-5 sm:p-8 shadow-soft" aria-label="할인부킹 문의" aria-busy={sending}>
     <p className="eyebrow text-royaldark">에스티골프투어</p><h2 className="headline text-2xl mt-2">할인부킹 견적받기</h2><p className="text-sm text-mute mt-3 mb-6">{course.name} · 가능 여부 확인 후 연락드립니다.</p>
     <noscript><p className="mb-5 rounded-xl bg-paper p-4">문의 양식을 사용하려면 자바스크립트를 켜주세요. 전화 <a href={site.phoneHref} className="underline">{site.phone}</a>로도 할인 금액을 문의할 수 있습니다.</p></noscript>
-    <fieldset disabled={sending || !ready} className="space-y-5 min-w-0">
-      <div><label htmlFor="booking-date" className="block font-bold mb-2">희망 날짜 <span className="text-royal">*</span></label><input id="booking-date" name="date" type="date" min={koreaToday()} value={values.date} onChange={e => set("date", e.target.value)} className="field w-full min-h-12" required {...attrs("date")} />{error("date")}</div>
+    <fieldset disabled={sending || !today} className="space-y-5 min-w-0">
+      <div><label htmlFor="booking-date" className="block font-bold mb-2">희망 날짜 <span className="text-royal">*</span></label><input id="booking-date" name="date" type="date" min={today || undefined} value={values.date} onChange={e => set("date", e.target.value)} className="field w-full min-h-12" required {...attrs("date")} />{error("date")}</div>
       <div><p id="booking-session-label" className="font-bold mb-2">희망 부 <span className="text-royal">*</span></p><div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="booking-session-label" {...attrs("session")}>{BOOKING_SESSIONS.map(s => <button name="session" key={s} type="button" className="choice min-h-12 !px-2" data-on={values.session === s} aria-pressed={values.session === s} onClick={() => set("session", s)}>{s}</button>)}</div>{error("session")}<p className="text-xs text-mute mt-2">희망 시간대입니다. 운영 부와 정확한 티타임은 확인 후 안내합니다.</p></div>
       <div><p id="booking-people-label" className="block font-bold mb-2">인원</p><div className="grid grid-cols-3 gap-2" role="group" aria-labelledby="booking-people-label" {...attrs("people")}>{[["3", "3인"], ["4", "4인"], ["단체", "단체"]].map(([value, label]) => <button key={value} type="button" name="people" className="choice min-h-12 !px-2" data-on={values.people === value} aria-pressed={values.people === value} aria-controls={value === "단체" ? "booking-teams" : undefined} aria-expanded={value === "단체" ? values.people === "단체" : undefined} onClick={() => selectPeople(value)}>{label}</button>)}</div>{error("people")}</div>
       {values.people === "단체" && <div id="booking-teams" className="rounded-xl bg-paper p-3 sm:p-4"><p id="booking-teams-label" className="font-bold mb-3">팀 수 <span className="text-royal">*</span></p><div className="grid grid-cols-4 min-[360px]:grid-cols-5 gap-2" role="group" aria-labelledby="booking-teams-label" {...attrs("teams")}>{Array.from({length: 10}, (_, i) => String(i + 1)).map(n => <button key={n} type="button" name="teams" className="choice min-h-11 !px-0 !text-sm" data-on={values.teams === n} aria-pressed={values.teams === n} onClick={() => set("teams", n)}>{n}팀</button>)}</div>{error("teams")}<p className="mt-3 text-xs text-mute">팀별 인원이 다르면 요청사항에 남겨주세요.</p></div>}

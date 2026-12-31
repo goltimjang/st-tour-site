@@ -47,7 +47,7 @@
 .guide h3 { font-size: 22px; letter-spacing: -.04em; font-weight: 700; margin-bottom: 8px }
 .guide p { color: #eef5ff; line-height: 1.8 }
 .guide a:focus-visible { outline-color: white }
-.events { overflow: hidden; scroll-margin-top: 80px; background: #f4f7fc }
+.events { overflow: hidden; background: #f4f7fc }
 .events figure { border: none; border-radius: 6px 30px 6px 6px }
 .band { margin-top: 14px }
 .faq { display: grid; grid-template-columns: 32% 1fr; gap: 32px }

@@ -1,3 +1,4 @@
+import styles from "@/components/Guide.module.css";
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { webPageLd } from "@/data/jsonld";
@@ -11,11 +12,10 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const pageLd = webPageLd("개인정보처리방침", "/privacy/", "에스티골프투어 개인정보처리방침. 수집 항목, 이용 목적, 보유 기간과 파기 절차 안내.");
   return (
-    <section className="mx-auto max-w-3xl px-5 py-14">
+    <section className={styles.guide}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
-      <p className="eyebrow text-royal mb-3">Privacy Policy</p>
-      <h1 className="headline text-[28px] sm:text-[36px] mb-6">개인정보처리방침</h1>
-      <p className="text-[15px] text-mute mb-8">시행일: 2026년 10월 11일 · 최종 수정일: {site.contentUpdated}</p>
+      <h1>개인정보처리방침</h1>
+      <p className={styles.meta}><span>시행일 2026년 10월 11일</span><span>최종 수정일 {site.contentUpdated}</span></p>
 
       <div className="space-y-8 text-[15.5px] leading-relaxed">
         <div>

@@ -1,3 +1,4 @@
+import styles from "@/components/Guide.module.css";
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { webPageLd } from "@/data/jsonld";
@@ -27,11 +28,10 @@ const domestic = [
 export default function TermsPage() {
   const pageLd = webPageLd("이용약관 · 취소환불 규정", "/terms/", "에스티골프투어 여행계약의 취소·환불 규정. 공정거래위원회 표준약관과 소비자분쟁해결기준을 따릅니다.");
   return (
-    <section className="mx-auto max-w-3xl px-5 py-14">
+    <section className={styles.guide}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
-      <p className="eyebrow text-royal mb-3">Terms &amp; Cancellation</p>
-      <h1 className="headline text-[28px] sm:text-[36px] mb-2">이용약관 · 취소환불 규정</h1>
-      <p className="text-[13px] text-mute mb-6">최종 수정일: {site.contentUpdated}</p>
+      <h1>이용약관 · 취소환불 규정</h1>
+      <p className={styles.meta}><span>최종 수정일 {site.contentUpdated}</span></p>
       <p className="text-[15.5px] mb-8">
         에스티골프투어의 여행계약은 공정거래위원회 <strong>국내여행 표준약관 · 국외여행 표준약관</strong>과{" "}
         <strong>소비자분쟁해결기준</strong>(공정거래위원회 고시)을 기본으로 합니다. 아래 규정은 여행자 사정에 의한
