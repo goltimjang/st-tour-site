@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { site } from "@/data/site";
-import { domesticPrices, priceDisclaimer } from "@/data/prices";
-import DomesticClient from "./DomesticClient";
+import CustomTour from "@/components/CustomTour";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
 
 export const metadata: Metadata = {
@@ -50,68 +47,7 @@ export default function DomesticPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
-      <section className="relative bg-navy text-white overflow-hidden">
-        <div className="absolute inset-0" aria-hidden="true">
-          <Image src="/images/domestic.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(3,13,44,.9) 0%, rgba(3,13,44,.65) 50%, rgba(3,13,44,.3) 100%)" }} />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:py-20 hero-anim">
-          <p className="eyebrow text-sky mb-3">Domestic Golf Tour</p>
-          <h1 className="headline text-[30px] sm:text-[42px] mb-4">
-            전국 {site.stats.courses}개 골프장,
-            <br className="sm:hidden" /> 원하는 곳으로 모십니다.
-          </h1>
-          <p className="text-white/75 max-w-2xl text-[16.5px]">
-            지역만 골라도 되고, 골프장을 콕 집어도 됩니다. 1박 2일 골프여행부터 동호회·기업 단체 행사까지.
-            조건을 보내주시면 <strong className="text-white underline decoration-flame decoration-2 underline-offset-4">예약 가능 여부를 확인해</strong> 티타임·숙박·이동이 포함된 견적서를 보내드립니다.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
-        <DomesticClient />
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <h2 className="headline text-xl sm:text-2xl mb-4">국내 골프투어 가격 안내</h2>
-        <div className="rounded-2xl border border-line bg-white overflow-x-auto">
-          <table className="w-full text-[15px]">
-            <thead>
-              <tr className="border-b border-line text-left">
-                <th className="px-5 py-3 font-bold">구성</th>
-                <th className="px-5 py-3 font-bold whitespace-nowrap">가격</th>
-                <th className="px-5 py-3 font-bold">안내 기준</th>
-              </tr>
-            </thead>
-            <tbody>
-              {domesticPrices.map((r) => (
-                <tr key={r.dest} className="border-b border-line last:border-0">
-                  <td className="px-5 py-3 font-semibold">{r.dest}</td>
-                  <td className="px-5 py-3 font-display text-royaldark whitespace-nowrap">{r.from}</td>
-                  <td className="px-5 py-3 text-mute">
-                    {r.range}
-                    {r.note ? ` · ${r.note}` : ""}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-[13.5px] text-mute mt-3 max-w-3xl">{priceDisclaimer}</p>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <h2 className="headline text-xl sm:text-2xl mb-5">국내 골프투어, 자주 묻는 질문</h2>
-        <div className="grid md:grid-cols-2 gap-4">
-          {domesticFaqs.map((f) => (
-            <div key={f.q} className="rounded-2xl border border-line bg-white p-6">
-              <h3 className="font-bold text-[16.5px] mb-2">{f.q}</h3>
-              <p className="text-[14.5px] text-mute leading-relaxed">{f.a}</p>
-            </div>
-          ))}
-        </div>
-        <p className="text-[12.5px] text-mute mt-4">최종 수정일: {site.contentUpdated} · 작성: 에스티골프투어</p>
-      </section>
+      <CustomTour type="domestic" faqs={domesticFaqs} />
     </>
   );
 }

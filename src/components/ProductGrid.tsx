@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Product } from "@/data/products";
+import styles from "./Tour.module.css";
 import ProductCard from "./ProductCard";
 
 export default function ProductGrid({ products, fixedCountry }: { products: Product[]; fixedCountry?: string }) {
@@ -40,18 +41,43 @@ export default function ProductGrid({ products, fixedCountry }: { products: Prod
   if (sort !== "추천순") list.sort((a,b) => !a.priceFrom ? (b.priceFrom ? 1 : 0) : !b.priceFrom ? -1 : (sort === "낮은 가격순" ? 1 : -1) * (a.priceFrom - b.priceFrom));
   const reset = () => { setCountry(fixedCountry ?? "전체"); setArea("전체"); setDeparture("전체"); setTheme("전체"); setQuery(""); setSort("추천순"); };
   return <>
-    <div className="rounded-2xl border border-line bg-white p-4 sm:p-6 mb-8">
-      <label htmlFor="catalog-search" className="block font-bold mb-2">어떤 골프여행을 찾으세요?</label>
-      <input id="catalog-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="하노이, 오키나와, 골프장·호텔 이름 검색" className="field" />
-      {!fixedCountry && <div role="group" aria-label="상품 국가" className="flex flex-wrap gap-2 mt-4">{countries.map(c => <button key={c} type="button" aria-pressed={country === c} className="choice !min-h-11 !px-3 !text-sm" data-on={country === c} onClick={() => { setCountry(c); setArea("전체"); }}>{c}</button>)}</div>}
-      <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <label className="text-sm font-semibold">지역<select className="field mt-1 !text-base" value={area} onChange={e => setArea(e.target.value)}><option>전체</option>{areas.map(a => <option key={a}>{a}</option>)}</select></label>
-        <label className="text-sm font-semibold">출발지<select className="field mt-1 !text-base" value={departure} onChange={e => setDeparture(e.target.value)}><option>전체</option>{departures.map(d => <option key={d}>{d}</option>)}</select></label>
-        <label className="text-sm font-semibold">여행 종류<select className="field mt-1 !text-base" value={theme} onChange={e => setTheme(e.target.value)}><option>전체</option><option>골프투어</option><option>파크골프</option></select></label>
-        <label className="text-sm font-semibold">정렬<select className="field mt-1 !text-base" value={sort} onChange={e => setSort(e.target.value)}><option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option></select></label>
+    <div className={styles.filters} role="search" aria-label="골프상품 검색">
+      <div className={styles.search}>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="catalog-search" type="search" value={query} onChange={e => setQuery(e.target.value)}
+          aria-label="여행지, 골프장, 호텔 검색" placeholder="여행지, 골프장, 호텔 검색" />
+        <Link href="/saved/" aria-label="저장한 상품 보기">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg>
+          저장한 상품
+        </Link>
+      </div>
+      <div className={styles.options}>
+        {!fixedCountry && <label>국가<select value={country} onChange={e => { setCountry(e.target.value); setArea("전체"); }}>
+          {countries.map(c => <option key={c}>{c}</option>)}
+        </select></label>}
+        <label>지역<select value={area} onChange={e => setArea(e.target.value)}>
+          <option>전체</option>{areas.map(a => <option key={a}>{a}</option>)}
+        </select></label>
+        <label>출발지<select value={departure} onChange={e => setDeparture(e.target.value)}>
+          <option>전체</option>{departures.map(d => <option key={d}>{d}</option>)}
+        </select></label>
+        <label>여행 종류<select value={theme} onChange={e => setTheme(e.target.value)}>
+          <option>전체</option><option>골프투어</option><option>파크골프</option>
+        </select></label>
       </div>
     </div>
-    <div className="flex items-center justify-between gap-3 mb-5"><p role="status" className="font-semibold">조건에 맞는 상품 <b className="text-royal">{list.length}</b>개</p><button type="button" className="min-h-11 text-sm underline text-mute" onClick={reset}>검색 조건 초기화</button></div>
+    <div className={styles.count}>
+      <p role="status">골프여행 <b>{list.length}</b>개</p>
+      <button type="button" onClick={reset} aria-label="검색 조건 초기화">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>초기화
+      </button>
+      <select aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
+        <option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option>
+      </select>
+    </div>
+    <p className="mb-5 text-sm text-mute">
+      {!fixedCountry || fixedCountry === "일본" ? "사가현 벚꽃 3색 골프투어는 왕복 항공 포함, 그 외 상품은 항공권 별도입니다." : "항공권은 별도입니다. 상품별 포함 내역을 확인해 주세요."}
+    </p>
     {list.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">{list.map(p => <ProductCard key={p.slug} product={p} />)}</div> : <div className="rounded-2xl bg-white border border-line p-8 text-center"><h2 className="font-bold text-xl">조건에 맞는 상품이 없습니다</h2><p className="text-mute mt-2">검색어를 줄이거나 다른 지역을 선택해보세요.</p><div className="mt-4 flex flex-wrap justify-center gap-3"><button className="btn btn-light" onClick={reset}>전체 상품 다시 보기</button><Link className="btn btn-royal" href={`/overseas/?${new URLSearchParams({ country: country === "전체" ? "추천 받고 싶어요" : country, flexible: "1" }).toString()}#quote`}>원하는 조건으로 견적받기</Link></div></div>}
   </>;
 }

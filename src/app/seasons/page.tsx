@@ -1,3 +1,5 @@
+import TourHero from "@/components/TourHero";
+import styles from "@/components/Tour.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { seasons } from "@/data/seasons";
@@ -19,19 +21,15 @@ const MONTH_NAMES = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8�
 export default function SeasonsPage() {
   const thisMonth = new Date().getMonth() + 1;
   return (
-    <>
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
 
-      <section className="bg-white border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16 hero-anim">
-          <p className="eyebrow text-royal mb-3">Season Guide</p>
-          <h1 className="headline text-[30px] sm:text-[42px] text-navy mb-4">시즌별 골프여행 추천</h1>
-          <p className="text-mute text-[16.5px] max-w-2xl leading-relaxed">
-            출발하고 싶은 달을 고르면 그 시기에 라운드하기 좋은 곳을 국내와 해외로 나눠 보여드립니다.
-            건기와 성수기 기준으로 정리했고, 세부 날씨는 출발 전에 다시 확인해 드립니다.
-          </p>
-          <nav className="mt-7 grid grid-cols-6 sm:grid-cols-12 gap-1.5" aria-label="월 선택">
+      <TourHero title="시즌별 골프여행" image="/images/destinations/thailand.webp" alt="태국 골프여행 소개용 AI 연출 이미지">
+        출발할 달을 선택해 보세요.<br />날씨와 계절에 맞는 국내외 코스를 추천합니다.
+      </TourHero>
+      <div className={styles.wrap}>
+          <nav className={styles.months} aria-label="월 선택">
             {MONTH_NAMES.map((m, i) => (
               <a
                 key={m}
@@ -45,8 +43,7 @@ export default function SeasonsPage() {
             ))}
           </nav>
           <p className="text-[12.5px] text-mute mt-2">파란색이 이번 달입니다.</p>
-        </div>
-      </section>
+      </div>
 
       <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14 space-y-6">
         {seasons.map((s) => (
@@ -75,7 +72,7 @@ export default function SeasonsPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

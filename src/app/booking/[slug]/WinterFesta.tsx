@@ -5,7 +5,7 @@ import { winter } from "@/data/songnisan-winter";
 
 export default function WinterFesta() {
   return (
-    <section className="bg-linear-to-b from-[#e5f2ff] via-[#f6fbff] to-white text-[#003c39]">
+    <section className="bg-linear-to-b from-[#e5f2ff] via-[#f6fbff] to-white text-navy">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-2 pb-9 lg:pb-14">
         <Link href="/booking/" className="inline-block py-3 text-sm font-semibold">
           ← 할인부킹 골프장
@@ -19,20 +19,20 @@ export default function WinterFesta() {
               <br />
               2인·3인 플레이 시 카트비는 <strong className="whitespace-nowrap">1인 {winter.cart}</strong>
             </p>
-            <dl className="my-5 grid grid-cols-2 divide-x divide-white/30 rounded-xl bg-[#003c39] py-4 text-center text-white">
+            <dl className="my-5 grid grid-cols-2 divide-x divide-white/30 rounded-xl bg-royal py-4 text-center text-white">
               {[
                 ["주중", winter.weekday],
                 ["주말", winter.weekend],
               ].map(([day, price]) => (
                 <div key={day}>
-                  <dt className="text-sm font-medium text-[#d5eff3]">{day} 그린피 (1인)</dt>
+                  <dt className="text-sm font-medium text-white">{day} 그린피 (1인)</dt>
                   <dd className="mt-1 text-2xl sm:text-3xl font-extrabold leading-tight tabular-nums">
                     {price}
                   </dd>
                 </div>
               ))}
             </dl>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 leading-relaxed text-[#29454e]">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 leading-relaxed text-ink">
               <dt className="font-bold">행사 기간</dt>
               <dd>{winter.period}</dd>
               <dt className="font-bold">티타임</dt>
@@ -45,13 +45,13 @@ export default function WinterFesta() {
                 입금해 주세요.
               </dd>
             </dl>
-            <div className="mt-5 border-t border-[#003c39]/20 pt-4">
+            <div className="mt-5 border-t border-royal/20 pt-4">
               <p className="text-[15px]">
                 희망 날짜와 시간대, 인원을 알려주시면 예약 가능한 티타임을 안내해 드립니다.
               </p>
               <a
                 href={site.phoneHref}
-                className="btn max-xl:!hidden mt-3 w-full bg-[#ad082b] text-white hover:bg-[#880820] !px-2"
+                className="btn max-xl:!hidden mt-3 w-full btn-royal !px-2"
               >
                 전화로 예약하기 <span>{site.phone}</span>
               </a>

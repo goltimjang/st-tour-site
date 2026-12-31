@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import coursesData from "@/data/overseas-courses.json";
 import { countries, countryBySlug } from "@/data/overseas-meta";
 import WorldMap, { hasMap, searchUrl, type OverseasCourse } from "@/components/WorldMap";
@@ -59,8 +58,8 @@ export default function OverseasExplorer() {
   return (
     <>
     <div className="rounded-2xl border border-line bg-white overflow-hidden shadow-soft">
-      {/* 국가 밴드 (국가마다 다른 색) */}
-      <div className="text-white p-6 sm:p-8 transition-colors duration-300" style={{ backgroundColor: t.band }}>
+      {/* 지도는 국가별 색상, 제목은 공통 브랜드 색상 */}
+      <div className="text-white bg-royal p-6 sm:p-8">
         <h3 className="headline text-[22px] sm:text-[26px] mb-1.5">해외 골프장 지도</h3>
         <p className="text-[14px] text-white/70 mb-6">
           국가를 고르면 그 나라 지도에 골프장이 표시됩니다. 지도의 점을 누르면 어떤 코스인지 바로 볼 수 있습니다.
@@ -79,7 +78,7 @@ export default function OverseasExplorer() {
                 className={`rounded-xl px-4 py-2.5 text-[14.5px] font-bold transition-colors ${
                   on ? "text-navydeep" : "bg-white/10 hover:bg-white/20 text-white"
                 }`}
-                style={on ? { backgroundColor: c.theme.active } : undefined}
+                style={on ? { backgroundColor: "white" } : undefined}
               >
                 <span className="mr-1.5" aria-hidden="true">{c.flag}</span>
                 {c.name}
@@ -216,14 +215,7 @@ export default function OverseasExplorer() {
           </ul>
         )}
 
-        <div className="mt-6 rounded-xl bg-paper p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-          <p className="text-[14.5px]">
-            가고 싶은 코스를 정하셨나요? <b>견적 요청서 요청사항에 골프장 이름</b>을 적어주세요.
-          </p>
-          <Link href="/overseas#quote" className="btn btn-royal shrink-0 !min-h-[44px] !px-5 text-[14.5px]">
-            견적 요청하기
-          </Link>
-        </div>
+
       </div>
     </div>
       <PickedBar kind="overseas" />

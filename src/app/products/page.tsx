@@ -4,6 +4,8 @@ import { publishedProducts } from "@/data/products";
 import { site } from "@/data/site";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
 import { catalogCountries } from "@/data/catalog";
+import TourHero from "@/components/TourHero";
+import styles from "@/components/Tour.module.css";
 import ProductGrid from "@/components/ProductGrid";
 
 export const metadata: Metadata = {
@@ -40,43 +42,26 @@ export default function ProductsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
 
-      <section className="bg-white border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16 hero-anim">
-          <p className="eyebrow text-royal mb-3">나에게 맞는 여행 찾기</p>
-          <h1 className="headline text-[30px] sm:text-[42px] text-navy mb-4">해외 골프여행 상품</h1>
-          <p className="text-mute text-[16.5px] max-w-2xl leading-relaxed">
-            골프텔부터 다색골프, 파크골프까지. 지역과 출발지를 골라 상품을 비교해보세요.
-            선택한 상품으로 문의하시면 출발일별 예약 가능 여부와 최종 견적을 안내합니다.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
-        <nav aria-label="국가별 상품 페이지" className="flex flex-wrap gap-x-5 gap-y-1 mb-5">{catalogCountries.map(c => <Link key={c.slug} href={`/products/country/${c.slug}/`} className="text-sm min-h-11 inline-flex items-center text-royaldark underline">{c.name}</Link>)}</nav>
-        <p className="text-sm text-mute rounded-xl bg-white border border-line p-4 mb-6">일반 상품은 항공권 별도입니다. 사가현 벚꽃 3색 골프투어는 왕복 항공 포함 상품입니다. 상품별 포함사항을 확인하고 출발일과 인원을 보내주세요.</p>
-        <Link href="/saved/" className="inline-block mb-5 py-2 underline text-royaldark">저장한 상품 보기</Link>
-        {publishedProducts.length === 0 ? (
-          <div className="rounded-2xl border border-line bg-white p-10 text-center">
-            <p className="text-[17px] font-bold mb-2">준비 중인 상품이 있습니다</p>
-            <p className="text-mute text-[15px] mb-6">
-              지금은 등록된 패키지가 없지만, 원하시는 지역과 날짜를 보내주시면 맞춤 견적을 드립니다.
-            </p>
-            <Link href="/domestic#quote" className="btn btn-royal">견적 요청하기</Link>
-          </div>
-        ) : (
+      <div className={styles.page}>
+        <TourHero title="해외 골프상품" image="/images/destinations/guam-saipan.webp" alt="괌·사이판 해안 골프여행을 소개하는 AI 연출 이미지">
+          골프텔부터 다색골프, 파크골프까지.<br />여행지와 출발지에 맞는 일정을 찾아보세요.
+        </TourHero>
+        <section className={styles.wrap + " " + styles.catalog}>
           <ProductGrid products={publishedProducts} />
-        )}
-
-        <div className="mt-10 rounded-2xl bg-paper p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-          <p className="text-[15.5px] leading-relaxed">
-            찾으시는 상품이 없나요? <b>지역과 날짜만 알려주시면 예약 가능 여부를 확인해</b> 맞춤 견적서를 보내드립니다.
-          </p>
-          <div className="flex gap-3 shrink-0">
-            <Link href="/domestic#quote" className="btn btn-royal !min-h-[46px] !px-5 text-[15px]">국내 견적</Link>
-            <Link href="/overseas#quote" className="btn btn-light !min-h-[46px] !px-5 text-[15px]">해외 견적</Link>
+          <nav aria-label="국가별 상품 페이지" className={styles.directory}>
+            <h2>나라별 골프상품</h2>
+            {catalogCountries.map(c => <Link key={c.slug} href={`/products/country/${c.slug}/`}>{c.name}</Link>)}
+          </nav>
+          <div className={styles.help}>
+            <div><h2>원하는 일정이 없으세요?</h2>
+              <p>지역과 날짜를 알려주시면 예약 가능한 일정을 확인해 드립니다.</p></div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/overseas/#quote" className="btn btn-royal">해외 견적</Link>
+              <Link href="/domestic/#quote" className="btn btn-light">국내 견적</Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }
