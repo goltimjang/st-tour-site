@@ -18,12 +18,12 @@ const SHIFTS = ["전체", "2부제", "3부제"] as const;
 
 /** 권역별 한 줄 소개 (일반 고객이 감을 잡도록) */
 const REGION_NOTE: Record<string, string> = {
-  수도권: "서울에서 1~2시간. 당일 라운드와 1박 2일 모두 무난합니다.",
-  강원: "산악 코스와 리조트가 많아 여름 라운드와 가족 여행에 좋습니다.",
-  충청: "전국 어디서나 접근이 좋아 단체 행사가 많이 열립니다.",
-  호남: "겨울에도 비교적 따뜻하고, 남해안 코스 풍경이 좋습니다.",
-  영남: "부산·경남권 해안 코스와 온천 결합 일정이 인기입니다.",
-  제주: "사계절 라운드가 가능하고 항공과 묶어 패키지로 갑니다.",
+  수도권: "서울에서 1~2시간 거리의 코스라면 당일 라운드로 다녀오기 좋습니다.",
+  강원: "산악 코스에서 여름 라운드를 즐기고 가까운 리조트에서 가족과 쉬어 가세요.",
+  충청: "여러 지역에서 출발하는 팀이 모여 라운드하기 좋은 곳입니다.",
+  호남: "겨울 라운드를 계획하신다면 비교적 온화한 남해안 코스를 살펴보세요.",
+  영남: "부산과 경남에서는 해안 코스를 돌고 온천에 들르는 일정도 가능합니다.",
+  제주: "제주 도착 시간과 돌아가는 항공편에 맞춰 첫날과 마지막 날의 코스를 정합니다.",
 };
 
 export default function CourseExplorer() {
@@ -89,8 +89,8 @@ export default function CourseExplorer() {
       <div className="bg-navy text-white p-6 sm:p-8">
         <h3 className="headline text-[22px] sm:text-[26px] mb-1.5">전국 골프장 지도</h3>
         <p className="text-[14px] text-white/70 mb-6">
-          문화체육관광부 등록 {courses.length}개 골프장. 지도에서 지역을 누르면 그 지역 골프장이 아래에 나오고,
-          점을 누르면 어느 골프장인지 바로 보입니다.
+          문화체육관광부에 등록된 골프장 {courses.length}곳을 지도에 표시했습니다.
+          지역을 선택하면 아래에 목록이 뜨고, 지도 위의 점을 누르면 골프장 이름이 보입니다.
         </p>
 
         {/* 권역 버튼: 상단 가로 배치 */}
@@ -192,9 +192,9 @@ export default function CourseExplorer() {
 
         {(shift !== "전체" || noCaddieOnly) && (
           <p className="text-[13px] text-mute bg-paper rounded-lg px-3.5 py-2.5 mb-3 leading-relaxed">
-            부제·캐디 운영은 <b>시즌과 요일에 따라 달라집니다.</b> 여기 표시된 내용은 각 골프장 공식 안내에서 확인한 참고
-            정보이며, 실제 가능 여부는 요청하신 날짜 기준으로 저희가 확인해 견적서에 담아드립니다. 찾는 골프장이 안 보이면
-            요청서에 이름을 적어주세요.
+            골프장 공식 안내를 기준으로 표시했습니다. <b>티타임과 노캐디 이용 여부는 계절과 요일에 따라 달라집니다.</b>
+            원하시는 날짜에 이용할 수 있는지 확인한 뒤 견적서에 안내합니다.
+            목록에 없는 골프장은 견적 요청서에 이름을 적어 주세요.
           </p>
         )}
 
@@ -207,7 +207,7 @@ export default function CourseExplorer() {
 
         {filtered.length === 0 ? (
           <p className="py-10 text-center text-mute text-[15px]">
-            조건에 맞는 골프장을 찾지 못했습니다. 조건을 줄여 보시거나, 견적 요청서에 원하는 곳을 적어주시면 저희가 찾아드립니다.
+            검색 결과가 없습니다. 선택한 조건을 줄이거나 견적 요청서에 골프장 이름을 적어 주세요.
           </p>
         ) : (
           <>
@@ -218,7 +218,7 @@ export default function CourseExplorer() {
                 return (
                   <li key={`${c.name}-${c.sido}-${c.city}`} className="flex items-center justify-between gap-3 py-3.5 border-b border-line">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[15.5px] truncate">{c.name}</p>
+                      <p className="font-semibold text-[15.5px] [overflow-wrap:anywhere]">{c.name}</p>
                       <p className="text-[12.5px] text-mute mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span>{c.sido} {c.city}</span>
                         {c.type && (

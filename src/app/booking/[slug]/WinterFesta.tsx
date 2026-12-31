@@ -15,9 +15,9 @@ export default function WinterFesta() {
             <p className="text-sm font-bold text-[#ae0a2c]">{winter.limit} · 조기 마감 가능</p>
             <h1 className="headline mt-2 text-[clamp(1.5rem,7vw,2.4rem)]">{winter.title}</h1>
             <p className="mt-3 text-base sm:text-lg">
-              둘이서도, 셋이서도 부담 없이 라운드하세요.
+              이번 겨울에는 두 분도 예약할 수 있습니다.
               <br />
-              2인·3인 플레이 시 카트비는 <strong className="whitespace-nowrap">1인 {winter.cart}</strong>
+              2인·3인 카트비는 <strong className="whitespace-nowrap">1인 {winter.cart}</strong>
             </p>
             <dl className="my-5 grid grid-cols-2 divide-x divide-white/30 rounded-xl bg-royal py-4 text-center text-white">
               {[
@@ -47,7 +47,7 @@ export default function WinterFesta() {
             </dl>
             <div className="mt-5 border-t border-royal/20 pt-4">
               <p className="text-[15px]">
-                희망 날짜와 시간대, 인원을 알려주시면 예약 가능한 티타임을 안내해 드립니다.
+                전화로 날짜와 시간대, 인원을 알려주시면 남은 티타임을 확인해 드립니다.
               </p>
               <a
                 href={site.phoneHref}

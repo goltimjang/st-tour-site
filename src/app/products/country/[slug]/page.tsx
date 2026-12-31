@@ -28,7 +28,7 @@ export default async function CountryProducts({params}: {params: Promise<{slug:s
         <div className={styles.help}>
           <div>
             <h2>{c.name} 골프여행 상담</h2>
-            <p>희망 지역과 출발지를 알려주세요. 라운드 횟수와 객실 구성, 카트·캐디 비용과 현지 이동비를 함께 확인해 드립니다.</p>
+            <p>여행지와 출발 공항을 알려주세요. 일정별 라운드 횟수와 객실 유형, 카트비와 캐디피, 현지 교통비를 확인해 드립니다.</p>
           </div>
           <a href={site.phoneHref} className="btn btn-royal">전화로 여행 상담</a>
         </div>

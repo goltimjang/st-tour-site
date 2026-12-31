@@ -47,7 +47,7 @@ export default function HeroQuoteWidget() {
             {kind === "domestic" ? "희망 지역" : "희망 국가"}
           </label>
           <select id="hero-place" value={place} onChange={(e) => { setPlace(e.target.value); setArea(""); }}>
-            <option value="">{kind === "domestic" ? "지역 선택 · 미정" : "국가 선택 · 미정"}</option>
+            <option value="">{kind === "domestic" ? "지역 추천받기" : "여행지 추천받기"}</option>
             {(kind === "domestic" ? REGIONS : destinations.map(d => d.name)).map(r => <option key={r} value={r}>{r}</option>)}
           </select>
         </div>
@@ -69,7 +69,7 @@ export default function HeroQuoteWidget() {
           <label>도착일<input type="date" min={start || today} className="field" value={end} onChange={(e) => setEnd(e.target.value)} /></label>
         </div>}
         <button type="button" onClick={go} disabled={!flexible && !validTravelRange(start, end, today)} className={styles.submit}>
-          무료 견적받기
+          무료 견적 요청하기
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
         </button>
       </div>

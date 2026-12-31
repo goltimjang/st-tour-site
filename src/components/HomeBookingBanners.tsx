@@ -27,7 +27,7 @@ function BookingBanner({ course }: { course: typeof geumgang }) {
           {festa ? `충북 보은 · ${winter.limit}` : "전북 익산 · 할인부킹"}
         </p>
         <h2 className="headline text-2xl lg:text-3xl">
-          {course.name}<br />{festa ? "겨울 골프 페스타" : "내 날짜의 할인 금액은?"}
+          {course.name}<br />{festa ? "겨울 골프 페스타" : "티타임별 할인 요금"}
         </h2>
         {festa ? (
           <div className="mt-3 text-sm leading-relaxed lg:text-base">
@@ -37,11 +37,11 @@ function BookingBanner({ course }: { course: typeof geumgang }) {
           </div>
         ) : (
           <p className="mt-3 text-sm leading-relaxed text-[#304662] lg:text-base">
-            일반 예약보다 부담을 낮출 수 있는 할인 혜택.<br />원하는 날짜와 희망 부를 남겨주세요.
+            라운드 날짜와 시간대를 알려주세요.<br />예약 가능한 티타임과 그린피를 확인해 드립니다.
           </p>
         )}
         <span className={`btn mt-5 text-white max-sm:w-full max-sm:!px-2 ${festa ? "bg-[#ad082b]" : "bg-[#0B3B82]"}`}>
-          {festa ? "행사 자세히 보기" : "가능 여부 · 할인 금액 문의"} <span aria-hidden="true">→</span>
+          {festa ? "행사 자세히 보기" : "티타임과 요금 문의"} <span aria-hidden="true">→</span>
         </span>
       </div>
     </Link>

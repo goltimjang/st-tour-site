@@ -133,7 +133,7 @@ export default function CoursePicker({
           <div className="max-h-[260px] overflow-y-auto rounded-lg bg-white border border-line">
             {list.length === 0 ? (
               <p className="p-4 text-[14px] text-mute text-center">
-                찾는 골프장이 없으면 위 칸에 직접 적어주세요. 저희가 확인해 드립니다.
+                목록에 없는 골프장은 위 입력란에 이름을 적어 주세요.
               </p>
             ) : (
               <ul className="divide-y divide-line">
@@ -162,7 +162,7 @@ export default function CoursePicker({
             )}
           </div>
           <p className="text-[12.5px] text-mute mt-2.5">
-            {q ? "검색 결과" : single ? `${groupList[0]} 골프장` : `${group} 골프장`} · 여러 곳을 담으면 비교 견적으로 보내드립니다.
+            {q ? "검색 결과" : single ? `${groupList[0]} 골프장` : `${group} 골프장`} · 여러 곳을 담으시면 코스별 견적을 비교하실 수 있습니다.
           </p>
         </div>
       )}

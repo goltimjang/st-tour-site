@@ -310,7 +310,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           </p>
         )}
         <p className="text-[17px]">
-          담당자가 여행 조건과 예약 가능 여부를 확인하고 견적서를 작성해 남겨주신 연락처로 보내드립니다.
+          담당자가 요청하신 일정으로 예약이 가능한지 확인한 뒤 남겨 주신 연락처로 견적서를 보내드립니다.
           <br />
           <span className="text-mute">{site.company.hours}</span>
         </p>
@@ -324,7 +324,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           </p>
         </div>
         <p className="mt-5 text-[15px] text-mute">
-          급하시면 지금 바로 연락 주세요. 대표 직통 {site.phone}
+          빠른 상담을 원하시면 대표 직통번호로 전화해 주세요. {site.phone}
         </p>
         <div className="mt-4 flex flex-col sm:flex-row gap-3">
           <a href={site.phoneHref} className="btn btn-royal">전화 상담 {site.phone}</a>
@@ -347,10 +347,10 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
         <p className="text-sm font-bold text-royaldark" aria-live="polite">
           {step === 1 ? "여행 조건" : "연락처와 최종 확인"}
         </p>
-        <h3 className="text-xl font-bold mt-1">{step === 1 ? "원하는 여행 조건을 알려주세요" : "이 조건으로 상담을 요청할까요?"}</h3>
-        <p className="text-sm text-mute mt-2">견적은 무료입니다. 접수만으로 예약이나 결제가 진행되지 않습니다.</p>
+        <h3 className="text-xl font-bold mt-1">{step === 1 ? "여행 일정과 인원을 알려주세요" : "일정과 연락처를 확인해 주세요"}</h3>
+        <p className="text-sm text-mute mt-2">견적은 무료이며, 문의만으로 예약이나 결제가 진행되지 않습니다.</p>
       </div>
-      {draftNotice && step === 1 && <p className="mb-5 text-sm text-mute" role="status">이 페이지에서 작성하던 여행 조건을 불러왔습니다. 내용을 확인해 주세요.</p>}
+      {draftNotice && step === 1 && <p className="mb-5 text-sm text-mute" role="status">작성 중이던 내용을 불러왔습니다. 이어서 작성해 주세요.</p>}
 
       {step === 1 && (
         <div className="space-y-7">
@@ -378,7 +378,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
                   onChange={(e) => { if (e.target.value) selectCountry(e.target.value); }}
                   aria-label="그 외 국가 선택"
                 >
-                  <option value="">그 외 지역…</option>
+                  <option value="">그 외 여행지</option>
                   {destinations.filter((d) => d.tier !== 1).map((d) => (
                     <option key={d.slug} value={d.name}>{d.name}</option>
                   ))}
@@ -395,7 +395,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
 
           <Field label="희망 일정" required>
             <div className="grid grid-cols-2 gap-2 mb-3 max-w-[360px]">
-              <button type="button" className="choice" data-on={dateMode === "date"} aria-pressed={dateMode === "date"} onClick={() => setDateMode("date")}>일정입력</button>
+              <button type="button" className="choice" data-on={dateMode === "date"} aria-pressed={dateMode === "date"} onClick={() => setDateMode("date")}>일정 입력</button>
               <button type="button" className="choice" data-on={dateMode === "flexible"} aria-pressed={dateMode === "flexible"} onClick={() => setDateMode("flexible")}>미정</button>
             </div>
             {dateMode === "date" && <Calendar start={dateStart} end={dateEnd} onChange={(s, e) => { setDateStart(s); setDateEnd(e); }} />}
@@ -418,9 +418,9 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           {dateMode === "flexible" && <Field label="여행 기간">
             <Choices value={duration} set={setDuration} items={Array.from(new Set([...(inquiryProduct?.duration && !inquiryProduct.duration.includes("·") ? [inquiryProduct.duration] : []), ...(isDom ? ["당일", "1박 2일", "2박 3일", "3박 이상", "미정"] : ["2박 3일", "3박 4일", "3박 5일", "4박 이상", "미정"])]))} />
           </Field>}
-          <Field label="1일 라운드">
+          <Field label="하루 라운드 홀 수">
             <Choices value={rounds} set={setRounds} items={["18홀", "36홀", "상담 후 결정"]} />
-            <p className="text-[13px] text-mute mt-2">하루에 몇 홀 도실지 골라주세요. 일정에 맞춰 티타임을 잡아드립니다.</p>
+            <p className="text-[13px] text-mute mt-2">날짜마다 홀 수가 다르면 요청사항에 적어 주세요.</p>
           </Field>
           {isDom ? (
             <Field label="숙박이 필요하신가요?">
@@ -429,7 +429,7 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
           ) : (
             <>
               <Field label="항공 포함 여부">
-                {inquiryProduct ? <p className="text-sm text-mute">항공권은 제외한 현지 일정으로 견적을 안내합니다.</p> : <>
+                {inquiryProduct ? <p className="text-sm text-mute">이 상품의 견적에는 항공권이 포함되지 않습니다.</p> : <>
                 <Choices value={flight} set={setFlight} items={["항공 포함", "항공 불포함 (직접 예약)", "미정"]} /></>}
               </Field>
               <Field label="항공 출발 희망 시간">
@@ -437,9 +437,9 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
                   <label className="min-w-0"><span className="block text-sm font-semibold mb-2">가는 편</span><select aria-label="가는 편 출발 희망 시간" className="field" value={outboundTime} onChange={e => setOutboundTime(e.target.value)}>{FLIGHT_TIMES.map(t => <option key={t}>{t}</option>)}</select></label>
                   <label className="min-w-0"><span className="block text-sm font-semibold mb-2">오는 편</span><select aria-label="오는 편 출발 희망 시간" className="field" value={returnTime} onChange={e => setReturnTime(e.target.value)}>{FLIGHT_TIMES.map(t => <option key={t}>{t}</option>)}</select></label>
                 </div>
-                <p className="text-xs text-mute mt-2 leading-relaxed">각 출발 공항의 현지 시각 기준입니다. 희망 시간이며 항공편은 상담 후 확정합니다.</p>
+                <p className="text-xs text-mute mt-2 leading-relaxed">출발하는 공항의 현지 시각으로 선택해 주세요. 항공편은 상담 후 확정합니다.</p>
               </Field>
-              <Field label="숙박 수준">
+              <Field label="선호 숙소">
                 <Choices value={lodging} set={setLodging} items={["골프텔·실속", "4성급", "5성급·리조트", "풀빌라", "상담 후 결정"]} />
               </Field>
             </>
@@ -455,14 +455,14 @@ export default function QuoteForm({ type, prefillCourse, prefillRegion, prefillC
                 items={pickScope.items}
                 groups={pickScope.groups}
                 scopeLabel={pickScope.label}
-                placeholder="희망 골프장이 있으면 적어주세요. 비워두시면 추천해 드립니다"
+                placeholder="비워 두시면 코스를 추천해 드립니다"
               />
             ) : (
-              <input className="field" value={course} onChange={(e) => setCourse(e.target.value)} aria-label="선호 골프장" placeholder="희망 골프장이 있으면 적어주세요" />
+              <input className="field" value={course} onChange={(e) => setCourse(e.target.value)} aria-label="선호 골프장" placeholder="골프장 이름을 입력해 주세요" />
             )}
           </Field>
           <Field label="요청사항 (선택)">
-            <textarea aria-label="요청사항" className="field min-h-[96px]" value={memo} onChange={(e) => setMemo(e.target.value)} placeholder="예: 조식 포함 희망, 부모님 동반이라 이동이 편했으면 합니다" />
+            <textarea aria-label="요청사항" className="field min-h-[96px]" value={memo} onChange={(e) => setMemo(e.target.value)} placeholder="부모님과 함께 가서 숙소와 골프장이 가까우면 좋겠습니다." />
           </Field>
           </>}
           <NextBtn disabled={!step1Ok} onClick={() => goStep(3)} label="연락처 남기기" />

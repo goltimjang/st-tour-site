@@ -14,7 +14,7 @@ export default function DestinationRegionChoices({ country, value, onChange }: {
   return (
     <fieldset className="min-w-0 rounded-xl border border-line bg-paper p-4">
       <legend className="px-1 text-base font-bold">{country}에서 가고 싶은 지역</legend>
-      <p className="mb-3 text-sm text-mute">한 곳을 선택해 주세요. 아직 미정이어도 괜찮아요.</p>
+      <p className="mb-3 text-sm text-mute">한 곳을 고르거나 지역 추천을 요청하세요.</p>
       <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {regions.map((region) => (
           <button key={region} type="button" className="choice !min-w-0 !px-3 !text-[15px] !whitespace-normal [overflow-wrap:anywhere]"
@@ -24,7 +24,7 @@ export default function DestinationRegionChoices({ country, value, onChange }: {
         ))}
         <button type="button" className="choice col-span-2 !min-w-0 !px-3 !text-[15px] !whitespace-normal"
           data-on={!value} aria-pressed={!value} onClick={() => onChange("")}>
-          지역은 추천받을게요
+          지역 추천받기
         </button>
       </div>
     </fieldset>

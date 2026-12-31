@@ -10,11 +10,11 @@ export const bookingCourses: BookingCourse[] = [{
   logo: "/booking/fourseven/logo.svg", slug: "fourseven-geumgang", name: "포세븐 금강CC", area: "전북 익산",
   address: "전북특별자치도 익산시 웅포면 강변로 130",
   officialUrl: "https://www.fourseven.co.kr/",
-  summary: "금강 곁에서 즐기는 라운드. 원하는 날짜와 시간대의 할인부킹 조건을 확인해보세요.",
+  summary: "금강을 따라 자리한 포세븐 금강CC에는 이스트와 웨스트 두 코스가 있습니다.",
   features: [
-    { title: "EAST · WEST 코스", text: "연못과 소나무, 페어웨이가 이어지는 코스에서 라운드를 준비하세요. 실제 배정 코스는 예약 시 확인합니다." },
-    { title: "클럽하우스", text: "라운드 전후 여유를 나눌 수 있는 공간. 코스와 클럽하우스의 소개 이미지를 함께 살펴보세요." },
-    { title: "레스토랑", text: "식사와 모임을 함께 계획할 수 있습니다. 메뉴, 이용 시간과 식사 포함 여부는 문의 시 확인해드립니다." },
+    { title: "EAST · WEST 코스", text: "연못과 소나무 사이로 페어웨이가 이어집니다. 배정 코스는 예약할 때 확인해 주세요." },
+    { title: "클럽하우스", text: "티오프 전 일행과 만나고 라운드를 마친 뒤 잠시 쉬어 가는 곳입니다." },
+    { title: "레스토랑", text: "라운드 전후로 식사를 계획하신다면 메뉴와 운영 시간, 식사비 포함 여부를 확인해 드립니다." },
   ],
   photos: [
     { src: "/booking/fourseven/1001-morning-course-4k.webp", caption: "아침 햇살이 비치는 코스 · AI 보정 이미지" },
@@ -29,11 +29,11 @@ export const bookingCourses: BookingCourse[] = [{
   slug: "songnisan", name: "속리산CC", area: "충북 보은", bookingMode: "phone",
   address: "충청북도 보은군 탄부면 평각상장로 230",
   officialUrl: "https://www.clublonge.com/Club/songnisan",
-  summary: "구병산 능선과 함께하는 18홀 라운드. 희망 날짜와 인원을 전화로 알려주시면 티타임과 할인 금액을 안내합니다.",
+  summary: "구병산 능선을 바라보며 18홀을 도는 코스입니다. 전화로 날짜와 인원을 알려주시면 티타임과 할인 요금을 안내해 드립니다.",
   features: [
-    { title: "EAST · WEST 18홀", text: "이스트 9홀과 웨스트 9홀로 구성된 코스입니다. 구병산 능선을 배경으로 라운드를 준비하세요." },
-    { title: "클럽하우스·로비", text: "라운드 전후 머무는 클럽하우스와 로비를 사진으로 살펴보세요. 시설 운영과 이용 조건은 예약 시 확인합니다." },
-    { title: "전화로 한 번에 확인", text: "희망 날짜, 시간대, 인원을 알려주세요. 잔여 티타임과 그린피·카트비·캐디피 등 이용 조건을 안내합니다." },
+    { title: "EAST · WEST 18홀", text: "구병산 자락에 이스트 9홀과 웨스트 9홀이 자리합니다." },
+    { title: "클럽하우스·로비", text: "클럽하우스 내부와 로비 전경입니다. 부대시설 운영 시간과 이용 조건은 예약할 때 확인하실 수 있습니다." },
+    { title: "티타임과 이용 요금", text: "전화로 날짜와 시간대, 인원을 알려주시면 남은 티타임과 그린피, 카트비, 캐디피를 확인해 드립니다." },
   ],
   photos: [
     { src: "/booking/songnisan/course-ridge.webp", caption: "속리산CC 산 능선을 배경으로 한 코스 전경" },

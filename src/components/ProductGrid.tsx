@@ -67,7 +67,7 @@ export default function ProductGrid({ products, fixedCountry }: { products: Prod
       </div>
     </div>
     <div className={styles.count}>
-      <p role="status">골프여행 <b>{list.length}</b>개</p>
+      <p role="status">상품 <b>{list.length}</b>개</p>
       <button type="button" onClick={reset} aria-label="검색 조건 초기화">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>초기화
       </button>
@@ -76,8 +76,8 @@ export default function ProductGrid({ products, fixedCountry }: { products: Prod
       </select>
     </div>
     <p className="mb-5 text-sm text-mute">
-      {!fixedCountry || fixedCountry === "일본" ? "사가현 벚꽃 3색 골프투어는 왕복 항공 포함, 그 외 상품은 항공권 별도입니다." : "항공권은 별도입니다. 상품별 포함 내역을 확인해 주세요."}
+      {!fixedCountry || fixedCountry === "일본" ? "사가현 벚꽃 3색 골프투어에는 왕복 항공권이 포함됩니다. 그 외 상품은 항공권이 별도입니다." : "항공권은 별도입니다. 상품별 포함 내역을 확인해 주세요."}
     </p>
-    {list.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">{list.map(p => <ProductCard key={p.slug} product={p} />)}</div> : <div className="rounded-2xl bg-white border border-line p-8 text-center"><h2 className="font-bold text-xl">조건에 맞는 상품이 없습니다</h2><p className="text-mute mt-2">검색어를 줄이거나 다른 지역을 선택해보세요.</p><div className="mt-4 flex flex-wrap justify-center gap-3"><button className="btn btn-light" onClick={reset}>전체 상품 다시 보기</button><Link className="btn btn-royal" href={`/overseas/?${new URLSearchParams({ country: country === "전체" ? "추천 받고 싶어요" : country, flexible: "1" }).toString()}#quote`}>원하는 조건으로 견적받기</Link></div></div>}
+    {list.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">{list.map(p => <ProductCard key={p.slug} product={p} />)}</div> : <div className="rounded-2xl bg-white border border-line p-8 text-center"><h2 className="font-bold text-xl">조건에 맞는 상품이 없습니다</h2><p className="text-mute mt-2">골프장 이름의 일부만 입력하거나 지역을 ‘전체’로 바꿔 보세요.</p><div className="mt-4 flex flex-wrap justify-center gap-3"><button className="btn btn-light" onClick={reset}>전체 상품 다시 보기</button><Link className="btn btn-royal" href={`/overseas/?${new URLSearchParams({ country: country === "전체" ? "추천 받고 싶어요" : country, flexible: "1" }).toString()}#quote`}>맞춤 견적 요청하기</Link></div></div>}
   </>;
 }

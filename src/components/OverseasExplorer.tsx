@@ -62,7 +62,7 @@ export default function OverseasExplorer() {
       <div className="text-white bg-royal p-6 sm:p-8">
         <h3 className="headline text-[22px] sm:text-[26px] mb-1.5">해외 골프장 지도</h3>
         <p className="text-[14px] text-white/70 mb-6">
-          국가를 고르면 그 나라 지도에 골프장이 표시됩니다. 지도의 점을 누르면 어떤 코스인지 바로 볼 수 있습니다.
+          여행지를 선택해 지역별 코스를 살펴보세요. 골프장 이름으로 검색하면 모든 여행지에서 찾아드립니다.
         </p>
 
         {/* 국가 선택 */}
@@ -125,13 +125,13 @@ export default function OverseasExplorer() {
           <div className="mx-auto w-full max-w-[560px]">
             <WorldMap country={country} meta={meta} courses={inCountry} area={area} onArea={setArea} picked={picked} />
             <p className="text-center text-[12.5px] text-white/60 mt-3">
-              지도에서 지역이나 골프장 점을 눌러보세요.
+              지도 위의 점을 누르면 골프장 이름이 보입니다.
             </p>
           </div>
         ) : (
           <div className="mx-auto w-full max-w-[560px] rounded-xl bg-white/10 p-6">
             <p className="text-[14.5px] text-white/85 leading-relaxed mb-4">
-              {meta.name}{hasBatchim(meta.name) ? "은" : "는"} 지역이 멀리 떨어져 있어 지역별 목록으로 보여드립니다.
+              {meta.name}{hasBatchim(meta.name) ? "은" : "는"} 골프장을 지역별로 나누어 소개합니다.
             </p>
             <ul className="space-y-2.5">
               {areas
@@ -162,7 +162,7 @@ export default function OverseasExplorer() {
           className="field !min-h-[42px] !py-1 text-[15px] mb-4"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="골프장 이름으로 전체 국가에서 찾기"
+          placeholder="전체 여행지에서 골프장 검색"
           aria-label="해외 골프장 검색"
         />
 
@@ -173,7 +173,7 @@ export default function OverseasExplorer() {
 
         {listed.length === 0 ? (
           <p className="py-8 text-center text-mute text-[15px]">
-            찾는 골프장이 없나요? 견적 요청서에 이름을 적어주시면 현지 네트워크로 확인해 드립니다.
+            검색 결과가 없습니다. 견적 요청서에 골프장 이름을 적어 주시면 현지에 확인해 드립니다.
           </p>
         ) : (
           <ul className="grid md:grid-cols-2 gap-x-8 border-t border-line">

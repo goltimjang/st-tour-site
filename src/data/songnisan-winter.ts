@@ -19,16 +19,16 @@ const fees = `주중 ${winter.weekday} · 주말 ${winter.weekend}`;
 export const winterSummary = `${winter.period}, ${winter.limit}. 그린피 ${fees}. 2인·3인 플레이 시 카트비는 1인 ${winter.cart}입니다.`;
 export const winterFaqs = [
   [
-    "두 명이나 세 명도 예약할 수 있나요?",
-    `네. 2인과 3인 모두 플레이할 수 있고 카트비는 1인 ${winter.cart}입니다. 그린피는 별도입니다.`,
+    "두세 명도 예약할 수 있나요?",
+    `네. 두 분이 오셔도, 세 분이 오셔도 카트비는 1인당 ${winter.cart}입니다. 그린피는 별도입니다.`,
   ],
-  ["어떤 팀이 노캐디로 이용할 수 있나요?", winter.noCaddie],
+  ["노캐디로 라운드하려면 어떤 조건이 있나요?", winter.noCaddie],
   [
     "예약금은 그린피와 별도로 내나요?",
     `아니요. 예약할 때 그린피 중 1인당 ${winter.deposit}을 미리 입금하시면 됩니다.`,
   ],
   [
     "특가로 예약하려면 어떻게 해야 하나요?",
-    `전화로 희망 날짜와 시간대, 인원을 알려주세요. ${winter.period} 중 ${winter.teeTimes}에 적용되며 200팀이 모두 예약하면 조기 마감됩니다. 담당자에게 잔여 티타임과 최종 예약 확정 여부를 확인해 주세요.`,
+    `전화로 날짜와 시간대, 인원을 알려주세요. 행사 기간(${winter.period}) 중 ${winter.teeTimes}에 특가가 적용됩니다. 선착순 200팀이 차면 조기 마감되니 남은 티타임과 예약 확정 여부를 담당자에게 확인해 주세요.`,
   ],
 ];
