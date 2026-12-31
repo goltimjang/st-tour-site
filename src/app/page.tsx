@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import styles from "./home.module.css";
 import { site } from "@/data/site";
 import { faqs } from "@/data/faq";
 import { catalogCountries } from "@/data/catalog";
@@ -50,52 +50,92 @@ const homeCountries = [...homeCountryOrder].flatMap(slug => {
 
 export default function Home() {
   return <>
+    <link rel="preload" as="image" href="/brand/japan-mobile.webp" media="(max-width: 699px)" />
+    <link rel="preload" as="image" href="/brand/japan-wide.webp" media="(min-width: 700px)" />
     <HomePromotionPopup />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd("에스티골프투어 | 국내·해외 골프투어 견적 전문", "/", site.positioning)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
-    <section className="relative bg-navy overflow-hidden">
-      <Image src="/images/hero.jpg" alt="바다와 페어웨이가 어우러진 골프장" fill priority sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-linear-to-r from-navydeep/90 via-navy/65 to-navydeep/50 lg:to-navy/5" />
-      <div className="relative mx-auto max-w-6xl px-5 py-9 sm:py-16 grid lg:grid-cols-[1.1fr_1fr] gap-7 lg:gap-14 items-center">
-        <div className="text-white">
-          <h1 className="font-bold tracking-[-.04em] text-[clamp(25px,7.3vw,36px)] sm:text-[44px] lg:text-[clamp(36px,3.6vw,50px)] leading-[1.25] mb-5">가고 싶은 나라와 골프장,<br />나만의 골프여행을 함께.</h1>
-          <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-6">국내 500여 곳, 해외 {site.stats.countries}개국 골프장에서<br />나에게 맞는 코스와 일정을 찾아보세요.</p>
-          <div className="flex flex-wrap items-center gap-3 max-sm:[&>a]:w-full">
-            <Link href={sagaSakura.path} className="btn bg-white text-royal">사가현 벚꽃투어 보기</Link>
-            <Link href="/products/" className="btn border border-white/60 text-white">전체 골프여행 보기</Link>
+    <div className={styles.home}>
+      <section aria-labelledby="home-title">
+        <div className={styles.hero}>
+          <picture>
+            <source media="(max-width: 699px)" srcSet="/brand/japan-mobile.webp" />
+            <img src="/brand/japan-wide.webp" width="2042" height="770" fetchPriority="high"
+              alt="후지산과 벚꽃을 배경으로 한 일본 골프여행 소개용 연출 이미지" />
+          </picture>
+          <div className={styles.wrap}>
+            <h1 id="home-title">다음 골프여행은<br />어디로 떠나세요?</h1>
+            <p>국내 500곳, 해외 1,000곳의 골프장을 한곳에서.</p>
           </div>
         </div>
-        <HeroQuoteWidget />
+        <div className={styles.wrap}><HeroQuoteWidget /></div>
+      </section>
+
+      <section className={styles.wrap + " " + styles.places}>
+        <div className={styles.heading}>
+          <h2>나라별 골프여행</h2>
+          <Link href="/products/">전체 상품 보기 <span aria-hidden="true">↗</span></Link>
+        </div>
+        <CountryCarousel countries={homeCountries} featuredSlug="japan" />
+      </section>
+
+      <div className={styles.tours}>
+        <div className={styles.wrap}>
+          {countryRows.map(row => <section key={row.slug} className={styles.shelf} aria-labelledby={`tour-${row.slug}`}>
+            <div className={styles.heading}>
+              <h2 id={`tour-${row.slug}`}>{row.name} 골프투어</h2>
+              <Link href={`/products/country/${row.slug}/`}>{row.name} 전체 보기 <span aria-hidden="true">↗</span></Link>
+              <p>{row.description}</p>
+            </div>
+            <CountryProductCarousel label={`${row.name} 골프투어`}>
+              {row.festival && <FestivalProductCard />}
+              {row.items.map(p => <ProductCard key={p.slug} product={p} />)}
+            </CountryProductCarousel>
+            {row.festival && <p className="text-sm text-mute mt-3">로얄CC 페스티벌은 종료된 행사입니다. 일반 상품은 항공 제외 기준이며 최종 조건은 각 상품의 견적에서 확인해 주세요.</p>}
+          </section>)}
+        </div>
       </div>
-    </section>
 
-    <section className="mx-auto max-w-6xl px-5 py-6 sm:py-9">
-      <div className="flex justify-between items-end gap-4 mb-5"><div><p className="eyebrow text-golddeep mb-1">골프여행, 어디로 갈까요?</p><h2 className="headline text-2xl sm:text-3xl">나라별로 골라보세요</h2></div><Link href="/products/" className="text-sm font-semibold text-mute py-2 shrink-0">전체 상품 →</Link></div>
-      <CountryCarousel countries={homeCountries} featuredSlug="japan" />
-    </section>
+      <div className={styles.booking}>
+        <div className={styles.wrap + " " + styles.heading}>
+          <h2>국내 할인부킹</h2>
+          <Link href="/booking/">골프장 보기 <span aria-hidden="true">↗</span></Link>
+        </div>
+        <HomeBookingBanners />
+        <nav className={styles.wrap + " " + styles.themes} aria-label="다른 조건으로 골프여행 찾기">
+          <Link href="/products/?theme=파크골프"><strong>파크골프 여행</strong>태국·일본·베트남 상품 보기</Link>
+          <Link href="/products/"><strong>출발지별 골프여행</strong>부산·대구·청주 등 출발지 비교</Link>
+        </nav>
+      </div>
 
-    <div className="home-country-tours mx-auto max-w-6xl px-5 pt-4 pb-10 sm:pb-14">
-      {countryRows.map(row => <section key={row.slug} className="home-country-row" aria-labelledby={`tour-${row.slug}`}>
-        <div className="home-country-heading"><div><h2 id={`tour-${row.slug}`} className="headline text-2xl sm:text-3xl">{row.name} 골프투어</h2><p className="text-sm sm:text-base text-mute mt-2">{row.description}</p></div><Link href={`/products/country/${row.slug}/`} className="home-country-more">{row.name} 전체 보기 <span aria-hidden="true">↗</span></Link></div>
-        <CountryProductCarousel label={`${row.name} 골프투어`}>
-          {row.festival && <FestivalProductCard />}
-          {row.items.map(p => <ProductCard key={p.slug} product={p} />)}
-        </CountryProductCarousel>
-        {row.festival && <p className="text-xs text-mute mt-3 leading-relaxed">로얄CC 페스티벌은 종료된 행사입니다. 일반 상품은 항공 제외 기준이며 최종 조건은 각 상품의 견적에서 확인해주세요.</p>}
-      </section>)}
+      <section className={styles.guide}>
+        <div className={styles.wrap}>
+          <h2>견적부터 예약까지</h2>
+          <ol>{[
+            ["여행 조건 선택", "지역과 인원, 희망 일정을 알려주세요. 일정이 정해지지 않아도 상담할 수 있습니다."],
+            ["맞춤 견적 확인", "항공과 숙박, 라운드 비용을 확인하고 원하시는 대로 일정을 조정합니다."],
+            ["예약 진행", "티타임과 항공편, 숙소의 예약 가능 여부를 확인하고 총금액과 취소 조건을 안내합니다."],
+          ].map(([title, desc]) => <li key={title}><h3>{title}</h3><p>{desc}</p></li>)}</ol>
+          <a href="#quick-quote" className="btn bg-white text-royal">맞춤 견적 시작하기</a>
+        </div>
+      </section>
+
+      <section id="event-photos" className={styles.events}>
+        <div className={styles.wrap + " " + styles.heading}>
+          <h2>함께한 라운드</h2>
+          <Link href="/about/">회사소개 <span aria-hidden="true">↗</span></Link>
+          <p>에스티골프투어가 진행한 골프대회와 클럽 페스티벌 현장입니다.</p>
+        </div>
+        <EventGallery />
+        <div className={styles.wrap}><a href={site.bandUrl} target="_blank" rel="noopener noreferrer" className={styles.band}>밴드에서 소식 보기 ↗</a></div>
+      </section>
+
+      <section className={styles.wrap + " " + styles.faq}>
+        <div><h2>자주 묻는 질문</h2><Link href="/faq/">전체 질문 보기 ↗</Link></div>
+        <div>{homeFaqs.map(f => <details key={f.q}>
+          <summary>{f.q}</summary><p>{f.a}</p>
+        </details>)}</div>
+      </section>
     </div>
-
-    <HomeBookingBanners />
-
-    <section className="mx-auto max-w-6xl px-5 pb-12"><div className="grid sm:grid-cols-2 gap-4"><Link href="/products/?theme=파크골프" className="rounded-2xl bg-[#EDF3FB] p-6 sm:p-8"><p className="text-xs font-bold text-golddeep mb-2">조금 다른 라운드의 즐거움</p><h2 className="font-bold text-2xl text-navy">파크골프 여행</h2><p className="text-sm text-mute mt-2">태국·일본·베트남 상품 살펴보기 →</p></Link><Link href="/products/" className="rounded-2xl bg-[#fff1f0] p-6 sm:p-8"><p className="text-xs font-bold text-royaldark mb-2">우리 지역에서 더 가깝게</p><h2 className="font-bold text-2xl text-navy">출발지로 찾는 골프여행</h2><p className="text-sm text-mute mt-2">부산·대구·청주 등 출발 조건으로 비교 →</p></Link></div></section>
-
-    <section className="bg-white border-y border-line"><div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-      <h2 className="headline text-2xl sm:text-3xl mb-7">복잡한 준비, 함께 정리해요</h2>
-      <ol className="grid md:grid-cols-3 gap-5">{[["여행 조건 알려주기", "지역·대략적인 일정·인원을 알려주세요. 아직 미정인 항목은 상담하며 정할 수 있습니다."], ["견적과 포함사항 확인", "항공·숙박·라운드와 별도 비용을 확인하고 원하는 조건을 조정합니다."], ["가능 여부 확인 후 예약", "티타임과 항공·숙소, 총금액과 변경·취소 조건을 확인한 뒤 예약을 진행합니다."]].map(([title, desc], i) => <li key={title} className="rounded-2xl bg-paper p-6"><p className="text-golddeep font-bold mb-2">0{i + 1}</p><h3 className="font-bold text-lg mb-2">{title}</h3><p className="text-mute text-[15px]">{desc}</p></li>)}</ol>
-    </div></section>
-
-    <section id="event-photos" className="scroll-mt-24 py-12 sm:py-16 overflow-hidden"><div className="mx-auto max-w-6xl px-5 mb-6"><p className="eyebrow text-golddeep mb-2">실제 행사 현장</p><h2 className="headline text-2xl sm:text-3xl mb-3">사진으로 보는 에스티골프투어</h2><p className="text-mute">직접 진행한 골프대회와 클럽 페스티벌 현장입니다. 사진을 누르면 크게 보실 수 있습니다.</p></div><EventGallery /><div className="mx-auto max-w-6xl px-5 mt-6 flex flex-wrap gap-4"><Link href="/about/" className="btn btn-light">ST그룹과 에스티골프투어 소개</Link><a href={site.bandUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">밴드에서 소식 보기</a></div></section>
-
-    <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16"><h2 className="headline text-2xl sm:text-3xl mb-6">견적을 요청하기 전에 궁금한 점</h2><div className="space-y-3">{homeFaqs.map((f) => <details key={f.q} className="rounded-xl border border-line bg-white p-5"><summary className="font-bold cursor-pointer text-[17px]">{f.q}</summary><p className="text-mute mt-3">{f.a}</p></details>)}</div><Link href="/faq/" className="inline-block mt-5 font-bold text-royaldark underline">전체 질문 보기</Link><p className="mt-6 text-sm text-mute">작성·운영: {site.name} · 정보 업데이트: {site.contentUpdated}</p></section>
   </>;
 }

@@ -23,12 +23,12 @@ export default function CountryCarousel({ countries, featuredSlug }: { countries
   return <div className="country-carousel relative">
     <div ref={rail} className="country-rail no-scrollbar" role="region" aria-label="나라별 골프여행" tabIndex={0} onKeyDown={e => { if (e.target !== e.currentTarget) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); move(e.key === "ArrowRight" ? 1 : -1); } }}>
       {countries.map(country => (
-        <Link key={country.slug} href={`/products/country/${country.slug}/`} className={`group min-w-0 text-center snap-start rounded-2xl ${country.slug === featuredSlug ? "bg-[#f9e8ee] pb-2 text-[#6d1837]" : ""}`}>
-          <div className="relative aspect-[5/4] rounded-2xl overflow-hidden bg-white">
-            <Image src={country.image} alt={`${country.name} 지역 소개용 AI 이미지, 실제 상품 시설 아님`} fill sizes="(max-width: 639px) 38vw, (max-width: 1023px) 25vw, 180px" className="object-cover motion-safe:group-hover:scale-105 transition-transform" />
+        <Link key={country.slug} href={`/products/country/${country.slug}/`} className="group min-w-0 snap-start" data-featured={country.slug === featuredSlug}>
+          <div className="relative aspect-[5/6] overflow-hidden bg-white">
+            <Image src={country.image} alt={`${country.name} 지역 소개용 AI 이미지, 실제 상품 시설 아님`} fill sizes="(max-width: 639px) 38vw, (max-width: 1023px) 25vw, 220px" className="object-cover motion-safe:group-hover:scale-105 transition-transform" />
           </div>
-          <h3 className="font-bold mt-3 text-[15px] sm:text-lg">{country.name}</h3>
-          <p className="text-xs text-mute">{country.count}개 상품</p>
+          <h3 className="font-bold">{country.name}</h3>
+          <p className="text-sm">{country.count}개 상품</p>
         </Link>
       ))}
     </div>

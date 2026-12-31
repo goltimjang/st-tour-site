@@ -45,7 +45,7 @@ export default function AboutPage() {
       </div>
     </nav>
     <section id="greeting" className={styles.wrap + " " + styles.greeting}>
-      <Image src="/brand/profile.webp" alt={`에스티골프투어 ${c.ceo} 대표`} width={1200} height={1500} />
+      <Image src="/brand/portrait.jpg" alt={`에스티골프투어 ${c.ceo} 대표`} width={1122} height={1402} />
       <div>
         <h2>함께 떠나는 분들의<br />하루를 먼저 생각합니다.</h2>
         <p>안녕하세요. 에스티골프투어 대표 {c.ceo}입니다.</p>
