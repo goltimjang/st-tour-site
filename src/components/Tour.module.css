@@ -87,8 +87,8 @@
 .switcher a[aria-current] { box-shadow: inset 0 -4px var(--color-flame) }
 .switcher a[aria-current], .switcher a:hover, .switcher a:last-child { color: var(--color-royal) }
 .switcher a:last-child { margin-left: auto }
-.columns, .lead { display: grid; grid-template-columns: minmax(0,1.38fr) minmax(0,1fr); gap: clamp(24px,3vw,44px); align-items: start; padding-block: 36px 64px }
-.columns > *, .lead > * { min-width: 0 }
+.columns { display: grid; grid-template-columns: minmax(0,1.38fr) minmax(0,1fr); gap: clamp(24px,3vw,44px); align-items: start; padding-block: 36px 64px }
+.columns > * { min-width: 0 }
 .page :global(.quote-form) { border-radius: 8px }
 .page :global(.choice[data-on="true"]) { background: var(--color-royal); color: white; border-color: var(--color-royal) }
 .landing .columns { gap: var(--block); padding-block: var(--block) var(--space) }
@@ -149,9 +149,6 @@
 .months a:hover { background: #edf5ff; color: var(--color-royal) }
 .months a[aria-current] { background: var(--color-royal); color: white; gap: 2px }
 .months a span { white-space: nowrap }
-.page.wrap { background: white }
-.lead { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); padding-block: 8px 48px }
-.price { background: #edf5ff; padding: 22px; border-radius: var(--edge); margin-top: 22px }
 
 /* Tee times */
 .clubs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--block) }
@@ -170,7 +167,7 @@
 .note { margin-top: var(--block) }
 
 @media (max-width: 959px) {
-  .columns, .lead { grid-template-columns: minmax(0,1fr); padding-block: 24px 40px }
+  .columns { grid-template-columns: minmax(0,1fr); padding-block: 24px 40px }
   .hero::before { background: linear-gradient(95deg,#edf5ff 30%,#edf5ffed 46%,#edf5ff00 78%) }
   .hero p { max-width: 53% }
   .options label { padding-inline: 14px }
@@ -221,7 +218,6 @@
   .coursePhoto { aspect-ratio: 1.8 }
   .actions { gap: 6px; padding-top: 20px }
   .actions a:global(.btn) { padding-inline: 2px; font-size: clamp(14px,4.1vw,16px) }
-  .lead { padding-top: 4px }
 }
 @media (max-width: 374px) {
   .count p { font-size: 17px }

@@ -1,4 +1,4 @@
-/* Shared by the company story, home and tour listings. */
+/* Shared by the company story, home, tour listings and product details. */
 .scale {
   --space: clamp(44px, 5.5vw, 72px);
   --block: clamp(24px, 2.5vw, 32px);

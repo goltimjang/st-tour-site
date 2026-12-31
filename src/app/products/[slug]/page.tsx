@@ -1,4 +1,6 @@
-import styles from "@/components/Tour.module.css";
+import styles from "@/components/ProductDetail.module.css";
+import type { CSSProperties } from "react";
+import photoCatalog from "../../../../data/imports/hanatour-photo-curation-2026-09-30.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,6 +58,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   if (slug === sagaSakura.slug) return <SagaSakuraPage />;
 
+  const [trip, stay] = p.title.split(/ · (.*)/);
+  // Keep a stable gallery frame when switching photos, based on the verified cover.
+  const cover = photoCatalog[slug as keyof typeof photoCatalog]?.photos[0];
+  const ratio = cover?.path === p.thumb ? cover.sourceWidth / cover.sourceHeight : 1.5;
   const others = publishedProducts.filter((x) => x.slug !== slug && x.country === p.country).slice(0, 3);
 
   const crumbLd = breadcrumbLd([
@@ -86,22 +92,62 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return <>
     {[crumbLd,pageLd,productLd].map((ld,i)=><script key={i} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}} />)}
-    <div className={styles.page + " " + styles.wrap + " pt-6 pb-14"}>
-      <nav aria-label="현재 위치" className="text-sm text-mute mb-5"><Link href="/products/">해외 골프상품</Link><span className="mx-2">/</span><Link href={countryHref(p.country)}>{p.country}</Link></nav>
-      <section className={styles.lead}>
-        <ProductGallery product={p} priority />
-        <div><p className="text-sm font-semibold text-royaldark mb-2">{p.country} · {p.area || "하노이·닌빈"} · {p.theme || "골프투어"}</p><h1 className="headline text-[26px] sm:text-[34px] leading-snug text-navy">{p.title}</h1><p className="mt-4 leading-relaxed text-mute break-keep">{p.summary}</p>
-          <div className={styles.price}><p className="text-sm text-mute">{p.priceFrom ? "1인 참고가" : "현지 일정 기준"} · {transportLabel(p)}</p><p className="text-3xl font-bold text-royaldark mt-1">{p.price}</p><p className="text-sm text-mute mt-2">{p.priceFrom ? `${p.priceCheckedAt} 기준이며 출발일에 따라 달라질 수 있습니다.` : "출발일과 인원에 맞춰 여행 경비를 안내해 드립니다."}</p></div>
-          {p.scheduleNotice && <p className="mt-4 rounded-xl bg-blue-50 p-4 text-sm leading-relaxed">{p.scheduleNotice}</p>}
-          {p.quoteNotice && <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-relaxed"><strong className="block mb-1">항공권 예약 전 확인해 주세요</strong>{p.quoteNotice}</p>}
-          <div className="flex flex-col sm:flex-row gap-3 mt-5"><a href="#quote" className="btn btn-royal flex-1">무료 견적 요청</a><a href={site.phoneHref} className="btn btn-light">전화 상담</a></div><p className="mt-3 text-sm text-mute">출발일을 아직 정하지 않으셨다면 ‘미정’을 선택해 주세요.</p><ProductActions slug={p.slug} title={p.title}/>
+    <article className={styles.page} style={{ "--photo-ratio": ratio } as CSSProperties}>
+      <div className={styles.cover}>
+        <div className={styles.wrap}>
+          <nav aria-label="현재 위치" className={styles.crumb}>
+            <Link href="/products/">해외 골프상품</Link><span aria-hidden="true">/</span>
+            <Link href={countryHref(p.country)}>{p.country}</Link>
+          </nav>
+          <section className={styles.lead}>
+            <header className={styles.heading}>
+              <p>{p.country} · {p.area || "하노이·닌빈"} · {p.theme || "골프투어"}</p>
+              <h1>{trip}{stay && <><span className="sr-only"> · </span><span className="block">{stay}</span></>}</h1>
+            </header>
+            <div className={styles.photos}><ProductGallery product={p} priority /></div>
+            <div className={styles.intro}>
+              <p>{p.summary}</p>
+              <div className={styles.price}>
+                <p>{p.priceFrom ? "1인 참고가" : "현지 일정 기준"} · {transportLabel(p)}</p>
+                <strong>{p.price}</strong>
+                <p>{p.priceFrom ? `${p.priceCheckedAt} 기준이며 출발일에 따라 달라질 수 있습니다.` : "출발일과 인원에 맞춰 여행 경비를 안내해 드립니다."}</p>
+              </div>
+              {p.scheduleNotice && <p className={styles.notice}>{p.scheduleNotice}</p>}
+              {p.quoteNotice && <p className={styles.warning}><strong className="block mb-1">항공권 예약 전 확인해 주세요</strong>{p.quoteNotice}</p>}
+              <div className={styles.contact}>
+                <a href="#quote" className="btn btn-royal">무료 견적 요청</a>
+                <a href={site.phoneHref} className="btn btn-light">전화 상담</a>
+              </div>
+              <p className={styles.hint}>출발일을 아직 정하지 않으셨다면 ‘미정’을 선택해 주세요.</p>
+              <ProductActions slug={p.slug} title={p.title} />
+            </div>
+          </section>
         </div>
-      </section>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] gap-6 items-start">
-        <div className="min-w-0"><ProductDetails product={p}/><p className="text-xs text-mute mt-4 px-1">{p.provider ? "상품 자료 제공 하나투어 · 상담 및 견적 에스티골프투어" : "에스티골프투어 상품 안내"}<br/>상품 정보 확인일 {p.detailCheckedAt || p.updatedAt || p.postedAt}</p></div>
-        <section id="quote" className="min-w-0 lg:sticky lg:top-24"><h2 className="font-bold text-xl mb-3">여행 견적 문의</h2><QuoteForm type="overseas" inquiryProduct={{id:p.slug,title:p.title,country:p.country,area:p.area||"하노이·닌빈",duration:p.duration,notice:[p.quoteNotice,p.scheduleNotice].filter(Boolean).join(" ")}} /></section>
       </div>
-      {others.length>0 && <section className="mt-14"><h2 className="headline text-2xl mb-5">{p.country}의 다른 골프여행</h2><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{others.map(o=><ProductCard key={o.slug} product={o}/>)}</div></section>}
-    </div>
+      <div className={styles.wrap}>
+        <div className={styles.body}>
+          <div>
+            <ProductDetails product={p} />
+            <p className={styles.source}>
+              {p.provider ? "상품 자료 제공 하나투어 · 상담 및 견적 에스티골프투어" : "에스티골프투어 상품 안내"}
+              <br/>상품 정보 확인일 {p.detailCheckedAt || p.updatedAt || p.postedAt}
+            </p>
+          </div>
+          <section id="quote" className={styles.quote} aria-labelledby="quote-heading">
+            <h2 id="quote-heading" className="sr-only">여행 견적 문의</h2>
+            <QuoteForm type="overseas" inquiryProduct={{
+              id: p.slug, title: p.title, country: p.country, area: p.area || "하노이·닌빈",
+              duration: p.duration, notice: [p.quoteNotice, p.scheduleNotice].filter(Boolean).join(" "),
+            }} />
+          </section>
+        </div>
+        {others.length > 0 && <section className={styles.related}>
+          <h2>{p.country}의 다른 골프여행</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {others.map(o => <ProductCard key={o.slug} product={o}/>)}
+          </div>
+        </section>}
+      </div>
+    </article>
   </>;
 }

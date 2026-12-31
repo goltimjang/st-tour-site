@@ -19,10 +19,10 @@ export default function ProductActions({ slug, title, showSavedLink = true }: { 
     catch (e) { if (!(e instanceof DOMException && e.name === "AbortError")) await copy(); }
   }
   return <div className="mt-5 border-t border-line pt-4">
-    <div className="flex flex-wrap gap-2">
-      <button type="button" className="choice !min-h-11 !px-4" disabled={!ready} aria-pressed={ids.includes(slug)} onClick={() => toggle(slug)}>{ids.includes(slug) ? "저장됨 · 해제" : "상품 저장"}</button>
-      <button type="button" className="choice !min-h-11 !px-4" onClick={copy}>링크 복사</button>
-      <button type="button" className="choice !min-h-11 !px-4" onClick={share}>동행자와 공유</button>
+    <div className="grid grid-cols-[1fr_1fr_1.2fr] gap-1.5 sm:gap-2">
+      <button type="button" className="choice !min-h-11 !px-0 !text-[clamp(13px,3.7vw,15px)]" disabled={!ready} aria-pressed={ids.includes(slug)} onClick={() => toggle(slug)}>{ids.includes(slug) ? "저장됨 · 해제" : "상품 저장"}</button>
+      <button type="button" className="choice !min-h-11 !px-0 !text-[clamp(13px,3.7vw,15px)]" onClick={copy}>링크 복사</button>
+      <button type="button" className="choice !min-h-11 !px-0 !text-[clamp(13px,3.7vw,15px)]" onClick={share}>동행자와 공유</button>
     </div>
     <p role="status" className="text-sm text-mute mt-2">{error || message}</p>
     {fallback && <input aria-label="공유할 상품 링크" className="field mt-2" value={url} readOnly onFocus={(e) => e.target.select()} />}

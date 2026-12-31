@@ -1,0 +1,184 @@
+.page {
+  composes: scale from "../app/scale.module.css";
+  --pad: clamp(16px, 3.8vw, 32px);
+  --muted: #425675;
+  --edge: 6px 38px 6px 6px;
+  --shadow: 0 10px 36px #082d6412;
+  background: #f4f7fc;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.wrap { max-width: 1152px; margin-inline: auto; padding-inline: 20px }
+.cover { background: white; padding-bottom: var(--space) }
+.crumb { display: flex; align-items: center; gap: 10px; padding-block: 10px; color: var(--muted); font-size: 14px }
+.crumb a { padding-block: 10px }
+.crumb a:hover { text-decoration: underline }
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "photos title" "photos intro";
+  gap: var(--paragraph) clamp(28px,3vw,44px);
+  align-items: start;
+}
+.heading { grid-area: title }
+.photos { grid-area: photos }
+.intro { grid-area: intro }
+.heading p { font-size: 15px; font-weight: 650; color: var(--muted); margin-bottom: 8px }
+.heading h1, .related h2, .panel h2, .quote :global(.quote-form) h3 {
+  font: 700 var(--title)/1.3 var(--display);
+  color: var(--color-royal);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.intro > p:first-child, .panel, .ask {
+  font-size: var(--copy);
+  line-height: 1.75;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.intro > p:first-child { color: #344968 }
+.price {
+  margin-top: var(--block);
+  padding: 18px 24px;
+  color: var(--muted);
+  font-size: 15px;
+  background: #edf5ff;
+  border-radius: var(--edge);
+  text-wrap: pretty;
+}
+.price strong {
+  display: block;
+  font: 700 clamp(24px,2.3vw,32px)/1.35 var(--display);
+  letter-spacing: -.035em;
+  margin-block: 4px 6px;
+  color: var(--color-royaldark);
+}
+.notice, .warning { margin-top: var(--paragraph); border-left: 3px solid #92b4da; padding: 4px 0 4px 16px; font-size: 15px }
+.warning { border-color: #e6ac48 }
+.contact { display: grid; grid-template-columns: 1.65fr 1fr; gap: 10px; margin-top: var(--block) }
+.contact a:global(.btn) { padding-inline: 4px; font-size: 17px }
+.hint, .source { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.65; text-wrap: pretty }
+.source { margin-top: var(--paragraph) }
+
+/* Keep facility photos at their native ratio, including smaller originals. */
+.frame { position: relative; aspect-ratio: clamp(1.3, var(--photo-ratio), 1.9); overflow: hidden; border-radius: var(--edge); background: #eff3f8 }
+.caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; color: var(--muted); font-size: 14px; line-height: 1.5 }
+.caption p { padding-block: 9px }
+.pause { flex: none; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 650; color: var(--color-royal) }
+.pause:hover { text-decoration: underline }
+.thumbs { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px }
+.thumbs button { aspect-ratio: 4/3; cursor: pointer }
+.thumbs button[aria-pressed="true"] { outline: 2px solid white; outline-offset: -4px }
+
+/* The itinerary and the inquiry form start on the same baseline. */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 390px;
+  align-items: start;
+  gap: var(--block);
+  padding-block: var(--space);
+}
+.body > * { min-width: 0 }
+.body > div:first-child { container: itinerary / inline-size }
+.details, .quote :global(.quote-form) { background: white; border: none; box-shadow: var(--shadow); border-radius: var(--edge) }
+.quote { position: sticky; top: 96px }
+.quote :global(.quote-form) { padding: 24px }
+.quote :global(.quote-form) h3 { font-size: 21px; line-height: 1.4; margin-top: 8px }
+.quote :global(.quote-form) h3 + p { font-size: 15px; color: var(--muted); text-wrap: pretty }
+.quote legend { font-size: var(--copy) }
+.quote :global(.choice[data-on="true"]) { color: white; background: var(--color-royal); border-color: var(--color-royal) }
+.tabs { display: grid; grid-template-columns: 1fr 1.25fr 1fr; border-bottom: 1px solid var(--color-line) }
+.tabs button {
+  position: relative;
+  min-height: 62px;
+  color: var(--muted);
+  font-size: var(--copy);
+  font-weight: 650;
+  cursor: pointer;
+  letter-spacing: -.025em;
+}
+.tabs button[aria-selected="true"], .tabs button:hover { color: var(--color-royal) }
+.tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 10%;
+  height: 3px;
+  background: var(--color-flame);
+}
+.panel { padding: var(--pad) }
+.panel h2 { font-size: var(--subtitle); line-height: 1.4; margin-bottom: 10px }
+.panel h2 + [role="group"] { margin-top: var(--block) }
+.note { color: var(--muted); margin-bottom: var(--block); font-size: 16px }
+.days { border-top: 1px solid var(--color-line) }
+.days li { border-bottom: 1px solid var(--color-line) }
+.days summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(140px,28%) 1fr 18px;
+  gap: 6px 16px;
+  cursor: pointer;
+  list-style: none;
+  padding-block: 18px;
+  line-height: 1.55;
+}
+.days summary::-webkit-details-marker { display: none }
+.days summary::after {
+  content: "";
+  grid-column: 3;
+  width: 10px;
+  height: 10px;
+  border: solid var(--color-royal);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.days details[open] summary::after { transform: translateY(2px) rotate(225deg) }
+.days strong { color: var(--color-royal); font-variant-numeric: tabular-nums }
+.days summary span { font-weight: 600 }
+.days summary:hover span { color: var(--color-royal) }
+.plan { white-space: pre-line; padding: 16px 20px; margin-bottom: 18px; line-height: 1.85; background: #f4f7fc; border-radius: 6px }
+.costs > div + div { margin-top: var(--block) }
+.costs h3 { font-size: clamp(18px,1.5vw,20px); font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid currentColor; margin-bottom: 14px; color: var(--color-royal) }
+.costs > div:nth-child(2) h3 { color: #963d30 }
+.costs > div:nth-child(3) h3 { color: var(--muted) }
+.ask { margin-inline: var(--pad); padding-bottom: var(--block) }
+.related { padding-bottom: var(--space) }
+.related h2 { margin-bottom: var(--block) }
+
+@media (max-width: 1023px) {
+  .body { grid-template-columns: minmax(0,1fr); gap: var(--space) }
+  .quote { position: static }
+}
+@media (max-width: 959px) {
+  .wrap { max-width: 760px }
+  .lead { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "title" "photos" "intro"; row-gap: 20px }
+  .frame { max-height: 430px; width: 100% }
+}
+@media (max-width: 699px) {
+  .page { --edge: 5px 26px 5px 5px; --pad: clamp(16px,5vw,22px) }
+  .crumb { padding-block: 3px; font-size: 13px }
+  .heading p { font-size: 14px; margin-bottom: 5px }
+  .lead { row-gap: 16px }
+  .price { padding: 16px; font-size: 14px; margin-top: 18px }
+  .contact { margin-top: 16px }
+  .contact a:global(.btn) { font-size: 16px }
+  .thumbs { gap: 4px }
+  .thumbs button { aspect-ratio: 1 }
+  .caption { font-size: 13px; min-height: 44px }
+  .tabs button { font-size: clamp(14px,3.9vw,16px); min-height: 54px }
+  .quote :global(.quote-form) { padding: var(--pad) }
+  .plan { padding: 14px; margin-bottom: 16px }
+}
+@container itinerary (max-width: 590px) {
+  .days summary { grid-template-columns: 1fr 18px; padding-block: 16px; row-gap: 4px }
+  .days summary::after { grid-column: 2; grid-row: 1 }
+  .days summary span { grid-column: 1/-1 }
+}
+@media (max-width: 359px) {
+  .wrap { padding-inline: 16px }
+  .thumbs { gap: 3px }
+  .panel .thumbs { margin-inline: -12px }
+  :global(body):has(.page) :global(.contact-bar) { grid-template-columns: 1fr 1.3fr }
+  :global(body):has(.page) :global(.contact-bar .btn) { padding-inline: 4px; font-size: 15px }
+}

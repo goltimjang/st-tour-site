@@ -4,6 +4,7 @@
 }
 
 .page {
+  composes: scale from "../app/scale.module.css";
   --paper: #fffdfa;
   --petal: #f6dce5;
   --petal-wash: #faf0f3;
@@ -196,13 +197,20 @@
 .facts dt { color: var(--blossom); font-size: 13px; font-weight: 700; }
 .facts dd { margin-top: 3px; font-size: 16px; font-weight: 800; line-height: 1.4; }
 
-.section { padding-block: clamp(44px, 6vw, 84px); }
-.sectionHead { margin-bottom: clamp(18px, 3vw, 30px); }
+.section {
+  padding-block: var(--space);
+  font-size: var(--copy);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.section + .section { padding-top: 0; }
+.section + .conditions { padding-top: var(--space); }
+.sectionHead { margin-bottom: var(--block); }
 
 .section h2 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.1vw, 40px);
-  font-weight: 800;
+  font-family: var(--display);
+  font-size: var(--title);
+  font-weight: 700;
   line-height: 1.32;
   letter-spacing: -.045em;
 }
@@ -230,8 +238,8 @@
 .courseImage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .course figcaption { padding: 16px 18px 20px; }
 .courseDay { color: var(--blossom); font-size: 13px; font-weight: 800; }
-.course h3 { margin-block: 3px 6px; font-size: 22px; font-weight: 800; }
-.courseDescription { color: var(--muted); font-size: 15px; }
+.course h3 { margin-block: 3px 6px; font-size: var(--subtitle); line-height: 1.4; font-weight: 800; }
+.courseDescription { color: var(--muted); }
 .spring { border-top: 1px solid var(--line); background: var(--petal-wash); }
 
 .springGrid, .infoGrid {
@@ -260,7 +268,7 @@
 .springCard .tripImage { aspect-ratio: auto; height: clamp(226px, 29vw, 380px); }
 .shrineImage img { object-position: center 24%; }
 .springCopy { padding: clamp(15px, 2.6vw, 25px); }
-.springCopy h3 { margin-block: 4px 8px; font-size: clamp(19px, 2.3vw, 25px); font-weight: 800; line-height: 1.4; }
+.springCopy h3 { margin-block: 4px 8px; font-size: var(--subtitle); font-weight: 800; line-height: 1.4; }
 
 .itinerary { display: grid; gap: 10px; list-style: none; }
 .itinerary details { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
@@ -309,7 +317,7 @@
   border-radius: 10px;
   background: #fff;
 }
-.infoCopy h3, .costGrid h3 { margin-bottom: 8px; font-size: 21px; font-weight: 800; }
+.infoCopy h3, .costGrid h3 { margin-bottom: var(--paragraph); font-size: var(--subtitle); line-height: 1.4; font-weight: 800; }
 .infoList { margin-top: 15px; }
 .infoList > div { display: grid; grid-template-columns: minmax(90px, 23%) minmax(0, 1fr); gap: 3px 9px; padding-block: 9px; border-top: 1px solid var(--line); font-size: 15px; }
 .infoList dt { color: var(--muted); }
@@ -380,8 +388,8 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.steps h3 { font-size: 17px; font-weight: 800; line-height: 1.4; }
-.steps p { margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.steps h3 { font-size: 18px; font-weight: 800; line-height: 1.4; }
+.steps p { margin-top: 6px; color: var(--muted); line-height: 1.65; }
 
 .quote { border-block: 1px solid var(--line); background: var(--petal-wash); }
 .callPanel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 6vw, 72px); }
@@ -467,7 +475,7 @@
   .itinerary summary { grid-template-columns: 70px minmax(0, 1fr) 14px; gap: 8px; padding: 9px 11px; }
   .dayTitle { font-size: 16px; }
   .day span { font-size: 12px; }
-  .dayPlan { padding: 11px 13px 14px; font-size: 15px; }
+  .dayPlan { padding: 14px 16px 18px; }
   .callPanel { gap: 17px; }
 }
 
