@@ -171,6 +171,7 @@ export default function Header() {
                 }}>
                 <summary>{n.label}</summary>
                 <div className="mobile-links">
+                  <a href="/about/">회사소개 전체</a>
                   {aboutLinks.map(c => (
                     <a key={c.href} href={c.href} aria-current={pathname === c.href ? "page" : undefined}>{c.label}</a>
                   ))}

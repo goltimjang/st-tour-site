@@ -3,21 +3,12 @@
 import { useEffect } from "react";
 import { aboutPages } from "@/data/about";
 
-// Old links used fragment identifiers, which are never sent to the static host.
-export default function LegacyLinks() {
+// Bookmarks of the former standalone pages may also target a year or the gallery.
+export default function LegacyLinks({ section }: { section: keyof typeof aboutPages }) {
   useEffect(() => {
-    const forward = () => {
-      const id = window.location.hash.slice(1);
-      const section = Object.entries(aboutPages).find(([key]) => key === id);
-      if (section) {
-        window.location.replace(section[1].href + window.location.search);
-      } else if (/^(history-(2015|2020|2024|2026)|posters|event-photos)$/.test(id)) {
-        window.location.replace(aboutPages.history.href + window.location.search + window.location.hash);
-      }
-    };
-    forward();
-    window.addEventListener("hashchange", forward);
-    return () => window.removeEventListener("hashchange", forward);
-  }, []);
-  return null;
+    const { search, hash } = window.location;
+    const nested = section === "history" && /^#(history-(2015|2020|2024|2026)|posters|event-photos)$/.test(hash);
+    window.location.replace("/about/" + search + (nested ? hash : "#" + section));
+  }, [section]);
+  return <a className="btn btn-royal" href={aboutPages[section].href}>회사소개에서 {aboutPages[section].label} 보기</a>;
 }

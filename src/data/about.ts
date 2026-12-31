@@ -1,7 +1,7 @@
 export const aboutPages = {
-  greeting: { href: "/about/greeting/", label: "대표 인사말", keys: "대표이사 인사말 에스티투어" },
-  brand: { href: "/about/brand/", label: "브랜드", keys: "심벌 로고 불꽃 전용 색상 CI" },
-  group: { href: "/about/group/", label: "그룹 소개", keys: "ST그룹 계열사 골팀장 애드웍스 프렌즈스크린 캘러웨이 지디알" },
-  history: { href: "/about/history/", label: "역사", keys: "연혁 행사 포스터 현장 사진 대회 기록" },
+  greeting: { id: "greeting", href: "/about/#greeting", label: "대표 인사말", keys: "대표이사 인사말 에스티투어" },
+  brand: { id: "brand", href: "/about/#brand", label: "브랜드", keys: "심벌 로고 불꽃 전용 색상 CI" },
+  group: { id: "group", href: "/about/#group", label: "그룹 소개", keys: "ST그룹 계열사 골팀장 애드웍스 프렌즈스크린 캘러웨이 지디알" },
+  history: { id: "history", href: "/about/#history", label: "역사", keys: "연혁 행사 포스터 현장 사진 대회 기록" },
 };
 export const aboutLinks = Object.values(aboutPages);

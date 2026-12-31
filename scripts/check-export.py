@@ -20,11 +20,14 @@ class Page(HTMLParser):
  def handle_data(self, data):
   if self.inld:self.ld.append(json.loads(data))
 pages={('/' if p.parent==ROOT else '/'+p.parent.relative_to(ROOT).as_posix()+'/'):Page(p.read_text()) for p in ROOT.rglob('index.html') if '_not-found' not in p.parts}
+company_sections = ['greeting', 'brand', 'group', 'history']
+previous_urls = {f'/about/{key}/' for key in company_sections}
 errors=[]
 for route,p in pages.items():
  if route=='/404/':continue
  if p.h1!=1:errors.append(f'{route}: h1 count {p.h1}')
- if p.canonical!=['https://www.stgolftours.com'+route]:errors.append(f'{route}: canonical {p.canonical}')
+ canonical_path = '/about/' if route in previous_urls else route
+ if p.canonical!=['https://www.stgolftours.com'+canonical_path]:errors.append(f'{route}: canonical {p.canonical}')
  for typ in ['TravelAgency','WebSite','WebPage']:
   if not any(ld.get('@type')==typ for ld in p.ld): errors.append(f'{route}: missing {typ}')
  for asset in p.assets:
@@ -38,14 +41,16 @@ for route,p in pages.items():
    qs=[q['name'] for q in ld['mainEntity']]
    if len(qs)!=len(set(qs)):errors.append(f'{route}: duplicate FAQ')
 assert '25,000' in (ROOT/'about/index.html').read_text(), 'stats must render server-side'
-# Company pages must remain independently addressable from the header and sitemap.
+# All company content is on /about/. Previous bookmarks still have a static fallback.
 sitemap = (ROOT/'sitemap.xml').read_text()
-for key in ['greeting', 'brand', 'group', 'history']:
- route = f'/about/{key}/'
- assert route in pages and key in pages[route].ids, f'missing company section {route}'
- assert route in pages['/'].links and route in pages['/about/'].links, f'missing navigation {route}'
- assert f'<loc>https://www.stgolftours.com{route}</loc>' in sitemap, f'missing sitemap URL {route}'
-assert {'posters','event-photos','history-2015','history-2020','history-2024','history-2026'} <= pages['/about/history/'].ids
+assert '<loc>https://www.stgolftours.com/about/</loc>' in sitemap
+for key in company_sections:
+ route, target = f'/about/{key}/', f'/about/#{key}'
+ assert key in pages['/about/'].ids and target in pages['/about/'].links
+ assert target in pages['/'].links and target in pages[route].links
+ assert 'noindex' in (ROOT/route.strip('/')/'index.html').read_text()
+ assert f'<loc>https://www.stgolftours.com{route}</loc>' not in sitemap
+assert {'posters','event-photos','history-2015','history-2020','history-2024','history-2026'} <= pages['/about/'].ids
 from datetime import datetime, timedelta
 modified = next(ld['dateModified'] for ld in pages['/'].ld if ld.get('@type')=='WebPage')
 expected = (datetime.fromisoformat(modified)-timedelta(hours=9)).strftime('%Y-%m-%dT%H:%M:%S.000Z')

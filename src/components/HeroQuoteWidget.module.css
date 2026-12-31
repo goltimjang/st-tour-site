@@ -1,15 +1,15 @@
 .quote { position: relative; margin-top: -64px; text-align: center }
 .form {
   background: white; border-radius: 16px; box-shadow: 0 10px 36px #082d641c;
-  display: grid; grid-template-columns: 1.25fr 1fr 1fr .88fr;
-  padding: 26px 30px; align-items: center; gap: 20px 24px; text-align: left;
+  display: grid; grid-template-columns: max-content 1fr 1fr .88fr;
+  padding: 20px 28px; align-items: center; gap: 20px 24px; text-align: left;
 }
 .form button, .form select { cursor: pointer; font-size: 16px; font-weight: 650; min-height: 46px }
 .form button:disabled { cursor: not-allowed; opacity: .5 }
 .form svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .kinds, .plan > div { display: flex }
-.kinds { gap: 10px; justify-content: space-between }
-.kinds button { color: #596a81; font-size: clamp(16px,1.32vw,19px); padding-block: 10px; border-bottom: 3px solid transparent }
+.kinds { gap: clamp(20px, 2vw, 28px); align-items: center; justify-content: center }
+.kinds button { color: #596a81; font-size: clamp(16px,1.32vw,19px); white-space: nowrap; padding-block: 8px; border-bottom: 3px solid transparent }
 .kinds button[aria-pressed=true] { border-color: var(--color-flame); color: var(--color-royal); font-weight: 800 }
 .place, .plan { min-width: 0; padding-left: 24px; border-left: 1px solid var(--color-line) }
 .place label, .plan > span { display: flex; align-items: center; gap: 7px; color: var(--color-royal); font-size: 15px; font-weight: 700 }
@@ -30,13 +30,15 @@
 .saga span { font-size: 22px }
 .saga:hover { text-decoration: underline }
 @media (min-width:960px) {
+  .plan > div { gap: clamp(18px, 2vw, 28px) }
+  .plan button, .plan button:first-child { flex: none }
   .regions { grid-row: 2 }
   .dates { grid-row: 3; grid-column: 1/4 }
   .form:has(.dates) .submit { grid-row: 3; align-self: end; min-height: 52px }
   .form:not(:has(.regions)) .dates, .form:has(.dates):not(:has(.regions)) .submit { grid-row: 2 }
 }
 @media (max-width:1100px) {
-  .form { padding: 22px 20px; column-gap: 16px }
+  .form { padding: 18px 20px; column-gap: 16px }
   .place, .plan { padding-left: 16px }
 }
 @media (max-width:959px) {
@@ -56,8 +58,8 @@
 @media (max-width:699px) {
   .quote { margin-top: -38px }
   .form { padding: 4px 18px 18px; grid-template-columns: minmax(0,1fr); gap: 0 }
-  .kinds { border-bottom: 1px solid var(--color-line); gap: 0 }
-  .kinds button { flex: 1; font-size: 17px; padding-block: 12px }
+  .kinds { border-bottom: 1px solid var(--color-line); gap: clamp(16px,5vw,28px) }
+  .kinds button { padding: 12px 6px; font-size: 17px }
   .place, .plan { display: grid; grid-template-columns: 39% 61%; align-items: center; padding: 5px 0; border: none }
   .place { border-bottom: 1px solid #e7ecf4 }
   .plan button:last-child { justify-content: end }

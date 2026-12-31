@@ -37,7 +37,7 @@ const chapters = [
   }, {
     period: "2026", title: "세종에서 하노이까지",
     story: "세종에서는 스크린골프 챔피언십을, 하노이에서는 월드 스크린골프 페스티벌을 열었습니다. 12월에는 베트남 로얄CC에서 클럽 페스티벌을 개최했습니다.",
-    photo: "/events/royalcc-2026-group.webp", width: 900, height: 448, caption: "베트남 로얄CC 클럽 페스티벌",
+    photo: "/events/royalcc-2026-trophy.webp", width: 900, height: 521, caption: "베트남 로얄CC 클럽 페스티벌 시상식",
     years: [
       [2026, "프렌즈스크린 나성점 운영 시작", "세종스크린골프 챔피언십 개최", "레이캐슬CC에서 이틀간 200팀 규모의 골프 행사 운영", "아너스금융서비스 스크린골프 상금대회 운영 대행", "더힐 클럽 페스티벌 개최, 한 달간 600팀 이상 모집", "에스티투어 밴드 회원 2,000명 돌파", "하노이 월드 스크린골프 페스티벌 개최", "국내외 골프여행과 골프장 예약을 위한 홈페이지 개설", "세종 캠퍼스타운 GDR골프아카데미 운영 확정", "베트남 로얄CC 클럽 페스티벌 개최", "골팀장에 골프 매장 양도·양수 정보와 업체 홍보 기능 추가", "ST그룹 통합 로고와 브랜드 가이드 확정"],
     ],
@@ -69,7 +69,7 @@ export default function History() {
         reveal.unobserve(entry.target);
       }
     }, { rootMargin: "0px 0px -7%" });
-    root.querySelectorAll("li, figure, h3").forEach(row => reveal.observe(row));
+    root.querySelectorAll("li, figure, h4").forEach(row => reveal.observe(row));
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -78,6 +78,13 @@ export default function History() {
     };
   }, []);
   return <section className={styles.history} id="history" aria-labelledby="history-title">
+    <div className={styles.historyHead}>
+      <Image src="/brand/history-tee.webp" alt="더힐 홀인원 이벤트 참가자의 티샷" fill sizes="100vw" />
+      <div className={styles.wrap}>
+        <h2 id="history-title">ST그룹의 역사</h2>
+        <p>2015년 세종골프클럽의 첫 월례회부터<br />베트남 로얄CC 클럽 페스티벌까지</p>
+      </div>
+    </div>
     <nav className={styles.periods} aria-label="시기별 연혁">
       <div className={styles.wrap}>
         {chapters.map((c, i) => <a key={c.period} href={"#history-" + c.years[0][0]}
@@ -90,10 +97,10 @@ export default function History() {
         return <article key={start} id={"history-" + start} data-era={c.period} className={styles.chapter}>
           <div className={styles.wrap}>
             <div className={styles.chapterLead}>
-              <h2>
+              <h3>
                 <span className={styles.dates}>{start}{end && <span>–&thinsp;{end}</span>}</span>
                 {c.title}
-              </h2>
+              </h3>
               <p className={styles.chapterStory}>{c.story}</p>
               <figure>
                 <Image src={c.photo} alt="" width={c.width} height={c.height} />
@@ -102,7 +109,7 @@ export default function History() {
             </div>
             <div className={styles.log}>
               {c.years.map(([year, ...events]) => <div className={styles.year} key={year}>
-                <h3>{year}</h3>
+                <h4>{year}</h4>
                 <ul>{events.map((event, i) => <li key={event} style={{ animationDelay: Math.min(i, 4) * 65 + "ms" }}>{event}</li>)}</ul>
               </div>)}
             </div>
