@@ -7,7 +7,7 @@ export default function Greeting() {
   return (
     <section id="greeting" className={styles.wrap + " " + styles.greeting}>
       <h2>대표 인사말</h2>
-      <Image src="/brand/ceo-office.webp" alt={`에스티골프투어 ${c.ceo} 대표`} width={1599} height={2000} />
+      <Image src="/brand/ceo-office-07ebb94e.jpg" alt={`에스티골프투어 ${c.ceo} 대표`} width={1599} height={2000} />
       <div className={styles.letter}>
         <p>좋은 스코어만큼이나 반가운 건 라운드를 마치고 듣는 “우리 다음엔 언제 또 칠까요?”라는 한마디입니다.</p>
         <p>2015년 세종토탈골프클럽을 만들고 회원들과 함께 갈 골프장을 고르며 여행을 준비했습니다. 그 경험을 바탕으로 {c.since}년 에스티골프투어를 설립했습니다. 이제는 가까운 곳에서 편하게 연습하고 라운드를 즐기실 수 있도록 골프아카데미와 스크린골프장도 운영합니다.</p>
