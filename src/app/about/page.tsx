@@ -55,7 +55,7 @@ export default function AboutPage() {
         <h2>대회 현장과 시상식</h2>
         <p>사진을 누르면 새 창에서 크게 볼 수 있습니다.</p>
       </div>
-      <EventGallery />
+      <EventGallery archive />
     </section>
     <section className={styles.wrap + " " + styles.info}>
       <h2>회사 정보</h2>
@@ -66,7 +66,7 @@ export default function AboutPage() {
         const note = value.indexOf(" (");
         return <div key={label}>
           <dt>{label}</dt>
-          <dd>{note < 0 ? value : <>{value.slice(0, note)} <span>{value.slice(note + 1)}</span></>}</dd>
+          <dd>{note < 0 ? value : <>{value.slice(0, note)} <span className={label === "소재지" || label === "보증보험" ? styles.detail : undefined}>{value.slice(note + 1)}</span></>}</dd>
         </div>;
       })}</dl>
       <div className={styles.links}>

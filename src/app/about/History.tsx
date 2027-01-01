@@ -67,7 +67,7 @@ export default function History() {
       <Image src="/brand/history-tee.webp" alt="더힐 홀인원 이벤트 참가자의 티샷" fill sizes="100vw" />
       <div className={styles.wrap}>
         <h2 id="history-title">ST의 역사</h2>
-        <p>2015년 세종토탈골프클럽을 시작으로<br />지난 12년간 동네 연습장에서 해외 골프장까지<br />골퍼 여러분과 함께해 왔습니다.</p>
+        <p>2015년 세종토탈골프클럽에서 시작해<br />동네 연습장부터 해외 골프장까지<br />12년간 골퍼 여러분과 함께했습니다.</p>
       </div>
     </div>
     <ol className={styles.timeline} ref={timeline}>

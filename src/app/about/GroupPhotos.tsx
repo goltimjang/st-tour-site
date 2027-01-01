@@ -5,10 +5,19 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./about.module.css";
 
 const photos = [
-  ["/events/e01.webp", "제2회 ST골프 아마추어 상금대회"],
-  ["/events/e02.webp", "더힐 클럽 페스티벌"],
-  ["/events/royalcc-2026-group.webp", "하노이 로얄CC 클럽 페스티벌"],
+  ["/events/e01.webp", "제2회 ST골프 아마추어 상금대회", 1180, 640],
+  ["/events/e02.webp", "더힐 클럽 페스티벌", 1067, 640],
+  ["/events/royalcc-2026-group.webp", "하노이 로얄CC 클럽 페스티벌", 900, 448],
 ] as const;
+
+// In the single-column layout, keep each photo in the flow of the list.
+export function GroupPhoto({ index }: { index: number }) {
+  const [src, caption, width, height] = photos[index];
+  return <figure className={styles.inlinePhoto}>
+    <Image src={src} alt={caption + " 단체 사진"} width={width} height={height} />
+    <figcaption className={styles.caption}>{caption}</figcaption>
+  </figure>;
+}
 
 export default function GroupPhotos() {
   const gallery = useRef<HTMLDivElement>(null);
@@ -18,17 +27,14 @@ export default function GroupPhotos() {
     const node = gallery.current;
     const group = node?.closest("section");
     if (!node || !group) return;
-    const list = group.querySelector("ul")!;
+    const list = group.querySelector("[data-brands]")!;
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (!node.offsetWidth) return;
       const { top, height } = list.getBoundingClientRect();
-      const { bottom } = node.getBoundingClientRect();
-      const mobile = getComputedStyle(node).position === "sticky";
-      // Follow the part of the list below the photo on phones, alongside it on desktop.
-      const line = mobile ? bottom + Math.min(125, (innerHeight - bottom) / 2)
-        : Math.min(innerHeight * .4, 335);
-      const range = mobile ? height : height * .88;
+      const line = Math.min(innerHeight * .4, 335);
+      const range = height * .88;
       const position = Math.max(0, Math.min(.999, (line - top) / range));
       setIndex(Math.floor(position * photos.length));
     };
@@ -53,7 +59,7 @@ export default function GroupPhotos() {
     <div className={styles.frames}>
       {photos.map(([src, caption], i) => (
         <Image key={src} src={src} alt={caption + " 단체 사진"} aria-hidden={i !== index}
-          fill sizes="(max-width: 760px) 100vw, 456px" />
+          fill sizes="456px" />
       ))}
     </div>
     <div className={styles.caption}>

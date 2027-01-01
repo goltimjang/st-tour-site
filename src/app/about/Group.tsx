@@ -1,5 +1,5 @@
 import Image from "next/image";
-import GroupPhotos from "./GroupPhotos";
+import GroupPhotos, { GroupPhoto } from "./GroupPhotos";
 import styles from "./about.module.css";
 
 const family = [
@@ -22,10 +22,17 @@ export default function Group() {
         </div>
         <GroupPhotos />
       </div>
-      <ul>{family.map(([logo, name, role, width]) => <li key={logo}>
-        <Image src={`/brand/${logo}.svg`} width={width} height={108} alt={name} />
-        <p>{role}</p>
-      </li>)}</ul>
+      <div data-brands="">
+        {[family.slice(0, 1), family.slice(1, 4), family.slice(4)].map((brands, i) => (
+          <div key={brands[0][0]}>
+            <GroupPhoto index={i} />
+            <ul>{brands.map(([logo, name, role, width]) => <li key={logo}>
+              <Image src={`/brand/${logo}.svg`} width={width} height={108} alt={name} />
+              <p>{role}</p>
+            </li>)}</ul>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
