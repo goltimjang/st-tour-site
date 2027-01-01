@@ -1,0 +1,59 @@
+.invitation {
+  position: relative;
+  isolation: isolate;
+  padding-top: min(5vw, 97px);
+  background: #edf7ff;
+  color: var(--color-royal);
+  text-align: center;
+  word-break: keep-all;
+}
+.invitation picture { max-width: 1942px; margin-inline: auto }
+@media (min-width: 1943px) {
+  .invitation picture { mask-image: linear-gradient(90deg, transparent, black 9% 91%, transparent) }
+}
+.invitation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(white, #edf7ff 11%, transparent 32%),
+    radial-gradient(ellipse 30% 32% at 50% 35%, #ffffffca, transparent),
+    linear-gradient(0deg, var(--color-royal), transparent 16%);
+}
+.content {
+  position: absolute;
+  inset: 0;
+  padding-top: min(4vw, 78px);
+}
+.content img { display: block; margin: auto; width: min(5vw, 86px); height: auto }
+.content h2 {
+  margin-top: min(1.25vw, 22px);
+  font: 700 min(2.8vw, 48px)/1.3 var(--font-display);
+  letter-spacing: -.045em;
+}
+.actions {
+  display: flex; justify-content: center; gap: 12px;
+  margin-top: clamp(14px, 1.8vw, 30px);
+}
+.actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 10px 22px; border-radius: 8px;
+  font-size: clamp(14px, 1.2vw, 17px); font-weight: 700;
+  color: var(--color-royal); background: #fff;
+  border: 1px solid #b6cce7;
+}
+.actions a:first-child { background: var(--color-royal); color: white; border-color: transparent }
+.actions a:hover { background: var(--color-royaldark); color: white }
+.actions a:focus-visible { outline: 3px solid var(--color-flame); outline-offset: 3px }
+@media (max-width: 699px) {
+  .invitation { padding-top: 24vw }
+  .invitation::before {
+    background: linear-gradient(white, #edf7ff 20%, transparent 53%),
+      linear-gradient(0deg, var(--color-royal), transparent 11%);
+  }
+  .content { padding-top: 6vw }
+  .content img { width: 11vw }
+  .content h2 { margin-top: 3vw; font-size: 6.8vw }
+  .content h2 span { display: block }
+  .actions { margin-top: 4.5vw; gap: 2vw }
+  .actions a { font-size: clamp(13px, 3.6vw, 17px); padding: 8px 3vw; min-height: 44px; gap: 1.6vw }
+}

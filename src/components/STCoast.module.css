@@ -1,0 +1,16 @@
+.coast { display: block; position: relative; z-index: -1 }
+.coast img { display: block; width: 100%; height: auto }
+/* Pin the official mark to the cloth in each source, independent of the sky padding. */
+.coast::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: 83.37%; top: 30.22%; width: 4.76%; aspect-ratio: 145.24 / 107.56;
+  transform: translate(-50%, -50%) skewY(10deg) scaleY(.95);
+  -webkit-mask: url("/brand/st.svg") center / contain no-repeat;
+  mask: url("/brand/st.svg") center / contain no-repeat;
+  /* Light and shade run diagonally along the two folds of the flag. */
+  background: linear-gradient(36deg, #f6f2f1 7%, white 23%, #d5cbc8 38%, #f9f4f2 44%,
+    white 54%, #eee8e6 62%, #c5bbb9 71%, #eee9e7 82%, white 95%);
+}
+@media (max-width: 699px) {
+  .coast::after { left: 82.42%; top: 48.65%; width: 7.7% }
+}

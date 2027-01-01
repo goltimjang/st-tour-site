@@ -43,6 +43,14 @@ for route,p in pages.items():
 about_html = (ROOT/'about/index.html').read_text()
 assert '<title>회사소개 | 에스티골프투어</title>' in about_html
 about = about_html.split('<main', 1)[1].split('</main>', 1)[0]
+footer = about_html.split('<footer', 1)[1].split('</footer>', 1)[0]
+for term in ['st-links-mobile.webp', 'st-links-desktop.webp', '/brand/st.svg', 'href="/#quick-quote"', 'href="/products/"']:
+ assert term in footer, f'company footer: missing {term}'
+assert 'footer-golf-20261002' not in footer
+share = '/brand/about-st-flag-2027.jpg'
+assert (ROOT / share[1:]).is_file()
+for tag in ['property="og:image"', 'name="twitter:image"']:
+ assert f'{tag} content="https://www.stgolftours.com{share}"' in about_html
 hero = about.split('</section>', 1)[0]
 for term in ['모두가 골프를 즐기는 세상', 'ST가 만들어 갑니다', '골프 라이프의 모든 순간을 함께',
              '/brand/st.svg', '/brand/st-links-mobile.webp', '/brand/st-links-desktop.webp']:
