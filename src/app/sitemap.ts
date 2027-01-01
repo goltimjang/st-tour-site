@@ -11,7 +11,7 @@ import { sagaSakura } from "@/data/saga-sakura";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.domain;
   const now = new Date(site.contentUpdatedISO + "T00:00:00+09:00");
-  const pages = ["/", "/booking/", "/domestic/", "/overseas/", "/products/", "/seasons/", "/promotion/", "/about/", "/faq/", "/terms/", "/privacy/"];
+  const pages = ["/", "/booking/", "/domestic/", "/overseas/", "/products/", "/seasons/", "/events/", "/promotion/", "/about/", "/faq/", "/terms/", "/privacy/"];
   return [
     ...pages.map((p) => ({
       url: `${base}${p}`.replace(/([^:])\/\//g, "$1/"),

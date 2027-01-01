@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { countryBySlug } from "@/data/overseas-meta";
 import { aboutLinks } from "@/data/about";
+import { sagaSakura } from "@/data/saga-sakura";
 import { publishedProducts } from "@/data/products";
 
 type Kr = { name: string; sido: string; city: string; region: string };
 type Ov = { country: string; area: string; name: string; nameEn?: string | null; city?: string | null };
 const PAGES = [
+  { label: "에스티행사", href: "/events/", keys: "ST행사 골프대회 페스티벌 사가현 로얄CC" },
   { label: "속리산CC 겨울 골프 페스타 · 전화 예약", href: "/booking/songnisan/", keys: "속리산CC 할인부킹 클럽디 보은 전화 예약 겨울 골프 페스타 2인 3인 노캐디" },
   { label: "포세븐 금강CC 할인부킹", href: "/booking/fourseven-geumgang/", keys: "할인 부킹 예약 금강 클럽디 포세븐 포스븐 익산" },
   { label: "골프투어 판매 상품", href: "/products/", keys: "패키지 상품 일정" },
@@ -17,8 +19,9 @@ const PAGES = [
   { label: "시즌별 추천 여행지", href: "/seasons/", keys: "시즌 계절 월별 추천 언제" },
   { label: "저장한 상품", href: "/saved/", keys: "찜 즐겨찾기 보관함" },
   { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST그룹 회사 정보" },
+  { label: `${sagaSakura.title} · 진행중`, href: sagaSakura.path, keys: "에스티행사 벚꽃" },
+  { label: "로얄CC 클럽 페스티벌 · 종료", href: "/promotion/", keys: "에스티행사 하노이 닌빈 사진 시상식" },
   ...aboutLinks,
-  { label: "로얄CC 클럽 페스티벌 · 행사 기록", href: "/promotion/", keys: "하노이 닌빈 사진 시상식" },
   { label: "이용약관 · 취소환불 규정", href: "/terms/", keys: "취소 환불 위약금" },
   { label: "개인정보처리방침", href: "/privacy/", keys: "개인 정보 보관 파기" },
   { label: "자주 묻는 질문", href: "/faq/", keys: "질문 faq 취소 환불 결제" },
@@ -65,7 +68,7 @@ export default function SiteSearch({ onOpen }: { onOpen?: () => void }) {
   const krHits = term && kr ? kr.filter((c) => norm(c.name + c.sido + c.city).includes(term)).slice(0, 8) : [];
   const ovHits = term && ov ? ov.filter((c) => norm(c.name + (c.nameEn ?? "") + c.area + (c.city ?? "") + (countryBySlug[c.country]?.name ?? "")).includes(term)).slice(0, 8) : [];
   const prodHits = term ? publishedProducts.filter((p) => norm(p.title + p.country + p.summary).includes(term)).slice(0, 4) : publishedProducts.slice(0, 4);
-  const pageHits = term ? PAGES.filter((p) => norm(p.label + p.keys).includes(term)).slice(0, 4) : PAGES.slice(0, 3);
+  const pageHits = term ? PAGES.filter((p) => norm(p.label + p.keys).includes(term) && !prodHits.some(product => p.href === `/products/${product.slug}/`)).slice(0, 4) : PAGES.slice(0, 3);
   const none = term && kr && ov && !krHits.length && !ovHits.length && !prodHits.length && !pageHits.length;
 
   return <>
@@ -85,7 +88,7 @@ export default function SiteSearch({ onOpen }: { onOpen?: () => void }) {
           <button type="button" onClick={close} className="min-h-11 px-2 text-[15px] font-bold shrink-0">닫기</button>
         </div>
         <div className="overflow-y-auto overscroll-contain p-3">
-          {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.title} sub={`${p.date ?? p.duration} · ${p.priceLabel ? `${p.priceLabel} ` : ""}${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
+          {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.slug === sagaSakura.slug ? `${p.title} · 진행중` : p.title} sub={`${p.date ?? p.duration} · ${p.priceLabel ? `${p.priceLabel} ` : ""}${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
           {pageHits.length > 0 && <Group title="페이지 바로가기">{pageHits.map((p) => <Item key={p.href} href={p.href} title={p.label} onGo={close} />)}</Group>}
           {term && (!kr || !ov) && !loadError && <p role="status" className="p-3 text-sm text-mute">골프장 정보를 불러오는 중입니다.</p>}
           {loadError && <div role="status" className="p-3 text-sm"><p>골프장 정보를 불러오지 못했습니다. 상품·여행지 안내는 이용할 수 있습니다.</p><button type="button" className="min-h-11 underline text-royaldark" onClick={() => setAttempt((n) => n + 1)}>다시 불러오기</button></div>}

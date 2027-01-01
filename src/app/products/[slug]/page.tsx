@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <section id="quote" className="mx-auto max-w-6xl px-5 py-14">
       <h1 className="headline text-3xl mb-4">{royalArchiveTitle}</h1>
       <p className="text-mute mb-6">{royalArchiveDescription}</p>
-      <div className="flex flex-wrap gap-3"><Link href="/promotion/" className="btn btn-light">행사 기록 보기</Link><Link href="/overseas/vietnam/?flexible=1#quote" className="btn btn-royal">베트남 골프여행 맞춤 견적</Link></div>
+      <div className="flex flex-wrap gap-3"><Link href="/promotion/" className="btn btn-light">대회 현장 보기</Link><Link href="/overseas/vietnam/?flexible=1#quote" className="btn btn-royal">베트남 골프여행 맞춤 견적</Link></div>
     </section>
   </>;
   const p = productDetail(slug);

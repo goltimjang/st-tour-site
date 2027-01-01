@@ -63,6 +63,13 @@ for item in manifest['icons']:
  assert (ROOT/item['src'].lstrip('/')).is_file(), 'manifest icon missing'
 for item in manifest['shortcuts']:
  assert (ROOT/item['url'].lstrip('/')/'index.html').is_file(), 'manifest shortcut missing'
+assert '<loc>https://www.stgolftours.com/events/</loc>' in sitemap
+for route in ['/', '/events/']:
+ html=(ROOT/route.strip('/')/'index.html').read_text()
+ assert '로얄CC 행사 기록' not in html and '에스티행사' in html
+ assert '/events/' in pages[route].links
+ assert pages[route].links.index('/products/saga-sakura-2027/') < pages[route].links.index('/promotion/')
+ assert '진행중' in html and '종료' in html
 for route in ['/promotion/', '/products/royalcc-festival-2026/']:
  html=(ROOT/route.strip('/')/'index.html').read_text()
  assert '행사 종료' in html and '선착순 1차 모집 진행 중' not in html

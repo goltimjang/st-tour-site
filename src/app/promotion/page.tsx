@@ -38,11 +38,11 @@ const eventLd = {
   organizer: { "@id": `${site.domain}/#organization` },
 };
 
-const crumbLd = breadcrumbLd([{ name: "로얄CC 클럽 페스티벌 2026", path: "/promotion/" }]);
+const crumbLd = breadcrumbLd([{ name: "에스티행사", path: "/events/" }, { name: "로얄CC 클럽 페스티벌 2026", path: "/promotion/" }]);
 const pageLd = webPageLd(
   "로얄CC 클럽 페스티벌 2026 | 베트남 하노이 골프 페스티벌",
   "/promotion/",
-  "2026년 12월 13~17일에 진행된 로얄CC 클럽 페스티벌 행사 기록."
+  "2026년 12월 13~17일에 진행된 로얄CC 클럽 페스티벌 일정과 현장 사진."
 );
 
 export default function PromotionPage() {
@@ -61,7 +61,7 @@ export default function PromotionPage() {
         </div>
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:py-24 hero-anim">
           <p className="eyebrow text-sky mb-3">베트남 하노이 · 닌빈</p>
-          <span className="inline-block rounded-full bg-golddeep text-white text-[14px] font-black px-3.5 py-1.5 mb-5">행사 종료</span>
+          <span className="inline-block rounded-full bg-golddeep text-white text-[14px] font-black px-3.5 py-1.5 mb-5">종료</span>
           <h1 className="headline text-[30px] sm:text-[46px] mb-3 drop-shadow max-w-3xl">{r.title}</h1>
           <a href="#guest-pro" className="inline-flex min-h-11 items-center text-sky font-bold mb-2 underline underline-offset-4">정민상 프로 특별 초청 · 공개레슨</a>
           <p className="text-white/85 text-[16.5px] mb-1">{r.venue}</p>
@@ -96,7 +96,7 @@ export default function PromotionPage() {
       <section className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         <div className="grid lg:grid-cols-[1fr_360px] gap-10 items-center">
           <Reveal>
-            <p className="eyebrow text-royal mb-2">행사 기록</p>
+            <p className="eyebrow text-royal mb-2"><Link href="/events/">에스티행사</Link> · 종료</p>
             <h2 className="headline text-2xl sm:text-3xl mb-5">로얄CC에서 함께한 3박 5일</h2>
             <p className="text-[16px] text-ink/85 leading-relaxed mb-3 max-w-2xl">2026년 12월 베트남 닌빈에서 진행된 골프 페스티벌의 일정과 현장 사진을 모았습니다.</p>
             <div className="grid grid-cols-2 gap-3 mt-7 max-w-xl">
@@ -401,7 +401,7 @@ export default function PromotionPage() {
         <div id="quote" className="scroll-mt-24 rounded-2xl border border-line bg-paper p-6 sm:p-9">
           <p className="eyebrow text-royal mb-2">행사 종료</p>
           <h2 className="headline text-2xl sm:text-3xl mb-3">다른 날짜의 베트남 골프여행을 찾으시나요?</h2>
-          <p className="text-mute mb-5">위 일정과 비용은 당시 행사 기록입니다. 새 여행은 희망 일정과 인원에 맞춰 별도로 안내합니다.</p>
+          <p className="text-mute mb-5">위 일정과 비용은 2026년 12월 행사 기준입니다. 새 여행은 희망 일정과 인원에 맞춰 별도로 안내합니다.</p>
           <Link href="/overseas/vietnam/?flexible=1#quote" className="btn btn-royal">베트남 골프여행 맞춤 견적</Link>
         </div>
       </section>

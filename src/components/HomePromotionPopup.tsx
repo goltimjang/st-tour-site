@@ -11,18 +11,18 @@ import styles from "./HomePromotionPopup.module.css";
 const storageKey = `st-home-popup-${tour.slug}`;
 const promotions = [
   {
-    label: "속리산CC",
-    title: winter.title,
-    path: `/booking/${winter.slug}/`,
-    poster: { src: winter.preview, width: 1280, height: 1600 },
-    until: winter.endsAt,
-  },
-  {
     label: "사가현 벚꽃",
     title: tour.title,
     path: tour.path,
     poster: tour.poster,
     until: Date.parse(`${tour.start}T00:00:00+09:00`),
+  },
+  {
+    label: "속리산CC",
+    title: winter.title,
+    path: `/booking/${winter.slug}/`,
+    poster: { src: winter.preview, width: 1280, height: 1600 },
+    until: winter.endsAt,
   },
 ];
 
@@ -37,7 +37,7 @@ export default function HomePromotionPopup() {
   const [viewportRef, api] = useEmblaCarousel({ loop: true, watchFocus: false, duration: 30 });
 
   useEffect(() => {
-    if (["#quick-quote", "#quote", "#event-photos"].includes(window.location.hash)) return;
+    if (["#quick-quote", "#quote", "#events", "#event-photos"].includes(window.location.hash)) return;
     try {
       const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
       if (sessionStorage.getItem(storageKey) || localStorage.getItem(storageKey) === today) return;

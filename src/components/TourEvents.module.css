@@ -1,0 +1,50 @@
+.list { composes: scale from "../app/scale.module.css"; }
+.feature, .past { display: grid; color: var(--color-ink); align-items: center }
+.feature {
+  grid-template-columns: 54% 1fr;
+  background: #fff8f8;
+  border-radius: 6px 48px 6px 6px;
+  overflow: hidden;
+}
+.course { position: relative; align-self: stretch; min-height: 320px; overflow: hidden }
+.course img { object-fit: cover; object-position: 50% 62% }
+.copy {
+  padding: clamp(32px, 4vw, 56px);
+  background: linear-gradient(40deg, #fff8f8 52%, transparent 94%),
+    linear-gradient(to right, #fff8f8 45%, transparent 95%),
+    url("/products/saga-sakura-2027/sakura-poster-hero.webp") right top / auto 100% no-repeat;
+}
+.list :is(h2,h3) { color: var(--color-royal); font: 700 var(--title)/1.25 var(--display); letter-spacing: -.045em; margin: 16px 0 }
+.list p { font-size: var(--copy); line-height: 1.65; font-weight: 500; color: #344968 }
+.active, .closed { display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px; border-radius: 20px; font-size: 14px; font-weight: 700 }
+.active { color: white; background: var(--color-royal) }
+.active::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-flame) }
+.closed { color: #485975; background: #e7ecf4 }
+.action { display: inline-flex; gap: 12px; align-items: center; color: var(--color-royal); font-size: 16px; font-weight: 700; min-height: 44px }
+.action span { font-size: 21px }
+.feature .action { margin-top: 22px; padding: 6px 21px; color: white; background: var(--color-royal); border-radius: 6px }
+.past { grid-template-columns: 23% 1fr auto; gap: var(--block); margin-top: var(--block); padding-block: var(--block); border-block: 1px solid var(--color-line) }
+.past img { width: 100%; height: auto; border-radius: 4px 20px 4px 4px }
+.past :is(h2,h3) { font-size: var(--subtitle); margin: 10px 0 5px; color: var(--color-ink) }
+.past p { font-size: 15px }
+@media (prefers-reduced-motion: no-preference) {
+  .course img, .action span { transition: transform .45s ease }
+  .feature:hover img { transform: scale(1.03) }
+  .list a:is(:hover,:focus-visible) .action span { transform: translateX(4px) }
+}
+@media (max-width: 900px) {
+  .feature { grid-template-columns: 1fr 1fr }
+  .copy { padding: 28px }
+}
+@media (max-width: 740px) {
+  .feature { grid-template-columns: 1fr; border-radius: 6px 32px 6px 6px }
+  .course { min-height: 0; height: clamp(166px, 50vw, 300px) }
+  .copy { padding: 22px clamp(16px, 5vw, 30px) 24px }
+  .copy :is(h2,h3) { margin-block: 12px }
+  .feature .action { margin-top: 16px }
+  .past { grid-template-columns: 26% 1fr; gap: 0 14px; align-items: start }
+  .past img { margin-top: 4px; border-radius: 4px 12px 4px 4px }
+  .past :is(h2,h3) { font-size: 19px; line-height: 1.4; text-wrap: balance }
+  .past p { font-size: 14px; text-wrap: pretty }
+  .past .action { grid-column: 2; font-size: 15px }
+}

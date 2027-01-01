@@ -6,7 +6,7 @@ import { faqs } from "@/data/faq";
 import { catalogCountries } from "@/data/catalog";
 import { publishedProducts } from "@/data/products";
 import CountryProductCarousel from "@/components/CountryProductCarousel";
-import FestivalProductCard from "@/components/FestivalProductCard";
+import TourEvents from "@/components/TourEvents";
 import HomeBookingBanners from "@/components/HomeBookingBanners";
 import ProductCard from "@/components/ProductCard";
 import EventGallery from "@/components/EventGallery";
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const homeFaqs = faqs.filter((f) => /미정|어떻게 받|비용이 드|2명이|취소/.test(f.q));
 const countryRows = [
   { name: "일본", slug: "japan", description: "사가현의 벚꽃길과 미야자키·가고시마의 골프 리조트", products: [sagaSakura.slug, "hana-67b49d0d8a63", "hana-f2c173f5369f"] },
-  { name: "베트남", slug: "vietnam", description: "닌빈 로얄CC 대회 현장과 다낭·나트랑의 5일 일정", products: ["hana-b1557629f0e5", "hana-912f5b4e8824"], festival: true },
+  { name: "베트남", slug: "vietnam", description: "하노이·다낭·나트랑에서 즐기는 5일 골프여행", products: ["hana-0f8104f0807b", "hana-b1557629f0e5", "hana-912f5b4e8824"] },
   { name: "태국", slug: "thailand", description: "방콕·파타야의 호텔과 치앙마이의 골프텔", products: ["hana-cd8cbf27d594", "hana-bf3c78d5f18c", "hana-7a170301d0df"] },
   { name: "중국", slug: "china", description: "칭다오 3일, 샤먼 4일, 하이난 5일", products: ["hana-3de70b2e8f8e", "hana-d9ec5178e945", "hana-113dba734e28"] },
   { name: "필리핀", slug: "philippines", description: "클락 골프텔과 시내 호텔, 숙소에 따라 달라지는 5일 일정", products: ["hana-89ed0db8b937", "hana-2ca11e342bc8", "hana-1cde89363822"] },
@@ -88,10 +88,9 @@ export default function Home() {
               <p>{row.description}</p>
             </div>
             <CountryProductCarousel label={`${row.name} 골프투어`}>
-              {row.festival && <FestivalProductCard />}
               {row.items.map(p => <ProductCard key={p.slug} product={p} />)}
             </CountryProductCarousel>
-            {row.festival && <p className="text-sm text-mute mt-3">로얄CC 클럽 페스티벌은 종료되었습니다. 베트남 일반 상품은 항공권이 별도이며, 최종 요금과 포함 내역은 견적서에서 확인하실 수 있습니다.</p>}
+            {row.slug === "vietnam" && <p className="text-sm text-mute mt-3">베트남 상품은 항공권이 별도이며, 최종 요금과 포함 내역은 견적서에서 확인하실 수 있습니다.</p>}
           </section>)}
         </div>
       </div>
@@ -120,8 +119,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="event-photos" className={styles.events}>
-        <div className={styles.wrap + " " + styles.heading}>
+      <section id="events" className={styles.events} aria-labelledby="events-title">
+        <div className={styles.wrap}>
+          <div className={styles.heading}>
+            <h2 id="events-title">에스티행사</h2>
+            <Link href="/events/">행사 전체 보기 <span aria-hidden="true">↗</span></Link>
+          </div>
+          <TourEvents onHome />
+        </div>
+        <div id="event-photos" className={styles.wrap + " " + styles.heading + " pt-[var(--space)]"}>
           <h2>대회 현장</h2>
           <Link href="/about/">회사소개 <span aria-hidden="true">↗</span></Link>
           <p>에스티골프투어가 진행한 골프대회와 클럽 페스티벌의 현장 사진입니다.</p>
