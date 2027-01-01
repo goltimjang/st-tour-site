@@ -19,7 +19,7 @@ const PAGES = [
   { label: "해외 골프투어 견적", href: "/overseas/#quote", keys: "해외 견적 투어" },
   { label: "시즌별 추천 여행지", href: "/seasons/", keys: "시즌 계절 월별 추천 언제" },
   { label: "저장한 상품", href: "/saved/", keys: "찜 즐겨찾기 보관함" },
-  { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST그룹 회사 정보" },
+  { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST 회사 정보" },
   { label: `${sagaEvent.label} · ${sagaEvent.status}`, href: sagaEvent.href, keys: "에스티행사 벚꽃" },
   { label: `${royalEvent.label} · ${royalEvent.status}`, href: royalEvent.href, keys: "에스티행사 하노이 닌빈 사진 시상식" },
   ...aboutLinks,

@@ -17,7 +17,7 @@ export default function Group() {
     <section id="group" className={styles.wrap + " " + styles.group}>
       <div className={styles.groupLead}>
         <div>
-          <h2>ST그룹의 일곱 브랜드</h2>
+          <h2>ST의 일곱 브랜드</h2>
           <p>골프를 즐기는 분들과 골프장을 운영하는 분들 곁에서 일곱 브랜드가 각자의 역할을 맡고 있습니다.</p>
         </div>
         <GroupPhotos />

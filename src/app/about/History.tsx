@@ -17,7 +17,7 @@ const years = [
   [2024, "에스티공인중개사사무소 설립", "제2회 청인 아마추어 골프 상금대회 주관", "제3회 에스티골프 아마추어 상금대회 개최", "에스티골프투어 밴드 개설"],
   [2025, "캘러웨이스크린 세종점 운영", "골프장 운영·마케팅 전문회사 ‘골팀장’ 설립", "프렌즈스크린 나성점 운영"],
   [2026, "더힐 클럽 페스티벌 2026 주관", "아너스 스크린골프 상금대회 주관", "하노이 로얄CC 클럽 페스티벌 2026 주관", "에스티투어 밴드 회원 2,000명 돌파", "에스티골프아카데미 GDR세종점 운영", "에스티골프투어 홈페이지 개설"],
-  [2027, "일곱 브랜드를 ST로 통합"],
+  [2027, "브랜드 통합"],
 ] as const;
 
 export default function History() {
@@ -66,7 +66,7 @@ export default function History() {
     <div className={styles.historyHead}>
       <Image src="/brand/history-tee.webp" alt="더힐 홀인원 이벤트 참가자의 티샷" fill sizes="100vw" />
       <div className={styles.wrap}>
-        <h2 id="history-title">ST그룹의 역사</h2>
+        <h2 id="history-title">ST의 역사</h2>
         <p>2015년 세종토탈골프클럽을 시작으로<br />지난 12년간 동네 연습장에서 해외 골프장까지<br />골퍼 여러분과 함께해 왔습니다.</p>
       </div>
     </div>

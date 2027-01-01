@@ -13,11 +13,11 @@ import PosterShelf from "@/components/PosterShelf";
 import EventGallery from "@/components/EventGallery";
 import styles from "./about.module.css";
 
-const title = "회사소개 | 에스티골프투어와 ST그룹의 이야기";
-const description = "2015년 세종토탈골프클럽에서 시작한 ST그룹은 골프여행과 대회, 스크린골프장과 아카데미 운영, 부동산 중개와 마케팅을 통해 누구나 즐겁게 골프를 칠 수 있는 세상을 만들어 갑니다.";
+const title = "회사소개 | 에스티골프투어";
+const description = "2015년 세종토탈골프클럽에서 시작한 ST는 골프여행과 대회, 스크린골프장과 아카데미 운영, 부동산 중개와 마케팅을 통해 누구나 즐겁게 골프를 칠 수 있는 세상을 만들어 갑니다.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/about/" },
-  openGraph: { title, description, url: "/about/", images: ["/events/e06.webp"], type: "website", locale: "ko_KR" },
+  openGraph: { title, description, url: "/about/", images: ["/brand/coast.webp"], type: "website", locale: "ko_KR" },
 };
 const crumbLd = breadcrumbLd([{ name: "회사소개", path: "/about/" }]);
 const pageLd = webPageLd(title, "/about/", description);
@@ -27,15 +27,9 @@ export default function AboutPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
     <section className={styles.hero}>
+      <Image src="/brand/coast.webp" alt="바다를 따라 펼쳐진 골프 코스와 하늘을 나는 비행기" fill priority sizes="100vw" />
       <div className={styles.wrap}>
-        <div className={styles.heroCopy}>
-          <p>ST그룹</p>
-          <h1>모두가 즐겁게<br />골프를 치는 세상</h1>
-          <p>ST그룹은 국내외 골프투어와 대회를 기획하고 스크린골프장과 아카데미를 운영합니다. 매장을 열고 키워 가는 분들을 위해 부동산 중개와 마케팅도 함께합니다.</p>
-        </div>
-        <div className={styles.heroPhoto}>
-          <Image src="/events/e06.webp" alt="필드에서 풍선을 매고 함께 스윙 포즈를 취한 골퍼 네 명" width={928} height={640} priority />
-        </div>
+        <h1 className={styles.heroCopy}>모두가 골프를 즐기는 세상,<br /> ST가 만들어 갑니다<span>.</span></h1>
       </div>
     </section>
     <SectionNav />

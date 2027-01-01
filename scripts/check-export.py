@@ -44,6 +44,7 @@ about = (ROOT/'about/index.html').read_text().split('<main', 1)[1].split('</main
 for term in ['25,000','100,000','대회 주최','대회 주관','세종토탈골프클럽', '에스티골프아카데미 GDR세종점']:
  assert term in about, f'company introduction: missing {term}'
 assert '세종골프클럽' not in about and '시기별 연혁' not in about
+assert 'ST그룹' not in about and 'ST Group' not in about and '브랜드 통합' in about
 assert all(f'history-{year}' in pages['/about/'].ids for year in range(2015, 2028))
 # All company content is on /about/. Previous bookmarks still have a static fallback.
 sitemap = (ROOT/'sitemap.xml').read_text()
