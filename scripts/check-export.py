@@ -67,9 +67,11 @@ assert '<loc>https://www.stgolftours.com/events/</loc>' in sitemap
 for route in ['/', '/events/']:
  html=(ROOT/route.strip('/')/'index.html').read_text()
  assert '로얄CC 행사 기록' not in html and '에스티행사' in html
- assert '/events/' in pages[route].links
- assert pages[route].links.index('/products/saga-sakura-2027/') < pages[route].links.index('/promotion/')
- assert '진행중' in html and '종료' in html
+ assert 'nav-events' in pages[route].ids and '/events/' in pages[route].links
+ for section in [html.split('id="nav-events"', 1)[1].split('</nav>', 1)[0], html.split('<main', 1)[1].split('</main>', 1)[0]]:
+  links = Page(section).links
+  assert links.index('/products/saga-sakura-2027/') < links.index('/promotion/')
+  assert '진행중' in section and '종료' in section
 for route in ['/promotion/', '/products/royalcc-festival-2026/']:
  html=(ROOT/route.strip('/')/'index.html').read_text()
  assert '행사 종료' in html and '선착순 1차 모집 진행 중' not in html

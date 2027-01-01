@@ -1,3 +1,4 @@
+import { sagaEvent } from "@/data/tour-events";
 import Image from "next/image";
 import Link from "next/link";
 import ProductActions from "./ProductActions";
@@ -22,7 +23,7 @@ export default function SagaSakuraPage() {
     <div className={styles.heroBand}>
       <Image src={`${s.path}sakura-poster-hero.webp`} alt="" fill preload sizes="100vw" className={styles.heroImage} />
       <div className={styles.wrap}>
-        <nav aria-label="현재 위치" className={styles.breadcrumb}><Link href="/products/">해외 골프상품</Link><span>/</span><Link href="/products/country/japan/">일본</Link><Link href="/events/" className="ml-auto rounded bg-white/90 px-2 py-1 font-bold">에스티행사 · 진행중</Link></nav>
+        <nav aria-label="현재 위치" className={styles.breadcrumb}><Link href="/products/">해외 골프상품</Link><span>/</span><Link href="/products/country/japan/">일본</Link><Link href="/events/" className="ml-auto rounded bg-white/90 px-2 py-1 font-bold">에스티행사 · {sagaEvent.status}</Link></nav>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <h1>일본 사가현 벚꽃<br />3색 골프투어</h1>

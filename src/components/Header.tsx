@@ -5,14 +5,27 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
+import { royalEvent, sagaEvent } from "@/data/tour-events";
 import SiteSearch from "@/components/SiteSearch";
 
-type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+type NavLink = { href: string; label: string; status?: "진행중" | "종료" };
+type NavItem = NavLink & { children?: NavLink[] };
+
+const events: NavItem = { href: "/events/", label: "에스티행사", children: [sagaEvent, royalEvent] };
+
+function NavLabel({ link }: { link: NavLink }) {
+  if (!link.status) return link.label;
+  return <span className="event-nav-row">
+    <span>{link.label}</span>
+    <span className="event-nav-status" data-active={link.status === "진행중"}>{link.status}</span>
+  </span>;
+}
 
 const nav: NavItem[] = [
   { href: "/products/", label: "해외 골프상품", children: [{ href: "/products/", label: "전체 해외 상품" }, { href: "/events/", label: "에스티행사" }, { href: "/products/country/vietnam/", label: "베트남 골프상품" }, { href: "/products/country/thailand/", label: "태국 골프상품" }, { href: "/products/country/japan/", label: "일본 골프상품" }, { href: "/products/?theme=파크골프", label: "파크골프 여행" }, { href: "/saved/", label: "저장한 상품" }] },
   { href: "/overseas/", label: "맞춤 골프여행", children: [{ href: "/overseas/", label: "해외 맞춤 견적·골프장" }, { href: "/domestic/", label: "국내 맞춤 견적·골프장" }, { href: "/seasons/", label: "시즌별 여행지" }] },
   { href: "/booking/", label: "할인부킹" },
+  events,
   { href: "/about/", label: "회사소개" },
 ];
 
@@ -24,8 +37,11 @@ export default function Header() {
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const submenuTriggers = useRef<Record<string, HTMLButtonElement | null>>({});
   const pathname = usePathname();
+  // Saga is both an overseas product and an ST event. Highlight one primary category.
+  const inEvents = pathname === events.href || events.children?.some(c => pathname === c.href);
   const currentSection = (item: NavItem) => {
     if (pathname === item.href) return "page";
+    if (inEvents) return item === events ? "location" : undefined;
     if (pathname.startsWith(item.href) || item.children?.some(c => pathname.startsWith(c.href))) return "location";
     return undefined;
   };
@@ -112,7 +128,7 @@ export default function Header() {
                           aria-current={pathname === c.href ? "page" : undefined}
                           className="block whitespace-nowrap px-4 py-2.5 text-[14.5px] font-semibold text-ink/80 hover:text-royal hover:bg-paper"
                         >
-                          {c.label}
+                          <NavLabel link={c} />
                         </a>
                       ))}
                     </div>
@@ -160,9 +176,12 @@ export default function Header() {
           <nav id="mobile-menu" className="xl:hidden" aria-label="모바일 메뉴">
             {nav.map(n => n.children ? (
               <div key={n.href} className="mobile-links">
-                <strong>{n.label}</strong>
-                {n.children.map(c => (
-                  <a key={c.href} href={c.href}>{c.label}</a>
+                {n === events ? (
+                  <strong><a href={n.href} aria-current={currentSection(n)}>{n.label}<span aria-hidden="true" className="ml-2">→</span></a></strong>
+                ) : <strong>{n.label}</strong>}
+                {n.children.filter(c => c.href !== events.href).map(c => (
+                  <a key={c.href} href={c.href} className={c.status ? "col-span-full" : undefined}
+                    aria-current={pathname === c.href ? "page" : undefined}><NavLabel link={c} /></a>
                 ))}
               </div>
             ) : (

@@ -1,5 +1,6 @@
 "use client";
 
+import { royalEvent, sagaEvent } from "@/data/tour-events";
 import { useEffect, useRef, useState } from "react";
 import { countryBySlug } from "@/data/overseas-meta";
 import { aboutLinks } from "@/data/about";
@@ -19,8 +20,8 @@ const PAGES = [
   { label: "시즌별 추천 여행지", href: "/seasons/", keys: "시즌 계절 월별 추천 언제" },
   { label: "저장한 상품", href: "/saved/", keys: "찜 즐겨찾기 보관함" },
   { label: "회사소개", href: "/about/", keys: "에스티골프투어 ST그룹 회사 정보" },
-  { label: `${sagaSakura.title} · 진행중`, href: sagaSakura.path, keys: "에스티행사 벚꽃" },
-  { label: "로얄CC 클럽 페스티벌 · 종료", href: "/promotion/", keys: "에스티행사 하노이 닌빈 사진 시상식" },
+  { label: `${sagaEvent.label} · ${sagaEvent.status}`, href: sagaEvent.href, keys: "에스티행사 벚꽃" },
+  { label: `${royalEvent.label} · ${royalEvent.status}`, href: royalEvent.href, keys: "에스티행사 하노이 닌빈 사진 시상식" },
   ...aboutLinks,
   { label: "이용약관 · 취소환불 규정", href: "/terms/", keys: "취소 환불 위약금" },
   { label: "개인정보처리방침", href: "/privacy/", keys: "개인 정보 보관 파기" },
@@ -88,7 +89,7 @@ export default function SiteSearch({ onOpen }: { onOpen?: () => void }) {
           <button type="button" onClick={close} className="min-h-11 px-2 text-[15px] font-bold shrink-0">닫기</button>
         </div>
         <div className="overflow-y-auto overscroll-contain p-3">
-          {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.slug === sagaSakura.slug ? `${p.title} · 진행중` : p.title} sub={`${p.date ?? p.duration} · ${p.priceLabel ? `${p.priceLabel} ` : ""}${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
+          {prodHits.length > 0 && <Group title="판매 상품">{prodHits.map((p) => <Item key={p.slug} href={`/products/${p.slug}/`} title={p.slug === sagaSakura.slug ? `${p.title} · ${sagaEvent.status}` : p.title} sub={`${p.date ?? p.duration} · ${p.priceLabel ? `${p.priceLabel} ` : ""}${p.price} · ${p.priceNote ?? "조건별 안내"}`} note="예약 가능 여부는 상담 후 확인" onGo={close} />)}</Group>}
           {pageHits.length > 0 && <Group title="페이지 바로가기">{pageHits.map((p) => <Item key={p.href} href={p.href} title={p.label} onGo={close} />)}</Group>}
           {term && (!kr || !ov) && !loadError && <p role="status" className="p-3 text-sm text-mute">골프장 정보를 불러오는 중입니다.</p>}
           {loadError && <div role="status" className="p-3 text-sm"><p>골프장 정보를 불러오지 못했습니다. 상품·여행지 안내는 이용할 수 있습니다.</p><button type="button" className="min-h-11 underline text-royaldark" onClick={() => setAttempt((n) => n + 1)}>다시 불러오기</button></div>}
