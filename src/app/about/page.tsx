@@ -29,12 +29,12 @@ export default function AboutPage() {
     <section className={styles.hero}>
       <picture>
         <source media="(max-width: 699px)" srcSet="/brand/st-links-mobile.webp" width="1254" height="1254" />
-        <img src="/brand/st-links-desktop.webp" alt="푸른 바다가 내려다보이는 해안 골프장과 빨간 깃발을 담은 연출 이미지"
+        <img src="/brand/st-links-desktop.webp" alt="푸른 바다가 내려다보이는 해안 골프장과 흰색 ST 로고가 새겨진 빨간 깃발을 담은 연출 이미지"
           width="1942" height="809" fetchPriority="high" />
       </picture>
       <div className={styles.heroCopy}>
         <Image src="/brand/st.svg" alt="ST" width={145} height={108} loading="eager" />
-        <h1>모두가 골프를 즐기는 세상,<br /> ST가 만들어 갑니다<span>.</span></h1>
+        <h1>모두가 골프를 즐기는 세상,<br /> ST가 만들어 갑니다.</h1>
         <p>골프 라이프의 모든 순간을 함께</p>
       </div>
     </section>
