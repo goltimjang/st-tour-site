@@ -40,7 +40,11 @@ for route,p in pages.items():
   if ld.get('@type')=='FAQPage':
    qs=[q['name'] for q in ld['mainEntity']]
    if len(qs)!=len(set(qs)):errors.append(f'{route}: duplicate FAQ')
-assert '25,000' in (ROOT/'about/index.html').read_text(), 'stats must render server-side'
+about = (ROOT/'about/index.html').read_text().split('<main', 1)[1].split('</main>', 1)[0]
+for term in ['25,000','100,000','대회 주최','대회 주관','세종토탈골프클럽', '에스티골프아카데미 GDR세종점']:
+ assert term in about, f'company introduction: missing {term}'
+assert '세종골프클럽' not in about and '시기별 연혁' not in about
+assert all(f'history-{year}' in pages['/about/'].ids for year in range(2015, 2028))
 # All company content is on /about/. Previous bookmarks still have a static fallback.
 sitemap = (ROOT/'sitemap.xml').read_text()
 assert '<loc>https://www.stgolftours.com/about/</loc>' in sitemap

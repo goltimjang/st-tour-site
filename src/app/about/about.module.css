@@ -20,19 +20,24 @@
   text-wrap: balance;
 }
 .story h3 { font: 700 var(--subtitle)/1.4 var(--display); letter-spacing: -.035em }
-.letter p, .meaning, .group p, .chapterStory, .photos p {
+.letter p, .meaning, .group p, .photos p {
   font-size: var(--copy); line-height: 1.75; color: #344968; letter-spacing: -.015em; text-wrap: pretty;
 }
-.greeting, .brandIntro .wrap, .guide, .group, .chapter .wrap {
+.greeting, .brandIntro .wrap, .guide, .group {
   display: grid; grid-template-columns: var(--columns); column-gap: var(--gutter); align-items: start;
 }
-.greeting, .group, .brand, .chapter .wrap, .photos, .info { padding-block: var(--space) }
-.hero { position: relative; isolation: isolate; min-height: clamp(420px, 42vw, 860px); overflow: hidden }
-.hero img { z-index: -2; object-fit: cover; object-position: 60% 32% }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(112deg,#fff9,transparent 70%) }
-.hero .wrap { padding-top: clamp(46px, 5vw, 86px) }
-.hero h1 { font-size: var(--cover); line-height: 1.19 }
-.hero p { font-size: var(--intro); margin-top: 1.35em; line-height: 1.65; font-weight: 600 }
+.greeting, .group, .brand, .photos, .info { padding-block: var(--space) }
+.hero { background: var(--color-royal); color: white; overflow: hidden }
+.hero .wrap { display: grid; align-items: center; grid-template-columns: 47% 53%; min-height: min(37vw, 605px) }
+.heroCopy { padding-block: clamp(44px,5vw,80px); padding-right: 7% }
+.heroCopy p:first-child { font: 600 18px/1.4 var(--display); margin-bottom: 22px }
+.hero h1 { font-size: clamp(38px,4.45vw,62px); line-height: 1.22; color: white }
+.heroCopy p:last-child { font-size: clamp(16px,1.4vw,19px); line-height: 1.75; margin-top: 24px; max-width: 23em; text-wrap: pretty; color: #e7f0ff }
+.heroPhoto {
+  position: relative; align-self: stretch; margin-right: min(-20px, 556px - 50vw);
+  border-top-left-radius: clamp(62px,9vw,155px); overflow: hidden;
+}
+.heroPhoto img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 65% }
 .jump {
   position: sticky; top: var(--header); z-index: 25; height: var(--nav);
   background: white; box-shadow: inset 0 -1px var(--color-line);
@@ -50,6 +55,7 @@
 .jump a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1) }
 
 /* Greeting and group */
+.greeting h2 { font-size: clamp(34px,3.6vw,46px) }
 .greeting { grid-template-rows: auto 1fr; row-gap: 22px }
 .greeting > img {
   grid-area: 1 / 1 / 3 / 2; width: 100%; height: auto; border-radius: 0 64px 0 0;
@@ -59,7 +65,17 @@
 .name { margin-top: 24px; color: var(--color-royal); font-weight: 600 }
 .name strong { font: 700 22px var(--display); margin-left: 10px; letter-spacing: .12em }
 .groupLead { position: sticky; top: calc(var(--offset) + 32px) }
-.groupLead img { margin-top: var(--block); width: 100%; height: auto; border-radius: 0 44px 0 0 }
+.gallery { margin-top: var(--block); background: white }
+.frames { position: relative; overflow: hidden; aspect-ratio: 2; border-radius: 0 36px 0 0 }
+.frames img { width: 100%; object-fit: cover; object-position: center 55% }
+.frames img[aria-hidden=true] { opacity: 0 }
+.caption { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; gap: 6px; font-weight: 600; color: #415675; font-size: 14px }
+.caption span:last-child { display: flex; gap: 4px }
+.caption i { display: block; width: 14px; height: 3px; background: #c9d6e9 }
+.caption i[data-active=true] { background: var(--color-flame) }
+@media (prefers-reduced-motion: no-preference) {
+  .frames img { transition: opacity .55s ease }
+}
 .group ul { border-bottom: 1px solid var(--color-line) }
 .group li { padding: 20px 0; border-top: 1px solid var(--color-line) }
 .group li img { height: clamp(36px,3.5vw,44px); width: auto; max-width: 100%; object-fit: contain; object-position: left }
@@ -70,8 +86,7 @@
   to { opacity: 1; transform: translateY(0) }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .arrived { animation: unfold .65s cubic-bezier(.23,.75,.21,1) backwards }
-  .hero .wrap { animation: unfold .85s ease-out }
+  .heroCopy { animation: unfold .85s ease-out }
 }
 @media (prefers-reduced-motion: reduce) {
   .jump a::after { transition: none }
@@ -92,31 +107,42 @@
 .info dd span { display: inline-block; max-width: 100% }
 .info dt { font-weight: 700; color: var(--color-royal) }
 .links { display: flex; flex-wrap: wrap; gap: 12px }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .heroCopy { padding-block: 30px; padding-right: 6% }
+  .heroCopy p:first-child { font-size: 16px; margin-bottom: 12px }
+  .heroCopy p:last-child { margin-top: 15px; line-height: 1.65 }
+  .heroPhoto { align-self: center; aspect-ratio: 1.46; width: calc(100% + 20px) }
+}
 @media (max-width: 940px) {
   .story { --gutter: 32px }
   .info dl { grid-template-columns: 1fr }
   .info dl > div { padding-block: 12px }
   .info dl > div + div { border-top: 1px solid var(--color-line) }
-  .hero { min-height: 430px }
-  .hero img { object-position: 72% center }
-  .hero .wrap { padding-top: 50px }
+
 }
 @media (max-width: 760px) {
-  .hero { min-height: clamp(310px,88vw,420px) }
-  .hero .wrap { padding-top: clamp(74px,21vw,102px) }
-  .hero p { max-width: 24em; margin-top: 14px; text-wrap: pretty }
-  .hero img { object-position: 91% center }
-  .hero::before { background: linear-gradient(180deg, transparent 0%, #ffffff80 28%, #fffffff2 50%, #ffffffdc 64%, transparent 78%) }
+  .hero .wrap { display: block; padding: 0 }
+  .heroCopy { padding: 36px 20px 28px; max-width: 570px; margin-inline: auto }
+  .heroCopy p:first-child { font-size: 15px; margin-bottom: 12px }
+  .hero h1 { font-size: clamp(32px,9vw,46px) }
+  .heroCopy p:last-child { font-size: 16px; line-height: 1.65; margin-top: 16px; max-width: 29em }
+  .heroPhoto { margin: 0; aspect-ratio: 1.62; border-top-left-radius: 56px }
   .story { --nav: 52px; --columns: minmax(0, 1fr) }
   .jump .wrap { gap: 0; justify-content: space-around; padding-inline: 6px }
   .jump a { font-size: clamp(13px,3.7vw,16px); padding: 0 5px }
 
-  .greeting { grid-template-rows: auto; row-gap: var(--block); max-width: 600px }
-  .salutation br, .salutation .eyebrow { display: none }
+  .greeting h2 { font-size: clamp(34px,3.6vw,46px) }
+.greeting { grid-template-rows: auto; row-gap: var(--block); max-width: 600px }
+  .greeting h2 { font-size: clamp(29px,8vw,38px) }
   .greeting > img { grid-area: auto; position: static; max-width: 368px; margin-inline: auto; border-radius: 0 48px 0 0 }
   .name strong { font-size: 20px }
   .group { row-gap: var(--block); max-width: 600px }
-  .groupLead { position: static }
+  .groupLead { display: contents }
+  .gallery { z-index: 2; position: sticky; top: var(--offset); margin-top: 0; padding: 10px 0 12px }
+  .frames { max-height: 27svh; width: 100%; border-top-right-radius: 24px }
+  .caption { font-size: 13px; padding-top: 6px }
+  .caption i { width: 10px }
+  .group ul { margin-top: calc(-1 * var(--block)) }
   .group li { padding: 18px 0 }
   .group li img { height: min(11.4vw,42px) }
   .group li p { margin-top: 8px }
@@ -124,12 +150,21 @@
   .links { display: grid; gap: 10px }
 }
 .record { border-top: 1px solid var(--color-line); padding-block: clamp(30px,3.5vw,44px); text-align: center }
-.record dl { display: grid; grid-template-columns: repeat(3, 1fr) }
+.record dl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) }
 .record dl div + div { border-left: 1px solid var(--color-line) }
-.record dt { font-size: clamp(12px,3.3vw,16px); font-weight: 600 }
-.record dd { font: 700 clamp(18px,5.1vw,40px)/1.4 var(--display); color: var(--color-royal); margin-top: 8px; letter-spacing: -.04em }
-.record p { font-size: 13px; text-wrap: balance; margin-top: 18px; color: #535f71 }
+.record dt { color: #344968; font-size: clamp(15px,1.3vw,18px); font-weight: 600 }
+.record dd { font: 700 clamp(25px,3.1vw,42px)/1.35 var(--display); color: var(--color-royal); margin-top: 8px; letter-spacing: -.04em; white-space: nowrap }
+.record dd b { font-weight: 700; font-variant-numeric: tabular-nums }
+.record small { font-size: .61em; margin-left: .12em }
+.record small:first-child { margin: 0 .25em 0 0 }
+@media (max-width: 760px) {
+  .record dl { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 28px }
+  .record dl div:nth-child(3) { border: 0 }
+  .record dd { font-size: clamp(21px,6.6vw,34px); margin-top: 4px }
+  .record dt { font-size: 14px }
+}
 
+/* Brand */
 /* Brand */
 .eyebrow {
   display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
@@ -154,7 +189,7 @@
 .preview button { cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600 }
 .preview button::before { content: ""; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px currentColor }
 .preview button[aria-pressed=true]::before { background: var(--color-flame); border: 3px solid white }
-.preview button:focus-visible, .periods a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+.preview button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
 .palette { display: grid; gap: 24px }
 .palette > div { border-top: 42px solid var(--color-royal); padding-top: 10px }
 .palette > div + div { border-color: var(--color-flame) }
@@ -186,75 +221,72 @@
 .historyHead .wrap { width: 100% }
 .historyHead h2 { color: white }
 .historyHead p { font-size: clamp(16px,1.45vw,20px); margin-top: var(--paragraph); line-height: 1.68 }
-.history { --bar: 56px; border-bottom: 1px solid var(--color-line) }
-.periods {
-  position: sticky; top: var(--offset); z-index: 20;
-  background: var(--color-royaldark); color: #c5d6ef;
+.historyHead p { text-wrap: pretty }
+.timeline {
+  --space-x: clamp(25px,4vw,56px);
+  position: relative; max-width: 1100px; margin: var(--space) auto; padding-inline: 20px;
+  --track: 50%;
 }
-.periods .wrap { display: flex; align-items: stretch }
-.periods a {
-  display: grid; place-items: center; position: relative; flex: 1; height: var(--bar);
-  font: 600 clamp(17px,1.4vw,21px)/1.2 var(--display);
-  font-variant-numeric: tabular-nums;
+.timeline::before, .timeline::after {
+  content: ""; position: absolute; left: var(--track); top: 0; bottom: 0;
+  width: 2px; margin-left: -1px; background: #dae3ef;
 }
-.periods a::after {
-  content: ""; position: absolute; inset: auto 0 0;
-  height: 4px; background: var(--color-flame); transform: scaleX(0);
+.timeline::after { transform-origin: top; transform: scaleY(var(--progress,1)); background: var(--color-royal) }
+.year {
+  --side: 1;
+  position: relative; width: 50%; margin-left: 50%; padding: 10px 0 26px var(--space-x);
+  scroll-margin-top: calc(var(--offset) - 80px);
 }
-.periods a:is([aria-current], :hover, :focus-visible) { color: white }
-.periods a[aria-current]::after { transform: scaleX(1) }
-.chapter { scroll-margin-top: calc(var(--bar) + var(--offset) - 100px) }
-.chapter:nth-child(even) { background: #f4f7fc }
-@media (min-height: 800px) and (min-width: 801px) {
-  .chapterLead { position: sticky; top: calc(var(--offset) + var(--bar) + 32px) }
+.year:nth-child(odd) { --side: -1; margin-left: 0; padding-inline: 0 var(--space-x); text-align: right }
+.year::before {
+  content: ""; position: absolute; z-index: 1; top: 34px; left: 0; width: 12px; height: 12px;
+  background: var(--color-royal); border-radius: 50%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 5px white;
 }
-.chapterLead h3 { color: #122b4e; text-wrap: balance }
-.dates {
-  display: flex; align-items: baseline; color: var(--color-royal);
-  font: 700 clamp(52px,5.6vw,72px)/1 var(--display); letter-spacing: -.065em; margin-bottom: 14px;
-}
-.dates span { font-size: .58em; letter-spacing: -.05em; font-weight: 500; margin-left: .32em }
-.chapterStory { margin-top: 12px }
-.palette dd, .year li { text-wrap: pretty }
-.chapter figure { margin-top: 24px }
-.chapter img { width: 100%; height: auto; border-radius: 0 52px 0 0 }
-.chapter figcaption { margin-top: 10px; font-size: 14px; color: #425675 }
-.log { border-top: 2px solid var(--color-royal) }
-.year { display: grid; grid-template-columns: max-content 1fr; gap: clamp(18px,2.4vw,36px); padding: 22px 0 }
-.year:last-child { padding-bottom: 0 }
-.year + .year { border-top: 1px solid #ccd7e5 }
-.year h4 { font: 700 clamp(21px,2vw,26px)/1.25 var(--display); letter-spacing: -.04em; color: var(--color-royal) }
-.year li { position: relative; padding-left: 15px; color: #284363; font-size: var(--copy); line-height: 1.65; font-weight: 500; letter-spacing: -.02em }
-.year li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--color-flame) }
-.year li + li { margin-top: 8px }
-@media (prefers-reduced-motion: no-preference) {
-  .periods a::after { transition: transform .32s ease }
+.year:nth-child(odd)::before { left: 100% }
+.year[data-current]::before { background: var(--color-flame); box-shadow: 0 0 0 5px white, 0 0 0 6px #f32d2660 }
+.year h3 { color: var(--color-royal); font-size: clamp(38px,4vw,52px); line-height: 1.12; letter-spacing: -.045em }
+.year ul { margin-top: 10px; color: #263f60; font-size: clamp(16px,1.45vw,19px); line-height: 1.58; font-weight: 550; letter-spacing: -.02em }
+.year li + li { margin-top: 6px }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .year > div {
+    opacity: var(--reveal, 1);
+    transform: translateX(calc(var(--side) * (1 - var(--reveal, 1)) * 18px));
+  }
 }
 @media (max-width: 760px) {
-  .history { --bar: 46px }
   .historyHead { min-height: 290px; align-items: end }
   .historyHead .wrap { padding-bottom: 26px }
   .historyHead img { object-position: 86% 15% }
-  .historyHead::after { background: linear-gradient(transparent,#06234e30 27%,#06234ee6 96%) }
+  .historyHead::after { background: linear-gradient(transparent,#06234e30 15%,#06234ef5 96%) }
   .historyHead p { margin-top: 10px }
-  .periods .wrap { padding-inline: 6px }
-  .periods a { font-size: clamp(12px,3.4vw,17px); letter-spacing: -.035em }
-  .periods a:last-child { flex: .7 }
-  .chapter .wrap { row-gap: var(--block); max-width: 600px }
-  .dates { font-size: clamp(44px,12.3vw,58px); margin-bottom: 12px }
-  .chapter figure { margin-top: 20px }
-  .chapter img { border-top-right-radius: 36px }
-  .year { padding-block: 18px; gap: 10px }
-  .year li + li { margin-top: 7px }
+  .year::before { top: 30px }
 }
-@media (max-width: 560px) {
-  .year { grid-template-columns: 1fr }
+@media (max-width: 640px) {
+  .timeline { --track: 50%; padding: 0 18px }
+  .year, .year:nth-child(odd) { width: 100%; padding: 28px 0; margin: 0; text-align: center }
+  .year::before, .year:nth-child(odd)::before { top: 0; left: 50%; width: 10px; height: 10px }
+  .year::after { content: ""; position: absolute; inset: 28px 0; z-index: 1; background: white }
+  .year > div { position: relative; z-index: 2; padding: 8px 0 }
+  .year h3 { font-size: 34px }
+  .year li { text-wrap: balance }
+  .year li + li { margin-top: 9px }
+  .year:last-child::after { bottom: 0 }
+  .year:last-child { padding-bottom: 0 }
 }
 @media (max-width: 639px) {
   .story { --header: 69px }
 }
 
 @media (max-height: 560px) {
-  .jump, .periods, .groupLead, .greeting > img { position: static }
-  .story > section[id], .chapter { scroll-margin-top: calc(var(--header) - 100px) }
+  .jump, .gallery, .groupLead, .greeting > img { position: static }
+  .story > section[id], .year { scroll-margin-top: calc(var(--header) - 100px) }
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  .groupLead { top: calc(var(--offset) + 6px) }
+  .gallery { margin-top: 12px }
+}
+@media print {
+  .year > div { transform: none; opacity: 1 }
+  .year { break-inside: avoid }
 }

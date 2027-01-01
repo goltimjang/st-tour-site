@@ -10,9 +10,10 @@ export default function Brand() {
     <div className={styles.brandIntro}>
       <div className={styles.wrap}>
         <div>
-          <p className={styles.eyebrow} lang="en">ST Brand Identity</p>
-          <h2 id="brand-heading">ST의 불꽃</h2>
-          <p className={styles.meaning}>T 위로 솟은 불꽃은 새로운 코스에 도전하는 골퍼의 열정을 상징합니다. 바탕에 따라 ST의 글자색은 달라져도 불꽃 끝의 붉은빛은 그대로입니다.</p>
+          <p className={styles.eyebrow} lang="en">ST Group CI</p>
+          <h2 id="brand-heading">ST의 불꽃에 담은 약속</h2>
+          <p className={styles.meaning}>처음 공이 똑바로 날아간 날의 기쁨, 동반자의 멋진 샷에 함께 환호하는 순간. T 위로 피어오르는 불꽃은 한 사람의 즐거움이 동반자에게 번지는 모습을 담고 있습니다.</p>
+          <p className={styles.meaning}>ST그룹의 일곱 브랜드는 이 불꽃을 함께 씁니다. 누구나 즐겁게 골프를 칠 수 있는 세상을 만들겠다는 약속입니다.</p>
         </div>
         <div className={styles.symbol}>
           <Image src="/brand/st.svg" width={145} height={108} alt="ST그룹의 불꽃 심벌" />
@@ -36,11 +37,11 @@ export default function Brand() {
         <dl className={styles.palette}>
           <div>
             <dt>로열 네이비 <span>#0B3B82</span></dt>
-            <dd>여행을 맡겨주신 분들과의 약속을 상징합니다.</dd>
+            <dd>처음 배울 때부터 필드에 나서는 날까지, 언제든 믿고 찾을 수 있는 동반자를 뜻합니다.</dd>
           </div>
           <div>
             <dt>플레임 레드 <span>#F32D26</span></dt>
-            <dd>낯선 코스에서 첫 티샷을 앞둔 설렘을 담았습니다.</dd>
+            <dd>첫 티샷을 앞둔 설렘과 함께 치는 즐거움을 담았습니다.</dd>
           </div>
         </dl>
       </div>

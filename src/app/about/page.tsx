@@ -5,6 +5,7 @@ import { site } from "@/data/site";
 import { breadcrumbLd, webPageLd } from "@/data/jsonld";
 import SectionNav from "./SectionNav";
 import Greeting from "./Greeting";
+import Records from "./Records";
 import Brand from "./Brand";
 import Group from "./Group";
 import History from "./History";
@@ -13,10 +14,10 @@ import EventGallery from "@/components/EventGallery";
 import styles from "./about.module.css";
 
 const title = "회사소개 | 에스티골프투어와 ST그룹의 이야기";
-const description = "세종골프클럽에서 시작한 에스티골프투어의 이야기입니다. 대표 인사말과 불꽃 심벌의 의미, ST그룹의 일곱 브랜드, 연혁과 행사 사진을 소개합니다.";
+const description = "2015년 세종토탈골프클럽에서 시작한 ST그룹은 골프여행과 대회, 스크린골프장과 아카데미 운영, 부동산 중개와 마케팅을 통해 누구나 즐겁게 골프를 칠 수 있는 세상을 만들어 갑니다.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/about/" },
-  openGraph: { title, description, url: "/about/", images: ["/og-share-st.jpg"], type: "website", locale: "ko_KR" },
+  openGraph: { title, description, url: "/about/", images: ["/events/e06.webp"], type: "website", locale: "ko_KR" },
 };
 const crumbLd = breadcrumbLd([{ name: "회사소개", path: "/about/" }]);
 const pageLd = webPageLd(title, "/about/", description);
@@ -26,22 +27,20 @@ export default function AboutPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
     <section className={styles.hero}>
-      <Image src="/brand/coast.webp" fill priority alt="" sizes="100vw" />
       <div className={styles.wrap}>
-        <h1>세종골프클럽에서<br />시작한 골프여행</h1>
-        <p>에스티골프투어는 국내외 골프장 예약부터<br />여행 일정과 대회 준비까지 맡고 있습니다.</p>
+        <div className={styles.heroCopy}>
+          <p>ST그룹</p>
+          <h1>모두가 즐겁게<br />골프를 치는 세상</h1>
+          <p>ST그룹은 국내외 골프투어와 대회를 기획하고 스크린골프장과 아카데미를 운영합니다. 매장을 열고 키워 가는 분들을 위해 부동산 중개와 마케팅도 함께합니다.</p>
+        </div>
+        <div className={styles.heroPhoto}>
+          <Image src="/events/e06.webp" alt="필드에서 풍선을 매고 함께 스윙 포즈를 취한 골퍼 네 명" width={928} height={640} priority />
+        </div>
       </div>
     </section>
     <SectionNav />
     <Greeting />
-    <section className={styles.wrap + " " + styles.record} aria-label="에스티골프투어 운영 실적">
-      <dl>
-        <div><dt>국내외 골프여행</dt><dd>{site.stats.teams.toLocaleString("ko-KR")}팀</dd></div>
-        <div><dt>함께한 골퍼</dt><dd>{site.stats.people}명</dd></div>
-        <div><dt>대회 주최·주관</dt><dd>{parseInt(site.stats.tournaments, 10)}회 이상</dd></div>
-      </dl>
-      <p>에스티골프투어 자체 집계 기준으로, 인원은 한 팀당 4명으로 환산했습니다.</p>
-    </section>
+    <Records />
     <Brand />
     <Group />
     <History />
