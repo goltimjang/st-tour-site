@@ -40,7 +40,9 @@ for route,p in pages.items():
   if ld.get('@type')=='FAQPage':
    qs=[q['name'] for q in ld['mainEntity']]
    if len(qs)!=len(set(qs)):errors.append(f'{route}: duplicate FAQ')
-about = (ROOT/'about/index.html').read_text().split('<main', 1)[1].split('</main>', 1)[0]
+about_html = (ROOT/'about/index.html').read_text()
+assert '<title>회사소개 | 에스티골프투어</title>' in about_html
+about = about_html.split('<main', 1)[1].split('</main>', 1)[0]
 for term in ['25,000','100,000','대회 주최','대회 주관','세종토탈골프클럽', '에스티골프아카데미 GDR세종점']:
  assert term in about, f'company introduction: missing {term}'
 assert '세종골프클럽' not in about and '시기별 연혁' not in about

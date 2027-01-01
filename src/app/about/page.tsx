@@ -16,7 +16,7 @@ import styles from "./about.module.css";
 const title = "회사소개 | 에스티골프투어";
 const description = "2015년 세종토탈골프클럽에서 시작한 ST는 골프여행과 대회, 스크린골프장과 아카데미 운영, 부동산 중개와 마케팅을 통해 누구나 즐겁게 골프를 칠 수 있는 세상을 만들어 갑니다.";
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/about/" },
+  title: { absolute: title }, description, alternates: { canonical: "/about/" },
   openGraph: { title, description, url: "/about/", images: ["/brand/coast.webp"], type: "website", locale: "ko_KR" },
 };
 const crumbLd = breadcrumbLd([{ name: "회사소개", path: "/about/" }]);
