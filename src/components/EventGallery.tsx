@@ -1,11 +1,12 @@
 import Image from "next/image";
 import eventsData from "@/data/events.json";
+import styles from "./EventGallery.module.css";
 import AutoCarousel from "@/components/AutoCarousel";
 
 export default function EventGallery({ royalOnly = false, archive = false }: { royalOnly?: boolean; archive?: boolean }) {
   const photos = royalOnly ? eventsData.filter(p => p.event === "royalcc-2026") : eventsData;
   const cards = photos.map(p => (
-    <figure key={p.src} className="h-full rounded-2xl overflow-hidden border border-line bg-white">
+    <figure key={p.src} className={archive ? "h-full overflow-hidden" : "h-full rounded-2xl overflow-hidden border border-line bg-white"}>
       <a href={p.full ?? p.src} target="_blank" rel="noopener noreferrer"
         aria-label={`${p.caption} 크게 보기 (새 창)`}
         className="block cursor-zoom-in focus-visible:!outline-offset-[-4px]">
@@ -18,7 +19,7 @@ export default function EventGallery({ royalOnly = false, archive = false }: { r
     </figure>
   ));
   return (
-    <div className="mx-auto max-w-6xl px-5">
+    <div className={`mx-auto max-w-6xl px-5${archive ? " " + styles.archive : ""}`}>
       {royalOnly ? <div className="grid gap-5 md:grid-cols-3">{cards}</div>
         : <AutoCarousel label="실제 대회 현장 사진" variant={archive ? "archive" : "cards"}>{cards}</AutoCarousel>}
     </div>

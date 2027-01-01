@@ -35,11 +35,11 @@ export const metadata: Metadata = {
 };
 const homeFaqs = faqs.filter((f) => /미정|어떻게 받|비용이 드|2명이|취소/.test(f.q));
 const countryRows = [
-  { name: "일본", slug: "japan", description: "사가현의 벚꽃길과 미야자키·가고시마의 골프 리조트", products: [sagaSakura.slug, "hana-67b49d0d8a63", "hana-f2c173f5369f"] },
+  { name: "일본", slug: "japan", description: "사가현 벚꽃길과 미야자키·가고시마 골프 리조트", products: [sagaSakura.slug, "hana-67b49d0d8a63", "hana-f2c173f5369f"] },
   { name: "베트남", slug: "vietnam", description: "하노이·다낭·나트랑에서 즐기는 5일 골프여행", products: ["hana-0f8104f0807b", "hana-b1557629f0e5", "hana-912f5b4e8824"] },
   { name: "태국", slug: "thailand", description: "방콕·파타야의 호텔과 치앙마이의 골프텔", products: ["hana-cd8cbf27d594", "hana-bf3c78d5f18c", "hana-7a170301d0df"] },
   { name: "중국", slug: "china", description: "칭다오 3일, 샤먼 4일, 하이난 5일", products: ["hana-3de70b2e8f8e", "hana-d9ec5178e945", "hana-113dba734e28"] },
-  { name: "필리핀", slug: "philippines", description: "클락 골프텔과 시내 호텔, 숙소에 따라 달라지는 5일 일정", products: ["hana-89ed0db8b937", "hana-2ca11e342bc8", "hana-1cde89363822"] },
+  { name: "필리핀", slug: "philippines", description: "골프텔과 시내 호텔, 숙소별 클락 5일 일정", products: ["hana-89ed0db8b937", "hana-2ca11e342bc8", "hana-1cde89363822"] },
 ].map(row => ({ ...row, items: row.products.map(slug => publishedProducts.find(p => p.slug === slug && p.country === row.name && !p.photoPending)).filter(p => p !== undefined) }));
 
 const homeCountryOrder = new Set([...countryRows.map(row => row.slug), ...catalogCountries.map(country => country.slug)]);
@@ -90,7 +90,7 @@ export default function Home() {
             <CountryProductCarousel label={`${row.name} 골프투어`}>
               {row.items.map(p => <ProductCard key={p.slug} product={p} />)}
             </CountryProductCarousel>
-            {row.slug === "vietnam" && <p className="text-sm text-mute mt-3">베트남 상품은 항공권이 별도이며, 최종 요금과 포함 내역은 견적서에서 확인하실 수 있습니다.</p>}
+            {row.slug === "vietnam" && <p className={styles.note}>베트남 상품은 항공권이 별도입니다. 최종 요금과 포함 내역은 견적서에서 확인해 주세요.</p>}
           </section>)}
         </div>
       </div>
@@ -103,7 +103,7 @@ export default function Home() {
         <HomeBookingBanners />
         <nav className={styles.wrap + " " + styles.themes} aria-label="다른 조건으로 골프여행 찾기">
           <Link href="/products/?theme=파크골프"><strong>파크골프 여행</strong>태국·일본·베트남 상품 보기</Link>
-          <Link href="/products/"><strong>출발지별 골프여행</strong>부산·대구·청주 등 출발지별 상품 보기</Link>
+          <Link href="/products/"><strong>출발지별 골프여행</strong>부산·대구·청주 등 출발지로 찾기</Link>
         </nav>
       </div>
 
@@ -111,9 +111,9 @@ export default function Home() {
         <div className={styles.wrap}>
           <h2>견적부터 예약까지</h2>
           <ol>{[
-            ["여행 상담", "언제, 몇 분이 함께 가시나요? 날짜나 여행지가 아직 고민이라면 상담하면서 정하셔도 됩니다."],
-            ["견적과 일정 확인", "견적서에서 항공권 포함 여부와 숙박비, 라운드 비용을 확인하세요. 바꾸고 싶은 일정은 함께 조율합니다."],
-            ["예약 진행", "티타임과 숙소, 항공편을 예약할 수 있는지 확인합니다. 총액과 취소 조건을 안내한 뒤 예약을 진행합니다."],
+            ["여행 상담", "함께 가실 인원을 알려주세요. 날짜와 여행지는 상담하며 정하셔도 됩니다."],
+            ["견적과 일정 확인", "항공권 포함 여부와 숙박비, 라운드 비용을 확인하고 원하는 일정으로 조율합니다."],
+            ["예약 진행", "티타임과 숙소, 항공편을 확인한 뒤 총액과 취소 조건을 안내하고 예약을 진행합니다."],
           ].map(([title, desc]) => <li key={title}><h3>{title}</h3><p>{desc}</p></li>)}</ol>
           <a href="#quick-quote" className="btn bg-white text-royal">맞춤 견적 요청하기</a>
         </div>
@@ -130,9 +130,9 @@ export default function Home() {
         <div id="event-photos" className={styles.wrap + " " + styles.heading + " pt-[var(--space)]"}>
           <h2>대회 현장</h2>
           <Link href="/about/">회사소개 <span aria-hidden="true">↗</span></Link>
-          <p>에스티골프투어가 진행한 골프대회와 클럽 페스티벌의 현장 사진입니다.</p>
+          <p>클럽 페스티벌과 아마추어 대회 현장을 담았습니다.</p>
         </div>
-        <EventGallery />
+        <EventGallery archive />
         <div className={styles.wrap}><a href={site.bandUrl} target="_blank" rel="noopener noreferrer" className={styles.band}>밴드에서 소식 보기 ↗</a></div>
       </section>
 

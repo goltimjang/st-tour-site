@@ -10,7 +10,7 @@
 .hero h1 { font-size: var(--cover); line-height: 1.19 }
 .hero p { font-size: var(--intro); font-weight: 600; line-height: 1.65; margin-top: 1em; text-wrap: balance; letter-spacing: -.025em }
 .heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 10px; margin-bottom: var(--block) }
-.heading p { grid-column: 1/-1; color: #344968; font-size: var(--copy); line-height: 1.75; text-wrap: pretty; letter-spacing: -.015em }
+.heading p { grid-column: 1/-1; color: #344968; font-size: var(--copy); line-height: 1.65; text-wrap: balance; letter-spacing: -.015em }
 .heading a, .faq a, .band { display: inline-flex; align-items: center; gap: 6px; color: var(--color-royal); font-weight: 650; min-height: 44px }
 .heading a span { font-size: 20px }
 .heading a:hover, .band:hover, .faq a:hover { text-decoration: underline; text-underline-offset: 4px }
@@ -24,11 +24,17 @@
 .places [data-featured=true] h3::before { content: ""; width: 24px; height: 4px; background: var(--color-flame); display: block; margin-bottom: 8px }
 .places img { transition-duration: .6s }
 .tours { background: #f4f7fc }
-.shelf { padding-block: var(--space) }
+.shelf { padding-block: clamp(36px, 4.2vw, 60px) }
+.shelf .heading { margin-bottom: clamp(16px, 1.8vw, 24px) }
+.note { margin-top: 14px; font-size: 14px; color: #526682; line-height: 1.65; text-wrap: pretty }
 .shelf + .shelf { border-top: 1px solid var(--color-line) }
 .shelf :global(.product-card) { border-radius: 6px 38px 6px 6px; border: none; box-shadow: 0 3px 12px #06234e09 }
-.shelf :global(.product-card) h3 { font-size: clamp(18px,1.45vw,21px); color: #112642; letter-spacing: -.025em }
+.shelf :global(.product-card) > div > p:first-child { text-wrap: pretty; line-height: 1.55 }
+.shelf :global(.product-card) h3 { min-height: 0; text-wrap: balance; line-height: 1.38; font-size: clamp(18px,1.45vw,21px); color: #112642; letter-spacing: -.025em }
+.shelf :global(.product-card) h3 + p { margin-top: 8px }
+.shelf :global(.product-card) h3 + p span { display: inline-block; max-width: 100% }
 .shelf :global(.product-card) > a { aspect-ratio: 1.65 }
+.shelf :global(.product-card) > div > div { padding-top: 16px }
 .shelf :global(.product-quote-link) { color: var(--color-royal); font-size: 16px }
 .booking, .guide, .events, .faq { padding-block: var(--space) }
 .booking h3 { font: 700 var(--subtitle)/1.35 var(--display); letter-spacing: -.035em; color: var(--color-royal) }
@@ -43,18 +49,19 @@
 .guide ol { display: grid; grid-template-columns: repeat(3,1fr); margin-block: calc(var(--block) + 8px) var(--block) }
 .guide li { position: relative; padding: 26px 12% 0 0; border-top: 1px solid #aec9f2 }
 .guide li::before { content: ""; position: absolute; left: 0; top: -7px; width: 13px; height: 13px; border-radius: 50%; background: white }
+.guide li:last-child { padding-right: 0 }
 .guide li:last-child::before { background: var(--color-flame); box-shadow: 0 0 0 4px var(--color-royal) }
 .guide h3 { font-size: var(--subtitle); line-height: 1.4; letter-spacing: -.04em; font-weight: 700; margin-bottom: 8px }
-.guide p { color: #eef5ff; line-height: 1.75; font-size: var(--copy); text-wrap: pretty }
+.guide p { color: #eef5ff; line-height: 1.75; font-size: var(--copy); text-wrap: balance }
 .guide a:focus-visible { outline-color: white }
 .events { overflow: hidden; background: #f4f7fc }
-.events figure { border: none; border-radius: 6px 30px 6px 6px }
+.events .heading { margin-bottom: clamp(18px, 2vw, 28px) }
 .band { margin-top: 14px }
 .faq { display: grid; grid-template-columns: 41% 1fr; gap: clamp(32px,6vw,76px) }
 .faq a { margin-top: 14px }
 .faq details { border-bottom: 1px solid var(--color-line) }
 .faq details:first-child { border-top: 2px solid var(--color-royal) }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; padding-block: 18px; cursor: pointer }
+.faq summary { text-wrap: pretty; line-height: 1.5; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; padding-block: 18px; cursor: pointer }
 .faq summary::-webkit-details-marker { display: none }
 .faq summary::after { content: "+"; color: var(--color-royal); font-size: 22px }
 .faq details[open] summary::after { content: "−"; color: var(--color-flame) }
@@ -76,14 +83,22 @@
   .hero .wrap { padding-block: clamp(22px,7vw,40px) 140px }
   .hero img { object-position: center 60% }
   .hero p { margin-top: 12px }
-  .heading { gap: 4px 8px }
+  .heading { gap: 4px 8px; margin-bottom: 16px }
+  .places { padding-block: 22px 32px }
+  .shelf :global(.product-card) > div { padding: 16px }
+  .shelf :global(.product-card) h3 { font-size: 18px }
+  .shelf :global(.product-quote-link) { margin-top: 12px }
+  .booking :global(.country-products-slide) > a { border-top-right-radius: 32px }
   .heading a, .faq a { font-size: 14px; gap: 3px }
   .heading a span { font-size: 16px }
   .places :global(.country-rail) { gap: 12px; grid-auto-columns: 43% }
   .places :global(.country-rail) a { border-top-right-radius: 26px; padding: 12px 14px }
   .themes, .guide ol, .faq { grid-template-columns: 1fr }
   .themes a { padding-block: 14px }
-  .guide ol { margin-block: var(--block) }
+  .guide ol { margin-block: var(--block); padding-left: 6px }
+  .guide p { text-wrap: balance }
+  .guide a { width: 100%; justify-content: center }
+  .events .heading p { text-wrap: pretty }
   .guide li { padding: 0 0 26px 24px; border: 0 }
   .guide li:not(:last-child)::after { position: absolute; content: ""; top: 16px; left: 0; bottom: -16px; width: 1px; background: #aec9f2 }
   .guide li::before { top: 11px; left: -6px; z-index: 1 }
@@ -93,6 +108,11 @@
   .faq > div:first-child { display: flex; align-items: center; justify-content: space-between }
   .faq a { margin-top: 0 }
   .faq summary { font-size: 17px }
+}
+@media (max-width: 359px) {
+  .shelf :global(.product-card) h3 + p { font-size: 13px; letter-spacing: -.02em }
+  .shelf :global(.product-card) > div { padding-inline: 14px }
+  .heading p { font-size: 15px }
 }
 @media (prefers-reduced-motion:no-preference) {
   .hero .wrap { animation: arrive .75s ease-out }

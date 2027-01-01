@@ -69,9 +69,11 @@
   .regions { margin: 10px 0 }
   .regions fieldset { padding: 10px }
   .regions fieldset p { font-size: 13px; line-height: 1.5; margin-bottom: 8px }
-  .regions fieldset button { min-height: 44px; padding-block: 4px; line-height: 1.35 }
-  .regions fieldset button:last-child { grid-column: auto }
-  .regions fieldset button:last-child:nth-child(odd) { grid-column: 1/-1 }
+  .regions fieldset > div { display: flex; flex-wrap: wrap }
+  .regions fieldset button {
+    flex: 1 0 max-content; min-inline-size: calc(50% - 4px) !important; max-width: 100%;
+    min-height: 44px; padding-block: 4px; line-height: 1.35; text-wrap: balance;
+  }
   .saga { font-size: 15px; margin-top: 6px }
 }
 @media (max-width:370px) {

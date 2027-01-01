@@ -1,5 +1,5 @@
 .dialog {
-  --width: min(440px, 100vw - 24px, max(300px, (100dvh - 80px) * .8));
+  --width: min(440px, 100vw - 24px, max(296px, (100dvh - 80px) * 1100 / 1549));
   /* Keep the controls still while the two poster heights alternate. */
   position: fixed;
   inset: 0;
@@ -46,7 +46,7 @@
 .header button:focus-visible, .posterLink:focus-visible { outline-offset: -3px; }
 .header button[aria-pressed] { color: #54627b; }
 .header button[aria-pressed="true"] {
-  color: #082D64;
+  color: var(--color-royal);
   background: #eaf0ff;
 }
 .header .playback { display: grid; place-items: center; margin-left: auto; }

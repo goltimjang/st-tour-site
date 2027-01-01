@@ -1,0 +1,12 @@
+/* Fit every event photo at a common height while preserving its full frame. */
+.archive :global(.auto-rail-archive) { grid-auto-columns: max-content }
+.archive figure { width: min-content; border: none; border-radius: 0 }
+.archive figure a { width: max-content; border-radius: 0 24px 0 0; overflow: hidden }
+.archive figure img { height: clamp(120px, 43vw - 16px, 214px); width: auto; max-width: none }
+@media (min-width: 640px) {
+  .archive figure img { height: min(calc((100vw - 60px) / 3.74), 226px) }
+}
+@media (min-width: 1024px) {
+  .archive figure img { height: min(calc((100vw - 80px) / 5.4), 198px) }
+}
+.archive figcaption { padding: 12px 0 0; text-wrap: balance; color: #344968; line-height: 1.6 }

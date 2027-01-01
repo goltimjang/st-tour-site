@@ -7,7 +7,7 @@ import styles from "./TourEvents.module.css";
 
 export default function TourEvents({ onHome = false }: { onHome?: boolean }) {
   const Title = onHome ? "h3" : "h2";
-  return <div className={styles.list}>
+  return <div className={styles.list} data-home={onHome}>
     <Link href={sagaEvent.href} className={styles.feature}>
       <div className={styles.course}>
         <Image src={saga.courses[1].image} alt={saga.courses[1].caption} fill

@@ -14,7 +14,7 @@ export default function ProductCard({ product: p }: { product: Product }) {
       {!p.photoPending && p.thumbCaption && <p className="mb-2 text-xs leading-relaxed text-mute">{p.thumbCaption}</p>}
       <p className="text-xs font-semibold text-royaldark mb-2">{p.country} · {p.area ?? "하노이·닌빈"}</p>
       <h3 className="text-[18px] font-bold leading-snug text-navy"><Link href={`/products/${p.slug}/`} className="block hover:text-royal">{p.title}</Link></h3>
-      <p className="mt-3 text-sm text-mute">{p.duration} · {p.fixedDeparture ? p.date : "출발일 선택"}</p>
+      <p className="mt-3 text-sm text-mute">{p.duration} · {p.fixedDeparture ? <span>{p.date}</span> : "출발일 선택"}</p>
       <div className="mt-auto pt-5">
         <p className="text-xs text-mute">{p.flightIncluded ? "왕복 항공 포함 · 1인" : p.quoteNotice ? "항공 제외 · 현지 일정 상담 필요" : p.priceFrom ? "항공 제외 · 1인 기준 예상가" : "항공 제외 · 현지 일정"}</p>
         {p.priceLabel && <p className="mt-1 text-sm font-bold text-[#8d2248]">{p.priceLabel}</p>}
